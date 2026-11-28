@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Dünyada Değer Pusulası</title>
+<meta name="description" content="5. sınıf öğrencileri için dijital dünyada değerler oyunları: sorumluluk, saygı, mahremiyet, dürüstlük, empati, yardımseverlik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23ffd54a' stroke='%23282342' stroke-width='3'/%3E%3Cpath d='M24 8l5 16-5 16-5-16z' fill='%23ff5f9e' stroke='%23282342' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#282342; --paper:#fffdf5; --bg1:#24195e; --bg2:#5b3fd0; --muted:#6b6584;
+  --ok:#22b36b; --no:#ff4d5e; --gold:#ffd54a;
+  --font:'Chalkboard SE','Comic Sans MS','Trebuchet MS',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.5 'Trebuchet MS',Arial,sans-serif;color:var(--ink);overflow-x:hidden;
+  background:radial-gradient(60% 50% at 15% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2) 55%,#ff7aa8);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent),radial-gradient(1px 1px at 90px 110px,#fff 50%,transparent),radial-gradient(2px 2px at 160px 60px,#ffe1f0 50%,transparent);background-size:220px 180px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:16px 16px 56px}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}.small{font-size:13px}
+h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
+/* üst çubuk */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font:bold 20px var(--font);text-shadow:2px 2px 0 var(--ink);margin-right:auto;background:none;border:0;padding:0}
+.brand svg{width:40px;height:40px;flex:none;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover svg{transform:rotate(180deg)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:bold 14px var(--font);white-space:nowrap}
+.chip.gold{background:var(--gold)}
+.chip svg{width:18px;height:18px}
+.iconbtn{width:42px;height:42px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:0}
+.iconbtn svg{width:22px;height:22px}
+/* ortak */
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:3px solid var(--ink);border-radius:16px;background:var(--gold);box-shadow:4px 4px 0 var(--ink);font:bold 17px var(--font);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff}.btn.green{background:#7be0a8}.btn.sm{padding:8px 14px;font-size:15px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn svg{width:18px;height:18px}
+.screen{animation:in .5s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .45s}
+.fb{margin-top:12px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;font-size:15px;animation:pop .4s both;background:#fff}
+.fb.ok{background:#d9f7e5}.fb.no{background:#ffe3e6}.fb.mid{background:#fff4c9}
+.fb b{font-family:var(--font)}
+.vtag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:10px;border:2px solid var(--ink);color:#fff;font:bold 12.5px var(--font);white-space:nowrap}
+.vtag svg{width:14px;height:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;max-width:min(560px,92vw);padding:12px 18px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink);font:bold 16px var(--font);text-align:center;animation:pop .4s both}
+.toast.no{background:#ffe3e6}.toast.ok{background:#d9f7e5}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- açılış: pusula çizilir, ibre döner, değerler belirir ---------- */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(70% 70% at 50% 45%,#3b2a9a 0,#170f45 70%)}
+#intro::before{content:"";position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent),radial-gradient(1px 1px at 90px 110px,#fff 50%,transparent),radial-gradient(2px 2px at 160px 60px,#ffd9f0 50%,transparent);background-size:220px 180px;animation:drift 40s linear infinite;opacity:.8}
+@keyframes drift{to{transform:translate(-220px,180px)}}
+#intro .stage{position:relative;width:min(78vmin,520px)}
+#intro svg.big{width:100%;height:auto;overflow:visible;display:block}
+#intro .ring{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 1.3s .2s cubic-bezier(.6,0,.3,1) forwards}
+#intro .ticks{opacity:0;animation:fadeIn .6s 1s forwards}
+#intro .petal{transform-origin:200px 200px;transform:scale(0);animation:petal .55s cubic-bezier(.3,1.7,.5,1) forwards}
+#intro .vl{opacity:0;animation:fadeIn .4s forwards}
+#intro .needle{transform-origin:200px 200px;animation:needle 2.6s .9s cubic-bezier(.2,.8,.2,1) both}
+#intro .hub{transform-origin:200px 200px;transform:scale(0);animation:petal .5s .8s cubic-bezier(.3,1.7,.5,1) forwards}
+#intro .halo{transform-origin:200px 200px;opacity:0;animation:halo 2.4s 3.2s ease-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes petal{to{transform:scale(1)}}
+@keyframes needle{0%{transform:rotate(-220deg)}55%{transform:rotate(760deg)}72%{transform:rotate(700deg)}84%{transform:rotate(732deg)}92%{transform:rotate(716deg)}100%{transform:rotate(720deg)}}
+@keyframes halo{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+#intro h1{margin:18px 0 6px;font-size:clamp(28px,5.4vw,52px);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:rise .6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{margin:0 0 18px;opacity:0;animation:fadeIn .6s 3.4s forwards;font-size:18px;text-shadow:1px 1px 0 var(--ink)}
+#intro .go{opacity:0;animation:pop .5s 3.7s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .skip{position:absolute;right:16px;top:16px;z-index:2;padding:6px 14px;border:2px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(0,0,0,.25);color:#fff;font:bold 14px var(--font)}
+#intro.out{animation:introOut .9s cubic-bezier(.6,0,.4,1) forwards}
+#intro.out .stage{animation:zoomIn .9s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes introOut{0%{opacity:1;clip-path:circle(150% at 50% 42%)}100%{opacity:1;clip-path:circle(0 at 50% 42%)}}
+@keyframes zoomIn{to{transform:scale(2.4) rotate(40deg);opacity:0}}
+
+/* ---------- sayfa geçişi: tıklanan yerden büyüyen pusula dairesi ---------- */
+.wipe{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;background:var(--wc,#5b3fd0);
+  clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .45s cubic-bezier(.6,0,.4,1)}
+.wipe.on{clip-path:circle(150% at var(--x,50%) var(--y,50%));pointer-events:auto}
+.wipe svg{width:120px;height:120px;animation:wspin .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes wspin{from{transform:rotate(-200deg) scale(.4)}to{transform:none}}
+
+/* ---------- pusula ---------- */
+.compass{width:100%;max-width:380px;display:block;margin:0 auto;overflow:visible}
+.compass .seg{stroke:var(--ink);stroke-width:2.5;transition:filter .2s}
+.compass .lbl{font:bold 15px var(--font);fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.compass.pick .seg-hit{cursor:pointer}
+.compass.pick .seg-hit:hover+.seg,.compass .seg.sel{filter:brightness(1.12) drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.compass .needle{transition:transform .8s cubic-bezier(.3,1.5,.4,1);transform-origin:200px 200px}
+.compass .glow{animation:pulse 2.4s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.7;transform:scale(1.03)}}
+.compass .spin{animation:spin 30s linear infinite;transform-origin:200px 200px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- kod ekranı ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.hero p.lead{color:#fff;font-size:18px;text-shadow:1px 1px 0 var(--ink);margin:0 0 16px}
+.codebox label{display:block;font:bold 15px var(--font);margin-bottom:6px}
+.codebox input{width:100%;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;font:bold 20px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;background:#fff}
+.codebox .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.warn{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#ffe3e6;color:#9b1c2c;font-size:14px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.val{display:flex;gap:10px;align-items:flex-start;padding:12px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.val i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:2px solid var(--ink);color:#fff}
+.val i svg{width:24px;height:24px}
+.val b{display:block;font-family:var(--font)}
+.val small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+
+/* ---------- merkez (oyun listesi) ---------- */
+.hubtop{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:center;margin-bottom:22px}
+.hubtop .card{text-align:center}
+.hubtop .hello h1{color:#fff;font-size:clamp(26px,4vw,40px);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.hubtop .hello p{color:#fff;text-shadow:1px 1px 0 var(--ink);font-size:17px;margin:0 0 14px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:10px;text-align:left;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--ink)}
+.legend b{margin-left:auto}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gcard{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.gcard:hover{transform:translate(-3px,-4px) rotate(-.4deg);box-shadow:9px 10px 0 var(--ink)}
+.gcard .art{position:relative;height:118px;background:var(--c);border-bottom:3px solid var(--ink);overflow:hidden}
+.gcard .art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px)}
+.gcard .art svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.gcard .no{position:absolute;left:12px;top:10px;z-index:2;font:bold 30px var(--font);color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--ink)}
+.gcard .mode{position:absolute;right:10px;top:10px;z-index:2}
+.gcard .body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gcard h3{margin:0;font-size:20px}
+.gcard p{margin:0;font-size:14px;color:var(--muted)}
+.gcard .foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.stars{display:inline-flex;gap:2px;margin-left:auto}
+.stars svg{width:20px;height:20px;color:#ddd}
+.stars svg.on{color:#ffc21a;filter:drop-shadow(1px 1px 0 var(--ink))}
+.gcard .art .floaty{animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- oyun tanıtımı ve oyun alanı ---------- */
+.gintro{max-width:820px;margin:0 auto;padding:0;overflow:hidden}
+.gintro .art{height:150px}
+.gintro .inner{padding:20px 24px 24px}
+.gintro h2{font-size:32px}
+.gintro h4{font:bold 17px var(--font);margin:16px 0 6px}
+.gintro ul{margin:0;padding-left:22px}
+.gintro li{margin:3px 0}
+.gintro .aim{padding:10px 14px;border-radius:14px;background:#f1edff;border:2px dashed #b9a8f0;font-size:16px}
+.ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ghead h2{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--ink);margin:0;font-size:24px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.result{max-width:760px;margin:0 auto;text-align:center}
+.result .stars svg{width:54px;height:54px;transform:scale(0);animation:petal .5s cubic-bezier(.3,1.8,.5,1) forwards}
+.result .stars svg:nth-child(2){animation-delay:.2s}.result .stars svg:nth-child(3){animation-delay:.4s}
+.result ul{text-align:left;margin:10px auto 0;max-width:560px}
+.bars{display:grid;gap:10px;text-align:left}
+.bar{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:16px;border-radius:10px;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.3,1,.4,1)}
+.bar b{font-family:var(--font)}
+
+/* 01 pusula görevi */
+.scn{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.steps{display:flex;gap:8px;margin-bottom:12px}
+.steps span{padding:4px 12px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:bold 13px var(--font);opacity:.55}
+.steps span.on{opacity:1;background:var(--gold)}.steps span.done{opacity:1;background:#7be0a8}
+.msg{border:3px solid var(--ink);border-radius:24px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.msg-head{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;background:var(--ch,#4f7cff);border-bottom:3px solid var(--ink)}
+.msg-head .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7);font:bold 18px var(--font)}
+.msg-head b{display:block;font-size:16px}.msg-head small{opacity:.9;font-size:12.5px}
+.msg-body{padding:16px;background:repeating-linear-gradient(0deg,#f6f4ff 0 28px,#f1eefc 28px 29px)}
+.bubble{position:relative;max-width:92%;padding:12px 14px;border-radius:18px 18px 18px 6px;background:#fff;border:2px solid #d9d3f0;box-shadow:0 2px 0 #d9d3f0;margin-bottom:8px;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.bubble.narr{max-width:100%;border-radius:14px;background:#fff8dc;border-color:#f0dc9a;box-shadow:none;font-style:italic}
+.bubble.me{margin-left:auto;border-radius:18px 18px 6px 18px;background:#dcf3ff;border-color:#a9d8f2;box-shadow:0 2px 0 #a9d8f2}
+.bubble b.who{display:block;font-size:12.5px;color:#7a5bd6}
+.q{margin:14px 0 10px;font:bold 19px var(--font)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink);font-size:16px;transition:transform .12s,box-shadow .12s,background .2s}
+.opt:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#fffbe6}
+.opt kbd{flex:none;width:28px;height:28px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:8px;background:#f1edff;font:bold 14px var(--font)}
+.opt.ok{background:#d9f7e5}.opt.no{background:#ffe3e6}.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.pickhead{text-align:center}.pickhead p{margin:0 0 6px}
+.pickbar{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.selname{font:bold 20px var(--font);min-height:30px;text-align:center;margin-top:4px}
+
+/* 02 değer sepetleri */
+.dd{display:grid;gap:18px}
+.deck{display:grid;place-items:center;min-height:170px;position:relative}
+.ddcard{position:relative;z-index:5;width:min(440px,92%);padding:22px 20px;border:3px solid var(--ink);border-radius:20px;background:#fff;box-shadow:6px 6px 0 var(--ink);font:bold 20px/1.35 var(--font);text-align:center;cursor:grab;touch-action:none;user-select:none;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.ddcard.drag{cursor:grabbing;box-shadow:10px 14px 0 rgba(40,35,66,.6);transition:none}
+.ddcard small{display:block;margin-top:8px;font:13px 'Trebuchet MS',Arial,sans-serif;color:var(--muted)}
+.ddcard.fly{transition:transform .5s cubic-bezier(.5,0,.3,1),opacity .5s;opacity:0}
+.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.basket{position:relative;display:grid;justify-items:center;gap:4px;padding:14px 8px 12px;border:3px solid var(--ink);border-radius:0 0 26px 26px;background:linear-gradient(180deg,#fff 0 22%,var(--c) 22%);box-shadow:4px 4px 0 var(--ink);font:bold 16px var(--font);color:#fff;text-shadow:1px 1px 0 var(--ink);transition:transform .15s}
+.basket::before{content:"";position:absolute;left:-3px;right:-3px;top:-12px;height:14px;border:3px solid var(--ink);border-radius:10px;background:var(--c)}
+.basket svg{width:30px;height:30px;filter:drop-shadow(1px 1px 0 var(--ink))}
+.basket .n{position:absolute;right:8px;top:4px;min-width:24px;padding:0 6px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);text-shadow:none;font-size:13px}
+.basket.hot{transform:scale(1.06);filter:brightness(1.1)}
+.basket.right{animation:glowok .9s 2}
+@keyframes glowok{50%{box-shadow:0 0 0 8px rgba(255,213,74,.9),4px 4px 0 var(--ink)}}
+
+/* 03 pusula kartları (kaydır) */
+.sw{display:grid;justify-items:center;gap:14px}
+.swzone{position:relative;width:min(460px,100%);height:300px}
+.swcard{position:absolute;inset:0;display:grid;place-items:center;padding:28px 26px;border:3px solid var(--ink);border-radius:26px;background:#fff;box-shadow:6px 6px 0 var(--ink);font:bold 22px/1.35 var(--font);text-align:center;touch-action:none;user-select:none;cursor:grab;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.swcard.back{transform:translateY(12px) scale(.95);filter:brightness(.95);z-index:0;cursor:default}
+.swcard.drag{transition:none;cursor:grabbing}
+.swcard .stamp{position:absolute;top:22px;padding:4px 14px;border:4px solid;border-radius:12px;font:900 24px 'Trebuchet MS',Arial,sans-serif;opacity:0;transform:rotate(-12deg)}
+.swcard .stamp.y{left:20px;color:var(--ok);border-color:var(--ok)}
+.swcard .stamp.n{right:20px;color:var(--no);border-color:var(--no);transform:rotate(12deg)}
+.swcard .vt{position:absolute;bottom:16px;left:0;right:0;font:13px 'Trebuchet MS',Arial,sans-serif;color:var(--muted)}
+.swbtns{display:flex;gap:18px;align-items:center}
+.swbtns .btn{min-width:150px}
+.swbtns .no{background:#ffb3bd}.swbtns .yes{background:#9ee8bd}
+
+/* 04 grup sohbeti */
+.chatwrap{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:22px;align-items:start}
+.phone{border:4px solid var(--ink);border-radius:36px;background:#1d1838;padding:10px;box-shadow:6px 6px 0 var(--ink)}
+.phone .scr{border-radius:26px;overflow:hidden;background:#efeaf9;display:flex;flex-direction:column;height:560px}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#6a4ee0;color:#fff}
+.phone .bar .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffd54a;color:var(--ink);font:bold 17px var(--font);border:2px solid #fff}
+.phone .bar small{display:block;font-size:12px;opacity:.85}
+.phone .log{flex:1;overflow-y:auto;padding:12px;scroll-behavior:smooth;background:radial-gradient(circle at 10px 10px,rgba(106,78,224,.08) 2px,transparent 2px) 0 0/22px 22px}
+.typing{display:inline-flex;gap:4px;padding:10px 14px;border-radius:16px;background:#fff;border:2px solid #d9d3f0;margin-bottom:8px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9b8fd0;animation:typ 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typ{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.choices .q{margin-top:0}
+
+/* 05 nezaket kalkanı */
+.arena{position:relative;height:440px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);touch-action:none;user-select:none;
+  background:linear-gradient(180deg,#2a2070,#4a36b8 70%,#6a4ee0);cursor:none}
+.arena::before{content:"";position:absolute;inset:0;opacity:.6;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent),radial-gradient(1px 1px at 90px 110px,#fff 50%,transparent);background-size:160px 150px}
+.fall{position:absolute;top:0;left:0;max-width:190px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.35);font:bold 15px/1.25 var(--font);text-align:center;will-change:transform}
+.fall.done-ok{animation:caught .4s forwards}.fall.done-no{animation:caughtNo .5s forwards}
+@keyframes caught{to{transform:var(--p) scale(.2);opacity:0}}
+@keyframes caughtNo{to{transform:var(--p) scale(1.3) rotate(10deg);opacity:0}}
+.shield{position:absolute;bottom:14px;left:0;width:120px;height:58px;will-change:transform}
+.shield svg{width:100%;height:100%;overflow:visible}
+.floattxt{position:absolute;z-index:3;font:bold 18px var(--font);color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;animation:up 1s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.banner{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(23,15,69,.72);cursor:default}
+.banner .card{max-width:420px;text-align:center;animation:pop .45s both}
+.arenabtns{display:flex;justify-content:center;gap:16px;margin-top:12px}
+.arenabtns button{width:70px;height:54px}
+
+/* 06 pusula yolu */
+.mazewrap{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:start}
+.maze{position:relative;display:grid;gap:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#2a2070;width:100%;aspect-ratio:11/7}
+.cell{position:relative;display:grid;place-items:center;font:bold clamp(8px,1.25vw,12px)/1.1 var(--font);text-align:center;padding:2px}
+.cell.w{background:#3a2c8f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.08)}
+.cell.f{background:#efeaf9;box-shadow:inset 0 0 0 1px rgba(40,35,66,.08)}
+.cell.star{background:#fff1b8}
+.cell.star span,.cell.trap span{position:relative;z-index:1}
+.cell.star svg{position:absolute;inset:14%;width:72%;height:72%;color:#ffc21a;opacity:.45}
+.cell.star.got{background:#efeaf9}.cell.star.got svg{opacity:.12}.cell.star.got span{opacity:.35;text-decoration:line-through}
+.cell.trap{background:#ffd0d6;color:#8c1426}
+.cell.trap::before{content:"";position:absolute;inset:8%;border:2px dashed rgba(140,20,38,.5);border-radius:10px}
+.cell.goal{background:#c9f2da}
+.cell.goal svg{width:70%;height:70%}
+.cell.goal.locked svg{opacity:.4}
+.cell.goal.open{animation:goalg 1.2s ease-in-out infinite}
+@keyframes goalg{50%{background:#8fe6b4}}
+.hero-tok{position:absolute;left:0;top:0;z-index:3;display:grid;place-items:center;transition:transform .16s ease-out}
+.hero-tok svg{width:80%;height:80%;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35))}
+.hero-tok.hit{animation:shake .45s}
+.mside .card{padding:16px;text-align:center}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px);gap:6px;justify-content:center;margin-top:12px}
+.dpad button{border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:bold 20px var(--font)}
+.dpad .u{grid-column:2}.dpad .l{grid-column:1;grid-row:2}.dpad .d{grid-column:2;grid-row:2}.dpad .r{grid-column:3;grid-row:2}
+.minicomp{width:120px;height:120px;margin:0 auto;display:block}
+.minicomp .nd{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50px 50px}
+
+/* 07 yardım zinciri */
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px 70px}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.match .col{display:grid;gap:12px;align-content:start;position:relative;z-index:1}
+.match .col h3{color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--ink);text-align:center}
+.mi{display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink);font-size:15.5px;line-height:1.35;transition:transform .12s,background .2s}
+.mi:hover:not([disabled]){transform:translate(-2px,-2px)}
+.mi .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}
+.mi.sel{background:#fff4c9;transform:scale(1.03)}
+.mi.done{background:#d9f7e5;cursor:default}
+.mi.done .dot{background:var(--c,#22b36b)}
+.mi[disabled]{cursor:default}
+
+/* onay kutusu */
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(23,15,69,.6);animation:fadeIn .2s both}
+.modal .card{max-width:440px;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
+.modal .mbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* gerçekçi telefon (08 ve 09) */
+.phwrap{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.ph{position:relative;width:min(330px,88vw);aspect-ratio:9/18.6;border:11px solid #121018;border-radius:48px;background:#121018;box-shadow:0 0 0 3px var(--ink),8px 8px 0 3px var(--ink);margin:0 auto;touch-action:none;user-select:none}
+.ph::before{content:"";position:absolute;right:-15px;top:110px;width:4px;height:60px;border-radius:3px;background:#121018;box-shadow:0 0 0 2px var(--ink)}
+.ph .scr{position:absolute;inset:0;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;background:#f2f0f8}
+.ph .notch{position:absolute;top:8px;left:50%;z-index:6;width:96px;height:26px;margin-left:-48px;border-radius:16px;background:#121018}
+.ph .status{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 6px;font:600 13.5px -apple-system,'Segoe UI',Arial,sans-serif;color:var(--sc,#111)}
+.ph .status i{display:inline-block;width:22px;height:11px;border:1.6px solid currentColor;border-radius:3px;position:relative;vertical-align:-1px;margin-left:4px}
+.ph .status i::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.ph .homebar{position:absolute;bottom:7px;left:50%;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:var(--hb,#111);z-index:6;opacity:.7}
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;color:#fff;background:linear-gradient(160deg,#3b2a9a,#8e5cf0 55%,#ff7aa8)}
+.lock .big-time{font:300 62px/1 -apple-system,'Segoe UI',Arial,sans-serif;margin-top:22px}
+.lock .date{font:500 15px -apple-system,'Segoe UI',Arial,sans-serif;opacity:.9}
+.notif{width:calc(100% - 20px);margin-top:24px;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:18px;background:rgba(255,255,255,.88);color:#111;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:nslide .55s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer;border:0;font:inherit}
+@keyframes nslide{from{opacity:0;transform:translateY(-70px) scale(.95)}to{opacity:1;transform:none}}
+.notif .ai{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font:bold 16px -apple-system,'Segoe UI',Arial,sans-serif}
+.notif b{display:block;font:600 14px -apple-system,'Segoe UI',Arial,sans-serif}
+.notif span{display:block;font:14px/1.3 -apple-system,'Segoe UI',Arial,sans-serif;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif small{margin-left:auto;font-size:12px;color:#666}
+.lock .hint{margin-top:auto;margin-bottom:34px;font:500 13px -apple-system,'Segoe UI',Arial,sans-serif;opacity:.85;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.chatv{flex:1;display:flex;flex-direction:column;background:#efeae2;animation:fadeIn .3s both}
+.chatv .hd{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;background:#f7f7f7;border-bottom:1px solid #ddd}
+.chatv .hd .ai{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:bold 15px -apple-system,'Segoe UI',Arial,sans-serif}
+.chatv .hd b{display:block;font:600 15px -apple-system,'Segoe UI',Arial,sans-serif}
+.chatv .hd small{font:12px -apple-system,'Segoe UI',Arial,sans-serif;color:#777}
+.chatv .body{flex:1;padding:14px 12px;overflow:hidden;background:radial-gradient(circle at 12px 12px,rgba(0,0,0,.04) 2px,transparent 2px) 0 0/24px 24px}
+.chatv .day{width:max-content;margin:0 auto 10px;padding:3px 10px;border-radius:8px;background:#fff;font:12px -apple-system,'Segoe UI',Arial,sans-serif;color:#666}
+.chatv .in{max-width:86%;padding:8px 11px 16px;border-radius:4px 14px 14px 14px;background:#fff;font:15px/1.38 -apple-system,'Segoe UI',Arial,sans-serif;color:#111;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .4s both}
+.chatv .in small{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#888}
+.chatv .foot{display:flex;gap:8px;padding:8px 10px 22px;background:#f7f7f7}
+.chatv .foot span{flex:1;padding:8px 12px;border-radius:18px;background:#fff;color:#999;font:14px -apple-system,'Segoe UI',Arial,sans-serif}
+.phstamp{position:absolute;left:50%;top:42%;z-index:7;padding:6px 18px;border:5px solid;border-radius:14px;background:rgba(255,255,255,.92);font:900 30px 'Trebuchet MS',Arial,sans-serif;transform:translate(-50%,-50%) rotate(-12deg);animation:stampIn .4s cubic-bezier(.3,1.6,.5,1) both}
+.phstamp.y{color:var(--ok);border-color:var(--ok)}.phstamp.n{color:var(--no);border-color:var(--no)}
+@keyframes stampIn{from{opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-20deg)}}
+.home{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:18px 8px;padding:56px 16px 22px;background:linear-gradient(170deg,#1f7a8c,#53c2a5 60%,#ffd54a)}
+.app{display:grid;justify-items:center;gap:4px;font:11.5px -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.app i{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font:bold 22px -apple-system,'Segoe UI',Arial,sans-serif;font-style:normal;color:#fff;box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.app.hl i{animation:jiggle .6s ease-in-out infinite;box-shadow:0 0 0 4px #fff,0 3px 10px rgba(0,0,0,.3)}
+@keyframes jiggle{25%{transform:rotate(-6deg) scale(1.08)}75%{transform:rotate(6deg) scale(1.08)}}
+.sheet{position:absolute;inset:auto 10px 26px 10px;z-index:8;padding:18px 16px 12px;border-radius:20px;background:rgba(250,250,252,.97);color:#111;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:sheetUp .45s cubic-bezier(.3,1.3,.5,1) both;font-family:-apple-system,'Segoe UI',Arial,sans-serif}
+@keyframes sheetUp{from{transform:translateY(120%)}to{transform:none}}
+.sheet .pi{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#eef;color:#4f5bd5}
+.sheet .pi svg{width:30px;height:30px}
+.sheet h4{margin:0 0 6px;font:600 16px/1.3 -apple-system,'Segoe UI',Arial,sans-serif}
+.sheet p{margin:0 0 12px;font-size:13px;color:#555}
+.sheet button{display:block;width:100%;padding:11px;margin-top:6px;border:0;border-radius:12px;background:#e9e9ef;font:600 15px -apple-system,'Segoe UI',Arial,sans-serif;color:#1a73e8}
+.sheet button.deny{color:#d93025}
+.sheet button:hover{filter:brightness(.96)}
+.dimbg{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.35);animation:fadeIn .3s both}
+.phside .card{padding:18px}
+.phbtns{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.phbtns .no{background:#ffb3bd}.phbtns .yes{background:#9ee8bd}
+
+/* rapor */
+.report{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+.reflect label{display:block;font:bold 15px var(--font);margin:14px 0 6px}
+.reflect textarea{width:100%;min-height:74px;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;font:15px/1.45 'Trebuchet MS',Arial,sans-serif;resize:vertical;background:#fff}
+.likert{display:flex;gap:8px;flex-wrap:wrap}
+.likert button{padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font:bold 14px var(--font)}
+.likert button[aria-pressed="true"]{background:var(--gold)}
+.big{font:bold 44px var(--font);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.gtable{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.gtable td{padding:6px 4px;border-bottom:1.5px dashed #ddd}
+.gtable td:last-child{text-align:right}
+
+@media (max-width:860px){
+  .hero,.scn,.report,.hubtop,.chatwrap,.mazewrap,.phwrap{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr 1fr}
+  .phone .scr{height:470px}
+  .match{gap:12px 26px}
+}
+@media (max-width:560px){
+  .values{grid-template-columns:1fr}
+  .baskets{grid-template-columns:repeat(2,1fr)}
+  .bar{grid-template-columns:100px 1fr 44px;font-size:14px}
+  .card{padding:16px}
+  .match{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .mi{font-size:13.5px;padding:10px}
+  .swzone{height:270px}.swcard{font-size:19px}
+  .arena{height:400px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- açılış -->
+<div id="intro" role="dialog" aria-label="Açılış">
+  <button type="button" class="skip" id="skip">Geç ▶</button>
+  <div>
+    <div class="stage" id="introStage"></div>
+    <h1 id="introTitle"></h1>
+    <p>Dijital dünyada doğru yolu bulmaya hazır mısın?</p>
+    <button type="button" class="btn go" id="introGo">Yolculuğa başla ▶</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <button type="button" class="brand" id="home" aria-label="Pusula merkezine dön">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="24" cy="24" r="15" fill="#fff" stroke="#282342" stroke-width="2"/><path d="M24 10l4 14-4 14-4-14z" fill="#ff5f9e" stroke="#282342" stroke-width="2" stroke-linejoin="round"/><path d="M24 24l4 0-4 14-4-14z" fill="#4f7cff" stroke="#282342" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#282342"/></svg>
+      Değer Pusulası
+    </button>
+    <span class="chip gold" id="scoreChip" hidden></span>
+    <button type="button" class="iconbtn" id="sound" aria-label="Sesi kapat"></button>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="sr" id="sr" aria-live="assertive"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Dijital Dünyada Değer Pusulası
+   Proje: 5. sınıf, 6 değer (sorumluluk, saygı, mahremiyet, dürüstlük, empati,
+   yardımseverlik), ön test–son test öğrenci koduyla eşleştirilir.
+   7 oyun, her biri farklı amaç ve oynanış; hepsi aynı değer pusulasını doldurur.
+   Her oyun bitince sonuç { score, max, items:[{v, ok, t}] } döner.
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ICON = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  people: '<circle cx="8.5" cy="8" r="3.2" fill="currentColor"/><circle cx="16" cy="9" r="2.7" fill="currentColor"/><path d="M2.5 20c0-3.6 2.7-6 6-6s6 2.4 6 6zM13.5 20c.2-2.3 1-3.8 2.5-4.7 3 0 5.5 1.9 5.5 4.7z" fill="currentColor"/>',
+  lock: '<path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/>',
+  scale: '<path d="M12 3v17M7 20h10M4 7h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M6 7l-3 6h6zM18 7l-3 6h6z" fill="currentColor"/>',
+  heart: '<path d="M12 20.5s-7.5-4.6-9.2-9.1C1.5 8 3.7 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.6 4.4 7-1.7 4.5-9.2 9.1-9.2 9.1z" fill="currentColor"/>',
+  hand: '<path d="M4 13.5l3.6-3.2c.9-.8 2.2-.9 3.2-.2l1.4 1h3.3a1.6 1.6 0 0 1 0 3.2h-3.1M4 13.5V20h3l4.6 1.2c.9.2 1.8 0 2.5-.5l5.7-4.4a1.6 1.6 0 0 0-2-2.5l-3.6 2.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 3.5c1-1 2.6-.4 2.6 1 0 1.6-2.6 3.3-2.6 3.3s-2.6-1.7-2.6-3.3c0-1.4 1.6-2 2.6-1z" fill="currentColor"/>',
+  sound: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  mute: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  back: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  star: '<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/>',
+  heartFill: '<path d="M12 20.5s-7.5-4.6-9.2-9.1C1.5 8 3.7 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.6 4.4 7-1.7 4.5-9.2 9.1-9.2 9.1z" fill="#ff4d5e" stroke="#282342" stroke-width="1.6"/>',
+  heartOff: '<path d="M12 20.5s-7.5-4.6-9.2-9.1C1.5 8 3.7 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.6 4.4 7-1.7 4.5-9.2 9.1-9.2 9.1z" fill="#fff" stroke="#282342" stroke-width="1.6"/>',
+  flag: '<path d="M6 21V4" stroke="#282342" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4h12l-3 4 3 4H6z" fill="#22b36b" stroke="#282342" stroke-width="1.8" stroke-linejoin="round"/>'
+};
+const svg = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* ---------- 6 değer ---------- */
+const VALUES = [
+  { id: 'sorumluluk', name: 'Sorumluluk', icon: 'check', hex: '#4f7cff', def: 'Görevlerini zamanında yapmak ve davranışlarının sonuçlarını düşünmek.' },
+  { id: 'saygi', name: 'Saygı', icon: 'people', hex: '#8e5cf0', def: 'Başkalarının duygularına, fikirlerine ve haklarına değer vermek.' },
+  { id: 'mahremiyet', name: 'Mahremiyet', icon: 'lock', hex: '#ff5f9e', def: 'Kendinin ve başkalarının özel bilgilerini ve fotoğraflarını korumak.' },
+  { id: 'durustluk', name: 'Dürüstlük', icon: 'scale', hex: '#f2a516', def: 'Doğruyu söylemek, hile yapmamak, başkasının emeğini kendininmiş gibi göstermemek.' },
+  { id: 'empati', name: 'Empati', icon: 'heart', hex: '#ff6b5e', def: 'Kendini başkasının yerine koyup onun ne hissettiğini anlamak.' },
+  { id: 'yardim', name: 'Yardımseverlik', icon: 'hand', hex: '#22b36b', def: 'Zorlanan birine destek olmak ve güvenli bir internete katkı sağlamak.' }
+];
+const VI = Object.fromEntries(VALUES.map((v, i) => [v.id, i]));
+const vtag = id => { const v = VALUES[VI[id]]; return `<span class="vtag" style="background:${v.hex}">${svg(v.icon)}${v.name}</span>`; };
+
+/* ---------- durum ---------- */
+const KEY = 'dp-v2';
+const blank = () => ({ started: new Date().toISOString(), games: {}, reflect: {}, finished: null });
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let muted = false; try { muted = localStorage.getItem('dp-muted') === '1'; } catch (e) {}
+
+/* ---------- ses ---------- */
+let AC = null;
+function tone(f, d = .12, type = 'sine', v = .08, when = 0, slide = 0) {
+  if (muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+const SFX = {
+  ok: () => { tone(660, .12, 'triangle'); tone(990, .18, 'triangle', .07, .1); },
+  no: () => tone(300, .3, 'sawtooth', .05, 0, 160),
+  tick: () => tone(880, .05, 'square', .03),
+  spin: () => tone(300, .6, 'sine', .05, 0, 900),
+  whoosh: () => tone(220, .4, 'sine', .05, 0, 1100),
+  step: () => tone(520, .04, 'triangle', .03),
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .08, i * .11))
+};
+function soundBtn() { $('#sound').innerHTML = svg(muted ? 'mute' : 'sound'); $('#sound').setAttribute('aria-label', muted ? 'Sesi aç' : 'Sesi kapat'); }
+$('#sound').onclick = () => { muted = !muted; try { localStorage.setItem('dp-muted', muted ? '1' : '0'); } catch (e) {} soundBtn(); SFX.tick(); };
+soundBtn();
+
+/* ---------- yardımcılar ---------- */
+function toast(t, cls = '', ms = 2400) { const d = document.createElement('div'); d.className = 'toast ' + cls; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
+function say(t) { $('#sr').textContent = ''; setTimeout(() => { $('#sr').textContent = t; }, 50); }
+function confetti() {
+  if (REDUCE) return;
+  const c = document.createElement('div'); c.className = 'confetti';
+  for (let i = 0; i < 70; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%'; p.style.background = VALUES[i % 6].hex;
+    p.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; p.style.animationDelay = Math.random() * .5 + 's';
+    c.appendChild(p);
+  }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
+}
+// ekrandan çıkınca kapatılacaklar (tuş dinleyicileri, döngüler)
+let CLEAN = [];
+const onLeave = f => CLEAN.push(f);
+function cleanup() { CLEAN.splice(0).forEach(f => { try { f(); } catch (e) {} }); }
+function listen(target, ev, fn, opt) { target.addEventListener(ev, fn, opt); onLeave(() => target.removeEventListener(ev, fn, opt)); }
+// pusula dairesi geçişi: tıklanan noktadan renkli daire büyür, ekran değişir, daire küçülür
+let wiping = false;
+function go(fn, ev, color = '#5b3fd0') {
+  if (wiping) return;
+  const w = $('#wipe');
+  if (REDUCE) { cleanup(); fn(); scrollTo(0, 0); return; }
+  wiping = true;
+  const x = ev && ev.clientX ? ev.clientX + 'px' : '50%', y = ev && ev.clientY ? ev.clientY + 'px' : '50%';
+  w.style.setProperty('--x', x); w.style.setProperty('--y', y); w.style.setProperty('--wc', color);
+  w.innerHTML = miniCompass();
+  w.classList.add('on'); SFX.whoosh();
+  setTimeout(() => {
+    cleanup(); fn(); scrollTo(0, 0);
+    w.style.setProperty('--x', '50%'); w.style.setProperty('--y', '50%');
+    setTimeout(() => { w.classList.remove('on'); wiping = false; }, 260);
+  }, 470);
+}
+const miniCompass = () => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="24" cy="24" r="15" fill="#fff" stroke="#282342" stroke-width="2"/><path d="M24 10l4 14-4 14-4-14z" fill="#ff5f9e" stroke="#282342" stroke-width="2" stroke-linejoin="round"/><path d="M24 24l4 0-4 14-4-14z" fill="#4f7cff" stroke="#282342" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#282342"/></svg>`;
+/* sayfa içi onay kutusu (tarayıcının confirm penceresi bazı yerlerde açılmıyor)
+   açıkken PAUSE = true olur; aksiyon oyunu bu sırada durur */
+let PAUSE = false;
+function ask(html, yes = 'Evet', no = 'Vazgeç') {
+  return new Promise(res => {
+    PAUSE = true;
+    const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="card"><p style="margin:0 0 16px;font-size:17px">${html}</p><div class="mbtns"><button type="button" class="btn ghost" data-a="0">${esc(no)}</button><button type="button" class="btn" data-a="1">${esc(yes)}</button></div></div>`;
+    document.body.appendChild(m);
+    const close = v => { PAUSE = false; document.removeEventListener('keydown', key, true); m.remove(); res(v); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false); } else if (e.key !== 'Tab' && e.key !== 'Enter') e.stopPropagation(); };
+    document.addEventListener('keydown', key, true);
+    m.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) close(b.dataset.a === '1'); else if (e.target === m) close(false); });
+    setTimeout(() => m.querySelector('[data-a="0"]').focus(), 30);
+  });
+}
+const starsHTML = n =>`<span class="stars" aria-label="${n} yıldız">${[0, 1, 2].map(k => svg('star', k < n ? 'on' : '')).join('')}</span>`;
+
+/* ---------- pusula (SVG): fill[i] 0..1 değer dolma oranı; mode 'show' | 'pick' ---------- */
+function compassSVG(fill, mode = 'show', sel = -1) {
+  const C = 200, R = 150, r0 = 58, seg = [];
+  const pt = (a, rad) => [C + rad * Math.sin(a), C - rad * Math.cos(a)];
+  VALUES.forEach((v, i) => {
+    const a0 = (i * 60 - 30) * Math.PI / 180, a1 = (i * 60 + 30) * Math.PI / 180, am = i * 60 * Math.PI / 180;
+    const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0);
+    const d = `M${x3} ${y3}L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`;
+    const rf = r0 + (R - r0) * Math.max(0, Math.min(1, fill[i] || 0));
+    const [f0x, f0y] = pt(a0, rf), [f1x, f1y] = pt(a1, rf);
+    const df = `M${x3} ${y3}L${f0x} ${f0y}A${rf} ${rf} 0 0 1 ${f1x} ${f1y}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`;
+    const [lx, ly] = pt(am, R + 26), [ix, iy] = pt(am, (R + r0) / 2);
+    seg.push(`<g data-v="${i}">
+      ${mode === 'pick' ? `<path class="seg-hit" d="${d}" fill="transparent" data-v="${i}"/>` : ''}
+      <path class="seg${sel === i ? ' sel' : ''}" d="${d}" fill="${mode === 'pick' ? v.hex : '#ece8fb'}" opacity="${mode === 'pick' ? .92 : 1}" pointer-events="none"/>
+      ${mode === 'show' ? `<path d="${df}" fill="${v.hex}" stroke="#282342" stroke-width="2.5" pointer-events="none"/>` : ''}
+      <g transform="translate(${ix - 13} ${iy - 13})" pointer-events="none" style="color:${mode === 'pick' ? '#fff' : (fill[i] > .05 ? '#fff' : '#9b93c4')}"><svg width="26" height="26" viewBox="0 0 24 24">${ICON[v.icon]}</svg></g>
+      <text class="lbl" x="${lx}" y="${ly + 5}" text-anchor="middle">${v.name}</text>
+    </g>`);
+  });
+  return `<svg class="compass ${mode === 'pick' ? 'pick' : ''}" viewBox="-30 -10 460 420" role="img" aria-label="Değer pusulası">
+    <circle class="glow" cx="200" cy="200" r="178" fill="#ffd54a" opacity=".4"/>
+    <circle cx="200" cy="200" r="168" fill="#fff" stroke="#282342" stroke-width="4"/>
+    <g class="spin" opacity=".35">${Array.from({ length: 36 }, (_, k) => { const a = k * 10 * Math.PI / 180, [x0, y0] = pt(a, 160), [x1, y1] = pt(a, k % 3 ? 165 : 156); return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#282342" stroke-width="2"/>`; }).join('')}</g>
+    ${seg.join('')}
+    <circle cx="200" cy="200" r="${r0 - 6}" fill="#fffdf5" stroke="#282342" stroke-width="3"/>
+    <g class="needle" style="transform:rotate(${sel >= 0 ? sel * 60 : 0}deg)">
+      <path d="M200 112l14 88-14 88-14-88z" fill="#ff5f9e" stroke="#282342" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M200 200l14 0-14 88-14-88z" fill="#4f7cff" stroke="#282342" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="200" cy="200" r="9" fill="#ffd54a" stroke="#282342" stroke-width="3"/>
+    </g>
+  </svg>`;
+}
+
+/* ---------- açılış animasyonu ---------- */
+(function intro() {
+  const C = 200, R = 160, pt = (a, r) => [C + r * Math.sin(a), C - r * Math.cos(a)];
+  const petals = VALUES.map((v, i) => {
+    const a = i * 60 * Math.PI / 180, [tx, ty] = pt(a, 128), [lx, ly] = pt(a - .42, 72), [rx, ry] = pt(a + .42, 72);
+    const [vx, vy] = pt(a, 190);
+    return `<path class="petal" style="animation-delay:${1.1 + i * .14}s" d="M${C} ${C}L${lx} ${ly}L${tx} ${ty}L${rx} ${ry}Z" fill="${v.hex}" stroke="#282342" stroke-width="3" stroke-linejoin="round"/>
+      <text class="vl" style="animation-delay:${1.5 + i * .14}s" x="${vx}" y="${vy + 6}" text-anchor="middle" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-weight="bold" font-size="20" fill="#fff" stroke="#282342" stroke-width="5" paint-order="stroke">${v.name}</text>`;
+  }).join('');
+  const ticks = Array.from({ length: 72 }, (_, k) => { const a = k * 5 * Math.PI / 180, [x0, y0] = pt(a, R - 4), [x1, y1] = pt(a, k % 6 ? R - 12 : R - 22); return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#282342" stroke-width="${k % 6 ? 1.5 : 3}"/>`; }).join('');
+  $('#introStage').innerHTML = `<svg class="big" viewBox="-20 -20 440 440" aria-hidden="true">
+    <circle class="halo" cx="200" cy="200" r="175" fill="none" stroke="#ffd54a" stroke-width="6"/>
+    <circle cx="200" cy="200" r="175" fill="#fffdf5" opacity=".08"/>
+    <circle class="ring" cx="200" cy="200" r="175" fill="none" stroke="#ffd54a" stroke-width="12"/>
+    <circle class="ring" style="animation-delay:.45s" cx="200" cy="200" r="${R}" fill="#fffdf5" stroke="#282342" stroke-width="4"/>
+    <g class="ticks">${ticks}</g>
+    ${petals}
+    <g class="needle"><path d="M200 70l18 130-18 130-18-130z" fill="#ff5f9e" stroke="#282342" stroke-width="4" stroke-linejoin="round"/><path d="M200 200h18l-18 130-18-130z" fill="#4f7cff" stroke="#282342" stroke-width="4" stroke-linejoin="round"/></g>
+    <g class="hub"><circle cx="200" cy="200" r="16" fill="#ffd54a" stroke="#282342" stroke-width="4"/></g>
+  </svg>`;
+  const t = 'Dijital Dünyada Değer Pusulası';
+  $('#introTitle').innerHTML = t.split(' ').map((w, i) => `<span style="animation-delay:${2.6 + i * .15}s">${esc(w)}</span>`).join(' ');
+  let done = false;
+  const close = () => {
+    if (done) return; done = true;
+    const el = $('#intro'); SFX.whoosh();
+    el.classList.add('out');
+    setTimeout(() => el.remove(), REDUCE ? 0 : 900);
+    S ? hub() : start();
+  };
+  $('#introGo').onclick = close; $('#skip').onclick = close;
+  addEventListener('keydown', function k(e) { if (!done && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) { e.preventDefault(); removeEventListener('keydown', k); close(); } });
+  setTimeout(() => { if (!done) { tone(200, 1.6, 'sine', .04, 0, 800); } }, 900);
+  if (REDUCE) setTimeout(close, 0); // betiğin geri kalanı yüklendikten sonra
+})();
+
+/* ---------- üst çubuk ---------- */
+const MAXG = () => GAMES.length * 3;
+function totalStars() { return S ? GAMES.reduce((s, g) => s + ((S.games[g.id] || {}).stars || 0), 0) : 0; }
+function header() {
+  const on = !!S;
+  $('#scoreChip').hidden = !on;
+  if (on) { $('#scoreChip').innerHTML = svg('star') + ` ${totalStars()} / ${MAXG()}`; }
+}
+/* değer başına dolma: oyunların en iyi denemesindeki doğru / toplam */
+function valueFill() {
+  const got = VALUES.map(() => 0), tot = VALUES.map(() => 0);
+  if (S) GAMES.forEach(g => { const r = S.games[g.id]; if (r && r.vals) VALUES.forEach((v, i) => { const x = r.vals[v.id]; if (x) { got[i] += x[0]; tot[i] += x[1]; } }); });
+  return got.map((g, i) => tot[i] ? g / tot[i] : 0);
+}
+
+/* ---------- başlangıç ekranı (kod sorulmaz) ---------- */
+function start() {
+  header();
+  app.innerHTML = `<section class="screen">
+    <div class="hero">
+      <div>
+        <h1>Dijital Dünyada Değer Pusulası</h1>
+        <p class="lead">${GAMES.length} farklı oyunda internette karşına çıkan durumlarda doğru yolu bul. Her oyun pusulandaki değerleri biraz daha parlatacak!</p>
+        <button type="button" class="btn" id="goBtn" style="font-size:20px;padding:14px 28px">Başla ▶</button>
+      </div>
+      <div>${compassSVG([1, 1, 1, 1, 1, 1])}</div>
+    </div>
+    <h2 style="color:#fff;text-shadow:2px 2px 0 #282342;margin-top:24px">Pusulandaki 6 değer</h2>
+    <div class="values">${VALUES.map(v => `<div class="val"><i style="background:${v.hex}">${svg(v.icon)}</i><div><b>${v.name}</b><small>${v.def}</small></div></div>`).join('')}</div>
+  </section>`;
+  $('#goBtn').onclick = ev => { S = blank(); save(); SFX.ok(); go(hub, ev); };
+  setTimeout(() => $('#goBtn').focus(), 50);
+}
+
+/* ---------- merkez ---------- */
+function hub() {
+  header();
+  const fill = valueFill(), played = GAMES.filter(g => S.games[g.id]).length;
+  app.innerHTML = `<section class="screen">
+    <div class="hubtop">
+      <div class="card">${compassSVG(fill)}
+        <div class="legend">${VALUES.map((v, i) => `<span><i style="background:${v.hex}"></i>${v.name}<b>%${Math.round(fill[i] * 100)}</b></span>`).join('')}</div>
+      </div>
+      <div class="hello">
+        <h1>Merhaba ajan!</h1>
+        <p>Her oyunun amacı ve oynanışı farklı. Oynadıkça pusulandaki değerler dolacak. Bir oyun seç! <b>${played} / ${GAMES.length}</b> oyun oynandı · <b>${totalStars()} / ${MAXG()}</b> yıldız.</p>
+        <button type="button" class="btn ${played === GAMES.length ? 'green' : 'ghost'}" id="rep">${played === GAMES.length ? 'Pusulamı tamamla ▶' : 'Pusulam ve sonuç dosyam'}</button>
+      </div>
+    </div>
+    <div class="games">${GAMES.map((g, i) => { const r = S.games[g.id]; return `<button type="button" class="gcard" data-g="${i}" style="--c:${g.col}">
+      <div class="art"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="mode chip">${g.mode}</span>${g.art}</div>
+      <div class="body"><h3>${g.title}</h3><p>${g.aim}</p>
+        <div class="foot">${g.vals.map(vtag).join('')}${starsHTML(r ? r.stars : 0)}</div></div>
+    </button>`; }).join('')}</div>
+  </section>`;
+  document.querySelectorAll('.gcard').forEach(b => b.onclick = ev => { const g = GAMES[+b.dataset.g]; go(() => gameIntro(g), ev, g.col); });
+  $('#rep').onclick = ev => go(played === GAMES.length && !S.finished ? reflect : report, ev);
+}
+
+/* ---------- oyun tanıtımı, oyun alanı, sonuç ---------- */
+function gameIntro(g) {
+  header();
+  const i = GAMES.indexOf(g), r = S.games[g.id];
+  app.innerHTML = `<section class="screen">
+    <p style="margin:0 0 12px"><button type="button" class="btn ghost sm" id="back">${svg('back')} Tüm oyunlar</button></p>
+    <div class="card gintro" style="--c:${g.col}">
+      <div class="gcard" style="border:0;box-shadow:none;border-radius:0;--c:${g.col}"><div class="art"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="mode chip">${g.mode}</span>${g.art}</div></div>
+      <div class="inner">
+        <h2>${g.title}</h2>
+        <div class="aim"><b>Amaç:</b> ${g.aim}</div>
+        <p style="margin:10px 0 0">${g.about}</p>
+        <h4>Nasıl oynanır?</h4><ul>${g.how.map(t => `<li>${t}</li>`).join('')}</ul>
+        <h4>Bu oyunda öğreneceklerin</h4><ul>${g.learn.map(t => `<li>${t}</li>`).join('')}</ul>
+        <h4>Değerler</h4><div style="display:flex;gap:6px;flex-wrap:wrap">${g.vals.map(vtag).join('')}</div>
+        <p style="margin:20px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="play">Başla ▶</button>${r ? `<span class="muted small">En iyi sonucun: ${r.best} / ${r.max} puan</span>${starsHTML(r.stars)}` : ''}</p>
+      </div>
+    </div>
+  </section>`;
+  $('#back').onclick = ev => go(hub, ev);
+  $('#play').onclick = ev => go(() => playGame(g), ev, g.col);
+  setTimeout(() => $('#play').focus(), 60);
+}
+function playGame(g) {
+  header();
+  app.innerHTML = `<section class="screen">
+    <div class="ghead"><button type="button" class="btn ghost sm" id="back">${svg('back')} Çık</button><h2>${g.title}</h2><div class="hud" id="hud"></div></div>
+    <div id="groot"></div>
+  </section>`;
+  $('#back').onclick = async ev => { if (await ask('Oyundan çıkılsın mı? Bu denemenin puanı kaydedilmez.', 'Evet, çık', 'Oyuna dön')) go(() => gameIntro(g), ev); };
+  const hud = html => { $('#hud').innerHTML = html; };
+  g.play($('#groot'), hud, res => go(() => gameEnd(g, res), null, g.col));
+}
+function gameEnd(g, res) {
+  const ratio = res.max ? res.score / res.max : 0, stars = ratio >= .9 ? 3 : ratio >= .65 ? 2 : ratio >= .35 ? 1 : 0;
+  const vals = {}; res.items.forEach(it => { const x = vals[it.v] || (vals[it.v] = [0, 0]); x[1]++; if (it.ok) x[0]++; });
+  const prev = S.games[g.id];
+  const rec = { best: res.score, max: res.max, stars, vals, items: res.items, plays: 1, last: new Date().toISOString() };
+  if (prev) { rec.plays = prev.plays + 1; if (prev.best / prev.max > ratio) { rec.best = prev.best; rec.max = prev.max; rec.stars = prev.stars; rec.vals = prev.vals; rec.items = prev.items; } }
+  S.games[g.id] = rec; save(); header();
+  const newBest = !prev || ratio >= prev.best / prev.max;
+  const i = GAMES.indexOf(g), next = GAMES.slice(i + 1).concat(GAMES.slice(0, i)).find(x => !S.games[x.id]);
+  app.innerHTML = `<section class="screen">
+    <div class="card result">
+      <h2>${stars === 3 ? 'Muhteşem!' : stars === 2 ? 'Çok iyi!' : stars === 1 ? 'İyi başlangıç!' : 'Bir daha deneyelim!'}</h2>
+      ${starsHTML(stars)}
+      <div class="big" style="margin:6px 0">${res.score} / ${res.max}</div>
+      ${res.note ? `<p style="margin:0 0 6px">${res.note}</p>` : ''}
+      ${prev && !newBest ? `<p class="small muted">En iyi sonucun (${prev.best}/${prev.max}) pusulanda kalmaya devam ediyor.</p>` : ''}
+      <div class="bars" style="max-width:520px;margin:14px auto 0">${Object.keys(vals).map(id => { const v = VALUES[VI[id]], p = Math.round(vals[id][0] / vals[id][1] * 100); return `<div class="bar"><b>${v.name}</b><span class="tr"><i style="background:${v.hex}" data-w="${p}"></i></span><span>%${p}</span></div>`; }).join('')}</div>
+      <h3 style="margin-top:18px">Unutma</h3><ul>${g.learn.map(t => `<li>${t}</li>`).join('')}</ul>
+      <p style="margin:20px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button type="button" class="btn ghost" id="again">Tekrar oyna</button>
+        <button type="button" class="btn ghost" id="toHub">Tüm oyunlar</button>
+        ${next ? `<button type="button" class="btn" id="next">Sıradaki: ${next.title} ▶</button>` : `<button type="button" class="btn green" id="next">Pusulamı tamamla ▶</button>`}
+      </p>
+    </div></section>`;
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.bar i').forEach(x => { x.style.width = x.dataset.w + '%'; }), 120));
+  if (stars >= 2) { confetti(); SFX.win(); } else SFX.tick();
+  $('#again').onclick = ev => go(() => playGame(g), ev, g.col);
+  $('#toHub').onclick = ev => go(hub, ev);
+  $('#next').onclick = ev => next ? go(() => gameIntro(next), ev, next.col) : go(S.finished ? report : reflect, ev);
+}
+
+/* =====================================================================
+   OYUN İÇERİKLERİ
+   ===================================================================== */
+
+/* ---- 01 Pusula Görevi: 20 senaryodan 10'u (bölge başına 2) ---- */
+const CH = { sms: ['Mesajlar', '#3aa0ff'], chat: ['Sohbet', '#22b36b'], group: ['Sınıf Grubu', '#8e5cf0'], game: ['Oyun Sohbeti', '#5865d8'], web: ['İnternet Sitesi', '#f2a516'], life: ['Bir durum', '#6b6584'] };
+const SC = [
+  { r: 0, v: 'sorumluluk', ch: 'group', from: 'Proje Grubu · 5-B', av: 'P', say: [{ w: 'them', t: 'Ece: Yarın sunum var! Herkes kendi slaytını bu akşam yüklesin.' }, { w: 'narr', t: 'Sen henüz başlamadın ve arkadaşların oyuna çağırıyor.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Önce kendi slaytımı bitirip yüklerim, sonra oyun oynarım.', fb: 'Görevini zamanında yapmak gruptaki herkesi rahatlatır.' }, { t: 'Oyun oynarım, nasılsa başkası benim kısmımı da yapar.', fb: 'Kendi görevini başkasına bırakmak grubu zor durumda bırakır.' }, { t: '“İnternetim kesildi” diye yazar, yüklemem.', fb: 'Bahane uydurmak hem sorumsuzluk hem de dürüst olmayan bir davranıştır.' }], why: 'Sorumluluk, üstlendiğin görevi zamanında ve eksiksiz yapmaktır.' },
+  { r: 0, v: 'sorumluluk', also: ['durustluk'], ch: 'life', from: 'Saat 22:40', av: '!', say: [{ w: 'narr', t: 'Üç saattir video izliyorsun. Gözlerin yoruldu, yarın sabah sınavın var.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Videoyu kapatır, tekrarımı yapıp uyurum.', fb: 'Ekran süreni kendin sınırlamak öz denetimdir.' }, { t: '“Bir video daha” deyip izlemeye devam ederim.', fb: 'Kendine sınır koymazsan yorgunluk ve sınav kaygısı artar.' }, { t: 'Telefonu yatağa götürüp gizlice izlerim.', fb: 'Gizlemek sorunu çözmez; uyku ve dinlenme senin sorumluluğun.' }], why: 'Ekran süresini kendin sınırlamak, kendine karşı sorumluluğundur.' },
+  { r: 0, v: 'sorumluluk', ch: 'web', from: 'Açılır pencere', av: '!', say: [{ w: 'narr', t: 'Okulun sana emanet ettiği tablette çalışırken bir pencere açıldı:' }, { w: 'them', t: 'TEBRİKLER! Bedava oyunu hemen indir ▶ hizli-oyun.example' }], q: 'Ne yaparsın?',
+    o: [{ t: 'İndirmem, pencereyi kapatır ve öğretmenime söylerim.', fb: 'Emanet cihazı korumak sorumlu bir davranıştır.' }, { t: 'Bedava ise indiririm, bir şey olmaz.', fb: 'Bilinmeyen sitelerden gelen dosyalar cihaza zarar verebilir.' }, { t: 'Arkadaşıma tableti verip onun indirmesini isterim.', fb: 'Başkasına yaptırmak riski ortadan kaldırmaz; tablet sana emanet.' }], why: 'Sana emanet edilen cihazı dikkatli kullanmak sorumluluktur.' },
+  { r: 0, v: 'mahremiyet', also: ['sorumluluk'], ch: 'game', from: 'Kartal_77', av: 'K', say: [{ w: 'them', t: 'Selam! Şifreni söylersen hesabına girip sana nadir kostüm yüklerim.' }], q: 'Ne cevap verirsin?',
+    o: [{ t: '“Şifremi kimseyle paylaşmam.” deyip yazışmayı bırakırım.', fb: 'Şifre kişiseldir; en yakın arkadaşınla bile paylaşılmaz.' }, { t: 'Kostüm için şifremi yazarım.', fb: 'Şifreni alan kişi hesabını ele geçirebilir.' }, { t: 'Şifremin sadece yarısını söylerim.', fb: 'Şifrenin bir parçası bile hesabını tehlikeye atar.' }], why: 'Şifre ve hesap bilgileri senin özel bilgindir; onları korumak mahremiyettir.' },
+  { r: 1, v: 'mahremiyet', also: ['saygi'], ch: 'life', from: 'Teneffüs', av: 'F', say: [{ w: 'narr', t: 'Arkadaşın Zeynep ile çok komik bir fotoğraf çektiniz. Zeynep fotoğrafta gözlerini kapatmış.' }], q: 'Fotoğrafı sınıf grubunda paylaşmak istiyorsun. Ne yaparsın?',
+    o: [{ t: 'Önce Zeynep’e sorarım; istemezse paylaşmam.', fb: 'Başkasının fotoğrafını paylaşmadan önce izin almak onun mahremiyetine saygıdır.' }, { t: 'Komik olduğu için hemen paylaşırım.', fb: 'Sana komik gelen bir fotoğraf onu utandırabilir.' }, { t: 'Paylaşırım, isterse sonra sildiririm.', fb: 'İnternete düşen fotoğraf kopyalanabilir; silmek her zaman yetmez.' }], why: 'Başkasının fotoğrafı da onun özel bilgisidir; izin almak mahremiyete saygıdır.' },
+  { r: 1, v: 'mahremiyet', ch: 'web', from: 'super-yarisma.example', av: '?', say: [{ w: 'them', t: 'Yarışmaya katıl, tablet kazan! Adını, okulunu, sınıfını ve ev adresini yaz.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Bilgilerimi yazmam, önce aileme sorarım.', fb: 'Kişisel bilgiler seni bulmak için kullanılabilir.' }, { t: 'Tablet için bütün bilgilerimi yazarım.', fb: 'Tanımadığın sitelere adres ve okul bilgisi verilmez.' }, { t: 'Sadece ev adresimi yazarım.', fb: 'Ev adresi en korunması gereken bilgilerden biridir.' }], why: 'Adres, okul ve sınıf gibi bilgiler özeldir; onları korumak mahremiyettir.' },
+  { r: 1, v: 'saygi', also: ['mahremiyet'], ch: 'life', from: 'Evde', av: 'T', say: [{ w: 'narr', t: 'Ablanın telefonu masada açık kalmış. Ekranda arkadaşlarıyla yazışmaları görünüyor.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Mesajlarına bakmam, telefonu kilitleyip ablama veririm.', fb: 'Başkasının yazışmalarını okumamak onun özel alanına saygıdır.' }, { t: 'Kimse görmeden birkaç mesajı okurum.', fb: 'Gizlice okumak güveni zedeler.' }, { t: 'Mesajların fotoğrafını çekip arkadaşlarıma gösteririm.', fb: 'Başkasının yazışmasını yaymak hem saygısızlık hem mahremiyet ihlalidir.' }], why: 'Başkalarının özel alanına girmemek saygıdır.' },
+  { r: 1, v: 'saygi', ch: 'web', from: 'Video yorumları', av: 'Y', say: [{ w: 'them', t: 'Mert: Bence bu oyunun en güzel bölümü çöl bölümü.' }, { w: 'narr', t: 'Sen çöl bölümünü hiç sevmiyorsun.' }], q: 'Ne yazarsın?',
+    o: [{ t: '“Ben orman bölümünü daha çok sevdim, ama zevkler farklı.”', fb: 'Farklı düşünsen de kibar bir dille yazmak saygıdır.' }, { t: '“Çöl bölümü mü? Hiç anlamıyorsun!”', fb: 'Kırıcı sözler tartışmayı büyütür.' }, { t: 'Mert’in yorumunu herkesle birlikte alay konusu yaparım.', fb: 'Alay etmek karşındakini incitir.' }], why: 'Farklı fikirlere kibarca karşılık vermek saygıdır.' },
+  { r: 2, v: 'empati', also: ['yardim'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: 'S', say: [{ w: 'narr', t: 'Sınıfa yeni gelen Ali gruba eklenmemiş. Teneffüste ödevleri kaçırdığını, kendini yalnız hissettiğini söyledi.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Öğretmenimize Ali’nin eklenmesini söyler, ona merhaba yazarım.', fb: 'Kendini Ali’nin yerine koyup onu dahil etmek empatidir.' }, { t: 'Bu benim işim değil, karışmam.', fb: 'Dışarıda kalmak üzücüdür; küçük bir adım onu çok mutlu edebilir.' }, { t: 'Gruba “yeni gelen biraz garip” yazarım.', fb: 'Arkasından konuşmak onu daha çok yalnız hissettirir.' }], why: 'Başkasının ne hissettiğini anlayıp ona göre davranmak empatidir.' },
+  { r: 2, v: 'empati', also: ['saygi'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: 'S', say: [{ w: 'them', t: 'Can: yarin sinav saat kacda basliyo' }, { w: 'them', t: 'Efe: “basliyo” ne ya, yazmayı öğren önce' }, { w: 'narr', t: 'Birkaç kişi de gülen yüz göndermeye başladı.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Gülmeye katılmam, Can’ın sorusunu kibarca cevaplarım.', fb: 'Alaya katılmayıp soruyu cevaplamak Can’ın kendini kötü hissetmesini önler.' }, { t: 'Ben de gülen yüz gönderirim.', fb: 'Herkes güldüğünde Can kendini çok kötü hissedebilir.' }, { t: 'Can’ın mesajının ekran görüntüsünü başka gruba atarım.', fb: 'Yaymak alayı büyütür; bu siber zorbalığa dönüşebilir.' }], why: 'Can’ın yerinde olsan ne hissedeceğini düşünmek empatidir.' },
+  { r: 2, v: 'saygi', also: ['empati'], ch: 'game', from: 'Maç sonu', av: 'M', say: [{ w: 'narr', t: 'Çevrim içi maçı kaybettin.' }, { w: 'them', t: 'Rakip: İyi oyundu, çok zorladın!' }], q: 'Ne yazarsın?',
+    o: [{ t: '“Sen de çok iyiydin, tebrikler!”', fb: 'Kaybettiğinde bile nazik olmak fair-play ve saygıdır.' }, { t: 'Kızgınlıkla hakaret yazarım.', fb: 'Hakaret oyunun keyfini herkes için bozar.' }, { t: '“Hile yaptın!” diye herkese şikâyet ederim.', fb: 'Kanıt olmadan suçlamak haksızlıktır.' }], why: 'Kazansan da kaybetsen de rakibine nazik davranmak saygıdır.' },
+  { r: 2, v: 'empati', also: ['saygi', 'mahremiyet'], ch: 'chat', from: 'Deniz', av: 'D', say: [{ w: 'them', t: 'Bak Selin’in düştüğü video, herkese gönder!' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Göndermem; Selin’in nasıl hissedeceğini düşünür, Deniz’e de göndermemesini söylerim.', fb: 'Kendini Selin’in yerine koymak, utandırıcı bir videoyu yaymanı engeller.' }, { t: 'Komik olduğu için herkese gönderirim.', fb: 'Bir kişinin utandığı anı yaymak onu derinden üzebilir.' }, { t: 'Sadece en yakın arkadaşıma gönderirim.', fb: 'Bir kişiye göndermek de videonun yayılmasına katkıdır.' }], why: 'Başkasının utanacağı bir şeyi yaymamak, onun duygusunu anlamaktır.' },
+  { r: 3, v: 'durustluk', ch: 'life', from: 'Ödev zamanı', av: 'Ö', say: [{ w: 'narr', t: 'Fen ödevi için bir sitede çok güzel bir yazı buldun.' }], q: 'Ödevine nasıl yazarsın?',
+    o: [{ t: 'Okuyup kendi cümlelerimle yazarım, kaynağı da belirtirim.', fb: 'Kaynak göstermek, emeğin sahibine saygı ve dürüstlüktür.' }, { t: 'Yazıyı aynen kopyalayıp adımı yazarım.', fb: 'Başkasının yazısını kendininmiş gibi göstermek dürüst değildir.' }, { t: 'Arkadaşımın ödevini kopyalarım.', fb: 'Kopya hem senin öğrenmeni engeller hem de haksızlıktır.' }], why: 'Başkasının emeğini kendininmiş gibi göstermemek dürüstlüktür.' },
+  { r: 3, v: 'durustluk', also: ['saygi'], ch: 'game', from: 'Oyun', av: '★', say: [{ w: 'narr', t: 'Oyunda bir hata buldun: bir duvara çarpınca sınırsız puan kazanıyorsun. Sıralamada birinci olabilirsin.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Hatayı kullanmam, oyunun yapımcılarına bildiririm.', fb: 'Haksız kazançtan uzak durmak ve hatayı bildirmek dürüstlüktür.' }, { t: 'Birinci olana kadar hatayı kullanırım.', fb: 'Hileyle kazanılan birincilik diğer oyunculara haksızlıktır.' }, { t: 'Hatayı arkadaşlarıma söylerim, birlikte kullanırız.', fb: 'Hileyi yaymak haksızlığı büyütür.' }], why: 'Hile yapmamak ve kurallara uymak dürüstlüktür.' },
+  { r: 3, v: 'durustluk', also: ['sorumluluk'], ch: 'chat', from: 'Aile Grubu', av: 'A', say: [{ w: 'them', t: 'SON DAKİKA!!! Yarın bütün okullar tatil! Herkese gönderin!!!' }, { w: 'narr', t: 'Mesajda kaynak yok; resmî bir açıklama göremiyorsun.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Paylaşmadan önce okulumun ya da resmî kurumların sayfasından kontrol ederim.', fb: 'Doğruluğundan emin olmadığın bilgiyi yaymamak dürüst ve güvenilir olmaktır.' }, { t: 'Hemen bütün gruplara gönderirim.', fb: 'Yanlış bilgi hızla yayılır ve insanları yanıltır.' }, { t: '“Kesin doğru” yazıp kendim de bir şeyler eklerim.', fb: 'Bilgiyi değiştirmek yanlışı daha da büyütür.' }], why: 'Doğruluğunu kontrol etmeden bilgi paylaşmamak dürüstlüktür.' },
+  { r: 3, v: 'durustluk', also: ['saygi', 'sorumluluk'], ch: 'life', from: 'Okul bilgisayarı', av: 'B', say: [{ w: 'narr', t: 'Okul bilgisayarında arkadaşın Ece hesabından çıkmayı unutmuş. Profili açık duruyor.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Hiçbir şeye dokunmadan çıkış yapar, Ece’ye söylerim.', fb: 'Başkasının hesabını kullanmamak güvenilir olmaktır.' }, { t: 'Şaka olsun diye onun adına komik bir paylaşım yaparım.', fb: 'Başkasının adına yazmak onu zor durumda bırakır ve güveni bozar.' }, { t: 'Mesajlarına bakar, sonra kapatırım.', fb: 'Kimse görmese de başkasının hesabını karıştırmak doğru değildir.' }], why: 'Kimse görmese bile doğru davranmak dürüstlüktür.' },
+  { r: 4, v: 'yardim', also: ['empati', 'sorumluluk'], ch: 'sms', from: 'Babaanne', av: 'B', say: [{ w: 'them', t: 'Yavrum bana mesaj geldi: “Kargonuz bekliyor, 5 TL ödeyin” diyor. Linke tıklayıp kart bilgimi yazayım mı?' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Tıklamamasını söyler, sahte mesajları nasıl anlayacağını sabırla anlatırım.', fb: 'Büyüklerimize güvenli internette yardım etmek yardımseverliktir.' }, { t: '“Bilmiyorum” deyip ilgilenmem.', fb: 'Sen yardım etmezsen babaannen dolandırılabilir.' }, { t: 'Kart bilgisini benim yazmamı ister, ben yazarım.', fb: 'Sahte sitelere kart bilgisi yazılmaz; kim yazarsa yazsın tehlikelidir.' }], why: 'Zorlanan birine sabırla destek olmak yardımseverliktir.' },
+  { r: 4, v: 'yardim', also: ['empati'], ch: 'chat', from: 'Arkadaşın Ada', av: 'A', say: [{ w: 'them', t: 'Biri bana her gün kötü mesajlar atıyor, çok üzülüyorum. Ne yapacağımı bilmiyorum.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Ekran görüntüsü alıp kişiyi engellemesine ve bir büyüğe anlatmasına yardım ederim.', fb: 'Siber zorbalığa uğrayan arkadaşının yanında olmak yardımseverliktir.' }, { t: '“Boş ver, geçer” deyip konuyu değiştiririm.', fb: 'Zorbalık kendi kendine geçmeyebilir; desteğe ihtiyacı var.' }, { t: 'Ben de o kişiye daha kötü mesajlar yazarım.', fb: 'Karşılık vermek olayı büyütür ve seni de zorbalığa karıştırır.' }], why: 'Zor durumdaki arkadaşına doğru yolu göstermek yardımseverliktir.' },
+  { r: 4, v: 'yardim', also: ['mahremiyet'], ch: 'chat', from: 'Arkadaşın Emir', av: 'E', say: [{ w: 'them', t: 'Ödev sistemine bir türlü giremiyorum. Şifremi sana söyleyeyim, benim yerime ödevi yükler misin?' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Şifresini almam; giriş adımlarını ona gösterip kendisinin girmesine yardım ederim.', fb: 'Yardım ederken şifreyi paylaşmamak hem yardımsever hem güvenlidir.' }, { t: 'Şifresini alıp ödevini yüklerim.', fb: 'Şifreler paylaşılmaz; yardım etmenin güvenli yolları var.' }, { t: '“Kendin hallet” der, yardım etmem.', fb: 'Biraz zaman ayırmak arkadaşın için büyük bir destek olur.' }], why: 'Güvenli bir şekilde destek olmak yardımseverliktir.' },
+  { r: 4, v: 'yardim', also: ['sorumluluk', 'empati'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: '?', say: [{ w: 'them', t: 'Bilinmeyen numara: Okul hesabınız kapanacak! Hemen giriş yapın ▶ okul-giris.example' }, { w: 'narr', t: 'Bazı arkadaşların “ben girdim” yazmaya başladı.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Gruba “Tıklamayın, bu sahte olabilir” yazar, öğretmenime haber veririm.', fb: 'Arkadaşlarını uyarmak herkesin güvenliğine katkıdır.' }, { t: 'Herkes girdiyse ben de girerim.', fb: 'Herkesin yapması bir şeyi güvenli yapmaz.' }, { t: 'Ben girmem ama kimseye de bir şey söylemem.', fb: 'Kendini korumak iyi; arkadaşlarını da uyarmak daha iyi.' }], why: 'Başkalarını tehlikeye karşı uyarmak yardımseverlik ve dijital vatandaşlıktır.' }
+];
+function playQuiz(root, hud, done) {
+  const list = shuffle([0, 1, 2, 3, 4].flatMap(r => shuffle(SC.filter(s => s.r === r)).slice(0, 2)));
+  let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">Durum ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  function scene() {
+    H();
+    const s = list[n], ch = CH[s.ch], order = shuffle([0, 1, 2]);
+    root.innerHTML = `<div class="scn screen">
+      <div><div class="steps"><span class="on" id="st1">1. Ne yaparsın?</span><span id="st2">2. Hangi değer?</span></div>
+        <div class="msg" style="--ch:${ch[1]}"><div class="msg-head"><span class="av">${esc(s.av)}</span><div><b>${esc(s.from)}</b><small>${ch[0]}</small></div></div>
+          <div class="msg-body">${s.say.map((m, k) => `<div class="bubble ${m.w === 'narr' ? 'narr' : ''}" style="animation-delay:${k * .35}s">${esc(m.t)}</div>`).join('')}</div></div></div>
+      <div id="right" class="card"><p class="q" style="margin-top:0">${esc(s.q)}</p>
+        <div class="opts">${order.map((k, i) => `<button type="button" class="opt" data-k="${k}"><kbd>${i + 1}</kbd><span>${esc(s.o[k].t)}</span></button>`).join('')}</div><div id="fb"></div></div>
+    </div>`;
+    let answered = false;
+    const choose = btn => {
+      if (answered) return; answered = true;
+      const k = +btn.dataset.k, ok = k === 0;
+      root.querySelectorAll('.opt').forEach(b => { b.disabled = true; const kk = +b.dataset.k; b.classList.add(kk === 0 ? 'ok' : b === btn ? 'no' : 'dim'); });
+      ok ? SFX.ok() : SFX.no(); if (ok) score += 10; H();
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru seçim!' : 'Bir daha düşünelim.'}</b> ${esc(s.o[k].fb)}${ok ? '' : `<br><b>Doğrusu:</b> ${esc(s.o[0].t)}`}
+        <p style="margin:12px 0 0"><button type="button" class="btn" id="nextStep">Pusulaya geç ▶</button></p></div>`;
+      say(ok ? 'Doğru seçim.' : 'Doğrusu: ' + s.o[0].t);
+      $('#nextStep').focus(); $('#nextStep').onclick = () => pick(s, ok);
+    };
+    root.querySelectorAll('.opt').forEach(b => b.onclick = () => choose(b));
+    const keys = e => { if (!answered && /^[1-3]$/.test(e.key)) { const b = root.querySelectorAll('.opt')[+e.key - 1]; if (b) choose(b); } };
+    listen(document, 'keydown', keys);
+  }
+  function pick(s, bOk) {
+    $('#st1').className = 'done'; $('#st2').className = 'on';
+    let sel = -1, locked = false;
+    $('#right').innerHTML = `<div class="pickhead"><p class="q" style="margin-top:0">Doğru davranış: <span style="font-weight:normal">“${esc(s.o[0].t)}”</span></p><p>Bu davranış en çok <b>hangi değeri</b> gösteriyor? Pusulada bir dilime dokun.</p></div>
+      <div id="cmp">${compassSVG([], 'pick', -1)}</div><div class="selname" id="selname" aria-live="polite"></div>
+      <div class="pickbar"><button type="button" class="btn ghost" id="pv" aria-label="Önceki değer">◀</button><button type="button" class="btn" id="okV" disabled>Onayla</button><button type="button" class="btn ghost" id="nv" aria-label="Sonraki değer">▶</button></div><div id="fb2"></div>`;
+    const setSel = i => {
+      if (locked) return;
+      sel = (i + 6) % 6; SFX.spin();
+      const el = $('#cmp svg');
+      el.querySelector('.needle').style.transform = `rotate(${sel * 60}deg)`;
+      el.querySelectorAll('.seg').forEach((p, k) => p.classList.toggle('sel', k === sel));
+      $('#selname').innerHTML = `<span style="color:${VALUES[sel].hex};-webkit-text-stroke:.6px #282342">${VALUES[sel].name}</span>`;
+      $('#okV').disabled = false;
+    };
+    $('#cmp').addEventListener('click', e => { const h = e.target.closest('[data-v]'); if (h) setSel(+h.dataset.v); });
+    $('#pv').onclick = () => setSel(sel < 0 ? 0 : sel - 1); $('#nv').onclick = () => setSel(sel < 0 ? 0 : sel + 1);
+    listen(document, 'keydown', e => { if (e.key === 'ArrowLeft') setSel(sel < 0 ? 0 : sel - 1); else if (e.key === 'ArrowRight') setSel(sel < 0 ? 0 : sel + 1); });
+    $('#okV').onclick = () => {
+      locked = true;
+      const main = VI[s.v], vOk = sel === main ? 2 : (s.also || []).some(x => VI[x] === sel) ? 1 : 0;
+      score += vOk === 2 ? 10 : vOk ? 5 : 0; H();
+      items.push({ v: s.v, ok: bOk && vOk === 2, t: s.q + ' ' + s.o[0].t });
+      ['pv', 'nv', 'okV'].forEach(id => $('#' + id).disabled = true);
+      vOk === 2 ? SFX.ok() : vOk ? SFX.tick() : SFX.no();
+      const V = VALUES[main], last = n === list.length - 1;
+      $('#fb2').innerHTML = `<div class="fb ${vOk === 2 ? 'ok' : vOk ? 'mid' : 'no'}"><b>${vOk === 2 ? 'Pusulan doğru gösteriyor!' : vOk ? 'Yakın! Bu değer de var ama asıl değer başka.' : 'Pusula başka yönü gösteriyor.'}</b>
+        ${vOk === 2 ? '' : ` Asıl değer: <b style="color:${V.hex}">${V.name}</b>.`} ${esc(s.why)}
+        <p style="margin:12px 0 0"><button type="button" class="btn" id="nx">${last ? 'Sonucu gör ▶' : 'Sonraki durum ▶'}</button></p></div>`;
+      say((vOk === 2 ? 'Doğru değer. ' : 'Asıl değer ' + V.name + '. ') + s.why);
+      $('#nx').focus();
+      $('#nx').onclick = () => { cleanup(); if (last) done({ score, max: list.length * 20, items }); else { n++; scene(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+    };
+  }
+  scene();
+}
+
+/* ---- 02 Değer Sepetleri: davranışı doğru değer sepetine sürükle ---- */
+const DD = [
+  { v: 'sorumluluk', t: 'Ödevimi son güne bırakmadan zamanında teslim ederim.' },
+  { v: 'sorumluluk', t: 'Okulun tabletini dikkatli kullanır, işim bitince şarja takarım.' },
+  { v: 'saygi', t: 'Farklı düşünen birine kibar bir dille cevap yazarım.' },
+  { v: 'saygi', t: 'Oyunda kaybedince rakibimi tebrik ederim.' },
+  { v: 'mahremiyet', t: 'Arkadaşımın fotoğrafını paylaşmadan önce izin isterim.' },
+  { v: 'mahremiyet', t: 'Ev adresimi ve şifremi internette kimseyle paylaşmam.' },
+  { v: 'durustluk', t: 'Ödevde kullandığım bilginin kaynağını yazarım.' },
+  { v: 'durustluk', t: 'Oyundaki hatayı kullanmak yerine yapımcılara bildiririm.' },
+  { v: 'empati', t: 'Mesaj yazmadan önce “Bunu okuyunca ne hisseder?” diye düşünürüm.' },
+  { v: 'empati', t: 'Alay edilen arkadaşımın kendini nasıl hissettiğini düşünürüm.' },
+  { v: 'yardim', t: 'Babaanneme sahte mesajları nasıl tanıyacağını anlatırım.' },
+  { v: 'yardim', t: 'Ödev sistemine giremeyen arkadaşıma adımları gösteririm.' }
+];
+function playBaskets(root, hud, done) {
+  const list = shuffle(DD); let n = 0, score = 0; const items = []; const counts = {};
+  const H = () => hud(`<span class="chip">Kart ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="dd"><div class="deck" id="deck"></div>
+    <div class="baskets">${VALUES.map((v, i) => `<button type="button" class="basket" data-v="${v.id}" style="--c:${v.hex}">${svg(v.icon)}<span>${v.name}</span><span class="n">0</span></button>`).join('')}</div>
+    <div id="ddfb" aria-live="polite"></div></div>`;
+  let busy = false;
+  function card() {
+    H(); busy = false;
+    const c = list[n];
+    $('#deck').innerHTML = `<div class="ddcard" id="ddc" tabindex="0">${esc(c.t)}<small>Kartı doğru değerin sepetine sürükle ya da sepete dokun.</small></div>`;
+    $('#ddfb').innerHTML = '';
+    const el = $('#ddc'); let sx = 0, sy = 0, drag = false;
+    el.addEventListener('pointerdown', e => { if (busy) return; drag = true; sx = e.clientX; sy = e.clientY; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
+    el.addEventListener('pointermove', e => {
+      if (!drag) return;
+      el.style.transform = `translate(${e.clientX - sx}px,${e.clientY - sy}px) rotate(${(e.clientX - sx) / 30}deg)`;
+      el.style.pointerEvents = 'none'; const b = document.elementFromPoint(e.clientX, e.clientY); el.style.pointerEvents = '';
+      root.querySelectorAll('.basket').forEach(x => x.classList.toggle('hot', !!b && b.closest('.basket') === x));
+    });
+    el.addEventListener('pointerup', e => {
+      if (!drag) return; drag = false; el.classList.remove('drag');
+      el.style.pointerEvents = 'none'; const b = document.elementFromPoint(e.clientX, e.clientY); el.style.pointerEvents = '';
+      root.querySelectorAll('.basket').forEach(x => x.classList.remove('hot'));
+      const bk = b && b.closest('.basket');
+      if (bk) drop(bk.dataset.v); else el.style.transform = '';
+    });
+  }
+  function drop(v) {
+    if (busy) return; busy = true;
+    const c = list[n], ok = v === c.v, el = $('#ddc'), target = root.querySelector(`.basket[data-v="${c.v}"]`);
+    items.push({ v: c.v, ok, t: c.t });
+    if (ok) {
+      score += 10; SFX.ok();
+      counts[c.v] = (counts[c.v] || 0) + 1; target.querySelector('.n').textContent = counts[c.v];
+      const er = el.getBoundingClientRect(), tr = target.getBoundingClientRect();
+      el.classList.add('fly'); el.style.transform = `translate(${tr.left + tr.width / 2 - (er.left + er.width / 2)}px,${tr.top - (er.top + er.height / 2)}px) scale(.2)`;
+      $('#ddfb').innerHTML = `<div class="fb ok"><b>Doğru sepet!</b> ${vtag(c.v)} ${VALUES[VI[c.v]].def}</div>`;
+      say('Doğru sepet: ' + VALUES[VI[c.v]].name);
+      setTimeout(next, 1100);
+    } else {
+      SFX.no();
+      const wrong = root.querySelector(`.basket[data-v="${v}"]`); wrong.classList.remove('shake'); void wrong.offsetWidth; wrong.classList.add('shake');
+      el.style.transform = ''; target.classList.add('right');
+      $('#ddfb').innerHTML = `<div class="fb no"><b>Bu davranış başka bir sepete ait.</b> Doğru sepet: ${vtag(c.v)}<br>${VALUES[VI[c.v]].def}
+        <p style="margin:10px 0 0"><button type="button" class="btn sm" id="ddn">Devam ▶</button></p></div>`;
+      say('Doğru sepet: ' + VALUES[VI[c.v]].name);
+      $('#ddn').focus(); $('#ddn').onclick = () => { target.classList.remove('right'); next(); };
+    }
+    H();
+  }
+  function next() { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items }); } else card(); }
+  root.querySelectorAll('.basket').forEach(b => b.onclick = () => drop(b.dataset.v));
+  card();
+}
+
+/* ---- 03 Pusula Kartları: değere uygun mu (sağ), aykırı mı (sol)? ---- */
+const SW = [
+  { v: 'mahremiyet', good: false, t: 'Arkadaşımın şifresini öğrenip gizlice hesabına girerim.', why: 'Başkasının hesabı ve şifresi onun özelidir.' },
+  { v: 'durustluk', good: true, t: 'Yanlış bilgi paylaştığımı fark edince düzeltirim.', why: 'Hatanı kabul edip düzeltmek dürüstlüktür.' },
+  { v: 'yardim', good: true, t: 'Oyunda yeni gelen oyunculara kuralları anlatırım.', why: 'Bilmeyene yol göstermek yardımseverliktir.' },
+  { v: 'saygi', good: false, t: 'Sınıf grubunda birinin hatasıyla dalga geçerim.', why: 'Dalga geçmek kişiyi küçük düşürür.' },
+  { v: 'sorumluluk', good: false, t: 'Annemin telefonundan izin almadan oyun içi alışveriş yaparım.', why: 'Kararlarının sonuçlarını düşünmek sorumluluktur; izinsiz harcama yapılmaz.' },
+  { v: 'mahremiyet', good: true, t: 'Fotoğrafta arkadaşımın yüzü görünüyorsa paylaşmadan önce ona sorarım.', why: 'İzin almak başkasının mahremiyetine saygıdır.' },
+  { v: 'empati', good: true, t: 'Üzgün olduğunu yazan arkadaşıma “Seni dinliyorum” derim.', why: 'Onu anlamaya çalışmak empatidir.' },
+  { v: 'durustluk', good: false, t: 'Başkasının çizimini kendi çizimimmiş gibi paylaşırım.', why: 'Başkasının emeğini sahiplenmek dürüst değildir.' },
+  { v: 'sorumluluk', good: true, t: 'Ekran süremi kendim sınırlar, ödevimi önce bitiririm.', why: 'Kendine sınır koymak öz denetim ve sorumluluktur.' },
+  { v: 'saygi', good: false, t: 'Tartışmada BÜYÜK HARFLERLE bağırır gibi yazarım.', why: 'Büyük harflerle yazmak bağırmak gibi algılanır.' },
+  { v: 'yardim', good: true, t: 'Siber zorbalığa uğrayan arkadaşımın bir büyüğe anlatmasına yardım ederim.', why: 'Zor durumdaki birine destek olmak yardımseverliktir.' },
+  { v: 'empati', good: false, t: 'Komik diye birinin utandığı videoyu herkese yayarım.', why: 'O kişinin ne hissedeceğini düşünmemek empatiden uzaktır.' },
+  { v: 'mahremiyet', good: false, t: 'Konumumu herkese açık şekilde paylaşırım.', why: 'Anlık konum seni bulmak için kullanılabilir.' },
+  { v: 'sorumluluk', good: true, t: 'Grup ödevinde bana düşen kısmı zamanında yaparım.', why: 'Görevini zamanında yapmak sorumluluktur.' }
+];
+function playSwipe(root, hud, done) {
+  const list = shuffle(SW); let n = 0, score = 0, streak = 0, best = 0; const items = [];
+  const H = () => hud(`<span class="chip">Kart ${Math.min(n + 1, list.length)} / ${list.length}</span>${streak >= 3 ? `<span class="chip" style="background:#ffb36b">Seri ${streak}</span>` : ''}<span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="sw"><p style="margin:0;color:#fff;text-shadow:1px 1px 0 var(--ink);font:bold 17px var(--font);text-align:center">Bu davranış değerlere <b>uygun</b> mu, <b>aykırı</b> mı?</p>
+    <div class="swzone" id="zone"></div>
+    <div class="swbtns"><button type="button" class="btn no" id="nBtn">◀ Aykırı</button><button type="button" class="btn yes" id="yBtn">Uygun ▶</button></div>
+    <div id="swfb" style="width:min(560px,100%)" aria-live="polite"></div></div>`;
+  let busy = false, cur = null;
+  function deal() {
+    H(); busy = false; $('#swfb').innerHTML = '';
+    const c = list[n], nx = list[n + 1];
+    $('#zone').innerHTML = (nx ? `<div class="swcard back" aria-hidden="true">${esc(nx.t)}</div>` : '') +
+      `<div class="swcard" id="cur" tabindex="0" style="animation:pop .4s both"><span class="stamp y">UYGUN</span><span class="stamp n">AYKIRI</span>${esc(c.t)}<span class="vt">Sürükle ya da düğmelere bas · ← →</span></div>`;
+    cur = $('#cur'); let sx = 0, dx = 0, drag = false;
+    const sy = cur.querySelector('.stamp.y'), sn = cur.querySelector('.stamp.n');
+    cur.addEventListener('pointerdown', e => { if (busy) return; drag = true; sx = e.clientX; dx = 0; cur.setPointerCapture(e.pointerId); cur.classList.add('drag'); });
+    cur.addEventListener('pointermove', e => { if (!drag) return; dx = e.clientX - sx; cur.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; sy.style.opacity = Math.max(0, dx / 110); sn.style.opacity = Math.max(0, -dx / 110); });
+    cur.addEventListener('pointerup', () => { if (!drag) return; drag = false; cur.classList.remove('drag'); if (Math.abs(dx) > 100) decide(dx > 0); else { cur.style.transform = ''; sy.style.opacity = sn.style.opacity = 0; } });
+  }
+  function decide(yes) {
+    if (busy) return; busy = true;
+    const c = list[n], ok = yes === c.good;
+    items.push({ v: c.v, ok, t: c.t });
+    if (ok) { streak++; best = Math.max(best, streak); score += 10; SFX.ok(); if (streak >= 3) toast('Seri: ' + streak + ' doğru üst üste!', 'ok', 1000); } else { streak = 0; SFX.no(); }
+    cur.querySelector(yes ? '.stamp.y' : '.stamp.n').style.opacity = 1;
+    cur.style.transform = `translateX(${yes ? 520 : -520}px) rotate(${yes ? 30 : -30}deg)`; cur.style.opacity = '0'; cur.style.transition = 'transform .45s ease-in,opacity .45s';
+    $('#swfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru!' : 'Dikkat!'}</b> Bu davranış değerlere <b>${c.good ? 'uygun' : 'aykırı'}</b>. ${vtag(c.v)} ${esc(c.why)}
+      <p style="margin:10px 0 0"><button type="button" class="btn sm" id="swn">${n === list.length - 1 ? 'Sonucu gör ▶' : 'Sonraki kart ▶'} <span class="small">(Enter)</span></button></p></div>`;
+    say((ok ? 'Doğru. ' : 'Dikkat. ') + c.why);
+    H(); $('#swn').focus();
+    $('#swn').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items, note: `En uzun doğru serin: ${best}.` }); } else deal(); };
+  }
+  $('#nBtn').onclick = () => decide(false); $('#yBtn').onclick = () => decide(true);
+  listen(document, 'keydown', e => { if (busy) return; if (e.key === 'ArrowLeft') decide(false); else if (e.key === 'ArrowRight') decide(true); });
+  deal();
+}
+
+/* ---- 04 Grup Sohbeti: kararlarınla ilerleyen sınıf grubu hikâyesi ---- */
+const STORY = [
+  { v: 'empati', say: [['Mert', 'Bakın Ali’nin resim dersinde çizdiği at 😂😂'], ['Mert', '[fotoğraf]'], ['Zeynep', 'hahaha at mı köpek mi']],
+    q: 'Ali gruba yeni katıldı. Ne yazarsın?',
+    o: [{ r: 'good', t: 'Bence güzel olmuş. Hem Ali bunu okuyunca üzülür, gülmeyelim.', rep: [['Zeynep', 'Haklısın, özür dilerim Ali 🙏'], ['Ali', 'Teşekkürler… biraz utanmıştım.']], fb: 'Ali’nin yerine kendini koyup alaya “dur” dedin.' },
+        { r: 'ok', t: '(Hiçbir şey yazmam.)', rep: [['Mert', 'Bir tane daha atayım mı? 😂'], ['Ali', '…']], fb: 'Sessiz kalınca alay devam edebilir. Kibarca “dur” demek Ali’yi korur.' },
+        { r: 'bad', t: '😂😂 aynen köpek', rep: [['Mert', 'Hahaha'], ['Ali', 'Gruptan çıkıyorum.']], fb: 'Alaya katılmak Ali’yi çok üzdü ve gruptan uzaklaştırdı.' }] },
+  { v: 'mahremiyet', say: [['Zeynep', 'Cuma Ali’nin doğum günüymüş! Sürpriz yapalım 🎉'], ['Zeynep', 'Ali’nin ev adresini bilen var mı? Buraya yazın']],
+    q: 'Sen Ali’nin adresini biliyorsun. Ne yaparsın?',
+    o: [{ r: 'good', t: 'Adres gruba yazılmaz. Sürprizi okulda yapalım ya da Ali’nin ailesine öğretmenimizle soralım.', rep: [['Zeynep', 'Doğru, grupta herkes görüyor. Okulda yapalım!']], fb: 'Ev adresi özel bilgidir; grupta herkes görebilir.' },
+        { r: 'ok', t: 'Zeynep’e özelden yazarım.', rep: [['Zeynep', 'Tamam, özelden bekliyorum.']], fb: 'Grupta yazmamak iyi; ama başkasının adresini izinsiz vermek yine de doğru değil.' },
+        { r: 'bad', t: 'Adresini gruba yazarım.', rep: [['Mert', 'Kaydettim 😎'], ['Ali', 'Adresimi neden herkesle paylaştınız?']], fb: 'Başkasının adresini paylaşmak onun mahremiyetini çiğner.' }] },
+  { v: 'durustluk', say: [['Mert', 'Yarınki sınavın soruları bende!! 😎'], ['Mert', 'Linke tıklayın: sinav-cevap.example']],
+    q: 'Ne yaparsın?',
+    o: [{ r: 'good', t: 'Bu hem kopya olur hem de sahte bir link olabilir. Tıklamıyorum, kendim çalışacağım.', rep: [['Ece', 'Ben de çalışacağım, birlikte tekrar yapalım mı?']], fb: 'Hileye “hayır” demek ve doğru yoldan çalışmak dürüstlüktür.' },
+        { r: 'ok', t: 'Tıklamam ama bir şey de yazmam.', rep: [['Zeynep', 'Ben tıkladım, açılmadı…']], fb: 'Tıklamaman iyi; arkadaşlarını da uyarabilirdin.' },
+        { r: 'bad', t: 'Hemen gönder, herkes de baksın!', rep: [['Ece', 'Bu kopya değil mi?'], ['Mert', 'Link de açılmıyor zaten…']], fb: 'Kopya hem haksızlık hem de seni dolandırıcılara açık hâle getirir.' }] },
+  { v: 'saygi', say: [['Ece', 'Bence proje konumuz uzay olsun.'], ['Mert', 'SAÇMA BİR FİKİR, HİÇBİR ŞEY BİLMİYORSUN ECE']],
+    q: 'Grupta tartışma büyüyor. Ne yazarsın?',
+    o: [{ r: 'good', t: 'Arkadaşlar sakin olalım. Herkes fikrini kibarca yazsın, sonra oylayalım.', rep: [['Mert', 'Haklısın, sert yazdım. Özür dilerim Ece.'], ['Ece', 'Tamam, oylayalım 👍']], fb: 'Farklı fikirlere kibarca yaklaşmak saygıdır.' },
+        { r: 'ok', t: '(Grubu sessize alırım.)', rep: [['Ece', '…']], fb: 'Kendini korumak anlaşılır; ama tartışmayı yatıştırmak herkese iyi gelir.' },
+        { r: 'bad', t: 'ASIL SEN BİLMİYORSUN MERT!!!', rep: [['Mert', 'SENİ KİM ÇAĞIRDI'], ['Zeynep', 'Of yine kavga…']], fb: 'Bağırarak yazmak tartışmayı büyütür.' }] },
+  { v: 'yardim', say: [['Ali', '(özel mesaj) Merhaba… ödev sistemine giremiyorum, ödev yarın teslim 😟']],
+    q: 'Ali sana özelden yazdı. Ne yaparsın?',
+    o: [{ r: 'good', t: 'Merak etme! Adım adım birlikte yapalım. Şifreni bana söyleme, sen yaz.', rep: [['Ali', 'Girdim!! Çok teşekkür ederim 🙏']], fb: 'Şifresini istemeden yol göstermek güvenli bir yardımdır.' },
+        { r: 'ok', t: 'Öğretmenine yazmanı öneririm.', rep: [['Ali', 'Tamam, deneyeceğim.']], fb: 'İyi bir öneri; biraz zaman ayırıp birlikte deneseydin daha hızlı çözülürdü.' },
+        { r: 'bad', t: 'Şifreni ver, senin yerine ben gireyim.', rep: [['Ali', 'Şifremi vermem doğru mu bilmiyorum…']], fb: 'Şifre paylaşılmaz; yardım etmenin güvenli yolları var.' }] }
+];
+function playStory(root, hud, done) {
+  let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">Karar ${Math.min(n + 1, STORY.length)} / ${STORY.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="chatwrap">
+    <div class="phone"><div class="scr"><div class="bar"><span class="av">5B</span><div><b>5-B Sınıf Grubu</b><small>Ece, Mert, Zeynep, Ali, sen</small></div></div><div class="log" id="log"></div></div></div>
+    <div class="card choices" id="ch"><p class="muted" style="margin:0">Mesajlar geliyor…</p></div></div>`;
+  const log = $('#log'); let alive = true; onLeave(() => { alive = false; });
+  const add = (who, t, me) => { const d = document.createElement('div'); d.className = 'bubble' + (me ? ' me' : ''); d.innerHTML = (me ? '' : `<b class="who">${esc(who)}</b>`) + esc(t); log.appendChild(d); log.scrollTop = log.scrollHeight; };
+  async function type(lines) {
+    for (const [who, t] of lines) {
+      if (!alive) return;
+      const ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(ty); log.scrollTop = log.scrollHeight;
+      await wait(REDUCE ? 50 : 650 + Math.min(900, t.length * 12)); if (!alive) return;
+      ty.remove(); add(who, t); tone(1200, .05, 'sine', .03);
+    }
+  }
+  async function node() {
+    H(); const s = STORY[n];
+    $('#ch').innerHTML = '<p class="muted" style="margin:0">Mesajlar geliyor…</p>';
+    await type(s.say); if (!alive) return;
+    const order = shuffle([0, 1, 2]);
+    $('#ch').innerHTML = `<p class="q">${esc(s.q)}</p><div class="opts">${order.map((k, i) => `<button type="button" class="opt" data-k="${k}"><kbd>${i + 1}</kbd><span>${esc(s.o[k].t)}</span></button>`).join('')}</div><div id="sfb"></div>`;
+    let answered = false;
+    const choose = async btn => {
+      if (answered) return; answered = true;
+      const c = s.o[+btn.dataset.k], pts = c.r === 'good' ? 20 : c.r === 'ok' ? 8 : 0;
+      score += pts; items.push({ v: s.v, ok: c.r === 'good', t: s.q + ' → ' + c.t });
+      $('#ch').querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b !== btn) b.classList.add('dim'); });
+      if (c.r !== 'ok') btn.classList.add(c.r === 'good' ? 'ok' : 'no');
+      add('sen', c.t, true); c.r === 'good' ? SFX.ok() : c.r === 'ok' ? SFX.tick() : SFX.no(); H();
+      await type(c.rep); if (!alive) return;
+      const best = s.o.find(o => o.r === 'good'), last = n === STORY.length - 1;
+      $('#sfb').innerHTML = `<div class="fb ${c.r === 'good' ? 'ok' : c.r === 'ok' ? 'mid' : 'no'}"><b>${c.r === 'good' ? 'Harika karar!' : c.r === 'ok' ? 'Fena değil.' : 'Bu karar birini üzdü.'}</b> ${vtag(s.v)} ${esc(c.fb)}
+        ${c.r !== 'good' ? `<br><b>Daha iyisi:</b> ${esc(best.t)}` : ''}
+        <p style="margin:10px 0 0"><button type="button" class="btn sm" id="sn">${last ? 'Hikâyenin sonu ▶' : 'Sohbete devam ▶'}</button></p></div>`;
+      say(c.fb); $('#sn').focus();
+      $('#sn').onclick = () => { if (last) finish(); else { n++; node(); } };
+    };
+    $('#ch').querySelectorAll('.opt').forEach(b => b.onclick = () => choose(b));
+    const keys = e => { if (!answered && /^[1-3]$/.test(e.key)) { const b = $('#ch').querySelectorAll('.opt')[+e.key - 1]; if (b) choose(b); } };
+    listen(document, 'keydown', keys);
+  }
+  function finish() {
+    const good = items.filter(x => x.ok).length;
+    const end = good >= 4 ? 'Grubun havası çok güzelleşti. Herkes sana güveniyor: Grup Kahramanı!' : good >= 2 ? 'Bazı kararların grubu iyileştirdi. Biraz daha cesaretle daha da iyi olur!' : 'Grupta pek çok kişi üzüldü. Tekrar oynayıp farklı kararlar deneyebilirsin.';
+    cleanup(); done({ score, max: STORY.length * 20, items, note: end });
+  }
+  node();
+}
+
+/* ---- 05 Nezaket Kalkanı: kalkanla doğru olanları yakala, yanlışlardan kaç ---- */
+const SHIELD_ROUNDS = [
+  { v: 'saygi', name: 'Saygı Turu', rule: 'Kibar ve saygılı yorumları yakala. Kırıcı olanlardan kaç!',
+    good: ['Harika olmuş!', 'Emeğine sağlık', 'İyi fikir, bence de', 'Yardımın için teşekkürler', 'Bir dahakine sen kazanırsın', 'Farklı düşünüyorum ama saygı duyarım'],
+    bad: ['Çok saçma!!', 'SUS ARTIK', 'Ne kötü çizmişsin', 'Sen anlamazsın', 'Kimse seni sevmiyor', 'Ezik'] },
+  { v: 'mahremiyet', name: 'Mahremiyet Turu', rule: 'Paylaşılabilecek bilgileri yakala. Özel bilgilerden kaç!',
+    good: ['Sevdiğim kitap', 'Yaptığım resim', 'Okul projemiz', 'Hobim: satranç', 'Sevdiğim hayvan', 'En sevdiğim renk'],
+    bad: ['Ev adresim', 'Şifrem', 'Telefon numaram', 'Anlık konumum', 'Doğrulama kodu', 'Okul numaram'] },
+  { v: 'durustluk', name: 'Dürüstlük Turu', rule: 'Doğru ve dürüst olanları yakala. Söylenti ve hileden kaç!',
+    good: ['Kaynağı belli haber', 'Kendi cümlelerimle ödev', 'Resmî okul duyurusu', 'Hatamı düzeltirim', 'Adil oyun', 'Kaynak gösteririm'],
+    bad: ['Kaynaksız SON DAKİKA', 'Kopya ödev', 'Herkese iletin!!!', 'Hile programı', 'Sahte hesap', 'Duyduğumu süsleyip yayarım'] }
+];
+function playShield(root, hud, done) {
+  root.innerHTML = `<div class="arena" id="arena" tabindex="0" aria-label="Oyun alanı: kalkanı fare, parmak ya da ok tuşlarıyla hareket ettir">
+      <div class="shield" id="sh"><svg viewBox="0 0 120 58"><path d="M6 10 Q60 -8 114 10 L108 40 Q60 62 12 40Z" fill="#ffd54a" stroke="#282342" stroke-width="4"/><circle cx="60" cy="26" r="14" fill="#fff" stroke="#282342" stroke-width="3"/><path d="M60 14l4 12-4 12-4-12z" fill="#ff5f9e" stroke="#282342" stroke-width="2"/></svg></div>
+    </div>
+    <div class="arenabtns"><button type="button" class="btn ghost" id="lb" aria-label="Sola">◀</button><button type="button" class="btn ghost" id="rb" aria-label="Sağa">▶</button></div>`;
+  const A = $('#arena'), sh = $('#sh');
+  let W = A.clientWidth, Hh = A.clientHeight, px = W / 2, target = null, vx = 0, round = 0, lives = 3, score = 0, raf = 0, last = 0, running = false;
+  const items = [], fl = [];
+  let queue = [], spawnT = 0;
+  const H = () => hud(`<span class="chip">${SHIELD_ROUNDS[Math.min(round, 2)].name} · ${Math.min(round + 1, 3)}/3</span><span class="chip">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" width="18" height="18">${ICON[k < lives ? 'heartFill' : 'heartOff']}</svg>`).join('')}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  const onResize = () => { W = A.clientWidth; Hh = A.clientHeight; px = Math.min(W - 60, Math.max(60, px)); };
+  listen(window, 'resize', onResize);
+  listen(A, 'pointermove', e => { const r = A.getBoundingClientRect(); target = e.clientX - r.left; });
+  listen(A, 'pointerdown', e => { const r = A.getBoundingClientRect(); target = e.clientX - r.left; });
+  const keys = {};
+  listen(document, 'keydown', e => { if (['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(e.key)) { keys[e.key.toLowerCase().replace('arrow', '')] = true; target = null; e.preventDefault(); } });
+  listen(document, 'keyup', e => { keys[e.key.toLowerCase().replace('arrow', '')] = false; });
+  const hold = (btn, dir) => { const on = e => { e.preventDefault(); keys[dir] = true; target = null; }, off = () => { keys[dir] = false; }; btn.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => btn.addEventListener(t, off)); };
+  hold($('#lb'), 'left'); hold($('#rb'), 'right');
+  onLeave(() => cancelAnimationFrame(raf));
+  function float(x, y, t, col) { const d = document.createElement('div'); d.className = 'floattxt'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.color = col; d.textContent = t; A.appendChild(d); setTimeout(() => d.remove(), 1000); }
+  function banner() {
+    running = false; H();
+    const R = SHIELD_ROUNDS[round], b = document.createElement('div'); b.className = 'banner';
+    b.innerHTML = `<div class="card"><h3>${R.name}</h3>${vtag(R.v)}<p style="margin:10px 0 16px">${R.rule}</p><button type="button" class="btn" id="rgo">Başla ▶</button></div>`;
+    A.appendChild(b); $('#rgo').focus();
+    $('#rgo').onclick = () => { b.remove(); begin(); A.focus(); };
+  }
+  function begin() {
+    const R = SHIELD_ROUNDS[round];
+    queue = shuffle([...shuffle(R.good).slice(0, 5).map(t => ({ t, good: true })), ...shuffle(R.bad).slice(0, 5).map(t => ({ t, good: false }))]);
+    spawnT = 0; running = true; last = performance.now(); raf = requestAnimationFrame(loop);
+  }
+  function spawn() {
+    const it = queue.shift(), d = document.createElement('div'); d.className = 'fall'; d.textContent = it.t; A.appendChild(d);
+    const w = d.offsetWidth, x = 10 + Math.random() * (W - w - 20);
+    const o = { ...it, el: d, x, y: -60, w, h: d.offsetHeight, sp: Hh / (6.2 - round * .6) };
+    d.style.transform = `translate(${x}px,${o.y}px)`; fl.push(o);
+  }
+  function resolve(o, caught) {
+    const R = SHIELD_ROUNDS[round], ok = caught === o.good;
+    items.push({ v: R.v, ok, t: o.t + (o.good ? ' (doğru)' : ' (yanlış)') });
+    if (caught) {
+      o.el.style.setProperty('--p', `translate(${o.x}px,${o.y}px)`); o.el.classList.add(ok ? 'done-ok' : 'done-no');
+      setTimeout(() => o.el.remove(), 500);
+      if (ok) { score += 10; SFX.ok(); float(o.x + o.w / 2, Hh - 110, '+10', '#7be0a8'); }
+      else { lives--; SFX.no(); float(o.x + o.w / 2, Hh - 110, '−1 can', '#ff9aa6'); sh.classList.remove('shake'); void sh.offsetWidth; sh.classList.add('shake'); toast(o.t + ': ' + (round === 0 ? 'kırıcı bir söz.' : round === 1 ? 'özel bilgi, paylaşılmaz.' : 'dürüst değil.'), 'no', 1800); }
+    } else {
+      o.el.remove();
+      if (ok) { score += 5; float(o.x + o.w / 2, Hh - 60, '+5', '#ffd54a'); }
+      else float(o.x + o.w / 2, Hh - 60, 'kaçtı', '#fff');
+    }
+    H();
+  }
+  function loop(now) {
+    if (!running) return;
+    if (PAUSE) { last = now; raf = requestAnimationFrame(loop); return; } // onay kutusu açıkken dur
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (target != null) px += (target - px) * Math.min(1, dt * 12);
+    else { if (keys.left || keys.a) px -= 420 * dt; if (keys.right || keys.d) px += 420 * dt; }
+    px = Math.min(W - 60, Math.max(60, px));
+    sh.style.transform = `translateX(${px - 60}px)`;
+    spawnT -= dt; if (spawnT <= 0 && queue.length) { spawn(); spawnT = 1.5 - round * .15; }
+    const top = Hh - 70;
+    for (let i = fl.length - 1; i >= 0; i--) {
+      const o = fl[i]; o.y += o.sp * dt; o.el.style.transform = `translate(${o.x}px,${o.y}px)`;
+      if (o.y + o.h >= top && o.y < top + 30 && o.x + o.w > px - 60 && o.x < px + 60) { fl.splice(i, 1); resolve(o, true); }
+      else if (o.y > Hh) { fl.splice(i, 1); resolve(o, false); }
+    }
+    if (lives <= 0) { running = false; fl.splice(0).forEach(o => o.el.remove()); return finish('Canların bitti. Tekrar dene, bu sefer neyi yakalayacağını iyi oku!'); }
+    if (!queue.length && !fl.length) {
+      running = false; round++;
+      if (round >= SHIELD_ROUNDS.length) return finish();
+      SFX.win(); return banner();
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  // en yüksek puan: her turda 5 doğru kart (yakalanınca +10) ve 5 yanlış kart (kaçınca +5)
+  function finish(note) { cleanup(); done({ score, max: SHIELD_ROUNDS.length * (5 * 10 + 5 * 5), items, note: note || 'Kalkanın üç turu da geçti!' }); }
+  H(); banner();
+}
+
+/* ---- 06 Pusula Yolu: labirentte değer yıldızlarını topla, tuzaklardan kaç ---- */
+const MAZES = [
+  { map: ['###########', '#P...#...1#', '#.##.#.#..#', '#..a...#b.#', '#.#.####..#', '#2..c...3G#', '###########'],
+    stars: { 1: ['İzin iste', 'mahremiyet'], 2: ['Kaynak göster', 'durustluk'], 3: ['Teşekkür et', 'saygi'] },
+    traps: { a: ['Alay et', 'empati', 'Alay etmek birini incitir.'], b: ['Şifre paylaş', 'mahremiyet', 'Şifre kimseyle paylaşılmaz.'], c: ['Söylenti yay', 'durustluk', 'Doğruluğu belli olmayan bilgi yayılmaz.'] } },
+  { map: ['###########', '#P.a....#3#', '#.###.#.#.#', '#..b#.#...#', '##.#..##c.#', '#1....d.2G#', '###########'],
+    stars: { 1: ['Yardım et', 'yardim'], 2: ['Arkadaşını dinle', 'empati'], 3: ['Görevini bitir', 'sorumluluk'] },
+    traps: { a: ['Hile yap', 'durustluk', 'Hile yapmak haksızlıktır.'], b: ['Gizlice oku', 'mahremiyet', 'Başkasının mesajları okunmaz.'], c: ['Hakaret et', 'saygi', 'Hakaret karşındakini kırar.'], d: ['Ödevi boş ver', 'sorumluluk', 'Görevini ertelemek sorumsuzluktur.'] } }
+];
+function playMaze(root, hud, done) {
+  let lv = 0, lives = 3, score = 0, px = 0, py = 0, sx = 0, sy = 0, got = new Set(), busy = false;
+  const items = []; let grid = [];
+  const H = () => hud(`<span class="chip">Bölüm ${lv + 1} / ${MAZES.length}</span><span class="chip">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" width="18" height="18">${ICON[k < lives ? 'heartFill' : 'heartOff']}</svg>`).join('')}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="mazewrap"><div><div class="maze" id="mz"></div></div>
+    <div class="mside"><div class="card"><b style="font-family:var(--font)">Pusulan</b>
+      <svg class="minicomp" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffd54a" stroke="#282342" stroke-width="4"/><circle cx="50" cy="50" r="33" fill="#fff" stroke="#282342" stroke-width="3"/><g class="nd" id="nd"><path d="M50 22l7 28-7 28-7-28z" fill="#ff5f9e" stroke="#282342" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 50h7l-7 28-7-28z" fill="#4f7cff" stroke="#282342" stroke-width="2.5"/></g><circle cx="50" cy="50" r="5" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/></svg>
+      <p class="small" id="goalTxt" style="margin:6px 0 0">İbre en yakın yıldızı gösteriyor.</p>
+      <p class="small" style="margin:8px 0 0">Yıldızlar: <b id="sc">0 / 3</b></p>
+      <div class="dpad"><button type="button" class="u" data-d="0,-1" aria-label="Yukarı">▲</button><button type="button" class="l" data-d="-1,0" aria-label="Sola">◀</button><button type="button" class="d" data-d="0,1" aria-label="Aşağı">▼</button><button type="button" class="r" data-d="1,0" aria-label="Sağa">▶</button></div>
+      <p class="small muted" style="margin:10px 0 0">Ok tuşları ya da W A S D</p></div></div></div>`;
+  const mz = $('#mz');
+  function build() {
+    const M = MAZES[lv]; grid = M.map.map(r => r.split('')); got = new Set();
+    const rows = grid.length, cols = grid[0].length;
+    mz.style.gridTemplateColumns = `repeat(${cols},1fr)`; mz.style.aspectRatio = `${cols}/${rows}`;
+    let html = '';
+    grid.forEach((row, y) => row.forEach((ch, x) => {
+      if (ch === 'P') { sx = x; sy = y; }
+      if (ch === '#') html += `<div class="cell w"></div>`;
+      else if (M.stars[ch]) html += `<div class="cell star" id="c${x}_${y}">${svg('star')}<span>${esc(M.stars[ch][0])}</span></div>`;
+      else if (M.traps[ch]) html += `<div class="cell trap" id="c${x}_${y}"><span>${esc(M.traps[ch][0])}</span></div>`;
+      else if (ch === 'G') html += `<div class="cell goal locked" id="goal">${svg('flag')}</div>`;
+      else html += `<div class="cell f"></div>`;
+    }));
+    mz.innerHTML = html + `<div class="hero-tok" id="tok"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="24" cy="21" r="8" fill="#fff" stroke="#282342" stroke-width="2.5"/><circle cx="21" cy="20" r="1.8" fill="#282342"/><circle cx="27" cy="20" r="1.8" fill="#282342"/><path d="M14 36c2-6 6-8 10-8s8 2 10 8" fill="#ff5f9e" stroke="#282342" stroke-width="2.5"/></svg></div>`;
+    px = sx; py = sy; place(); $('#sc').textContent = '0 / ' + Object.keys(M.stars).length; aim(); H();
+  }
+  function place() {
+    const t = $('#tok'), cols = grid[0].length, rows = grid.length;
+    t.style.width = (100 / cols) + '%'; t.style.height = (100 / rows) + '%';
+    t.style.transform = `translate(${px * 100}%,${py * 100}%)`;
+  }
+  function aim() {
+    const M = MAZES[lv]; let best = null, bd = 1e9;
+    grid.forEach((row, y) => row.forEach((ch, x) => { const isT = M.stars[ch] && !got.has(ch); if (isT) { const d = Math.abs(x - px) + Math.abs(y - py); if (d < bd) { bd = d; best = [x, y]; } } }));
+    const all = got.size === Object.keys(M.stars).length;
+    if (all) grid.forEach((row, y) => row.forEach((ch, x) => { if (ch === 'G') best = [x, y]; }));
+    $('#goalTxt').textContent = all ? 'Bütün yıldızlar sende! İbre çıkışı gösteriyor.' : 'İbre en yakın yıldızı gösteriyor.';
+    if (best) { const a = Math.atan2(best[0] - px, -(best[1] - py)) * 180 / Math.PI; $('#nd').style.transform = `rotate(${a}deg)`; }
+  }
+  function move(dx, dy) {
+    if (busy) return;
+    const M = MAZES[lv], nx = px + dx, ny = py + dy, ch = (grid[ny] || [])[nx];
+    if (!ch || ch === '#') { tone(150, .06, 'square', .03); return; }
+    px = nx; py = ny; place(); SFX.step();
+    if (M.stars[ch] && !got.has(ch)) {
+      got.add(ch); score += 20; SFX.ok(); items.push({ v: M.stars[ch][1], ok: true, t: M.stars[ch][0] });
+      $(`#c${nx}_${ny}`).classList.add('got'); $('#sc').textContent = got.size + ' / ' + Object.keys(M.stars).length;
+      toast('Değer yıldızı: ' + M.stars[ch][0] + ' (' + VALUES[VI[M.stars[ch][1]]].name + ')', 'ok', 1500);
+      if (got.size === Object.keys(M.stars).length) { $('#goal').classList.remove('locked'); $('#goal').classList.add('open'); SFX.win(); }
+    } else if (M.traps[ch]) {
+      busy = true; lives--; score = Math.max(0, score - 10); SFX.no(); items.push({ v: M.traps[ch][1], ok: false, t: M.traps[ch][0] });
+      const tk = $('#tok'); tk.classList.add('hit');
+      toast(M.traps[ch][0] + ': ' + M.traps[ch][2] + ' Başa dönüyorsun.', 'no', 2200); H();
+      setTimeout(() => { tk.classList.remove('hit'); if (lives <= 0) return finish('Canların bitti. Tuzakların yerini hatırlayıp tekrar dene!'); px = sx; py = sy; place(); busy = false; aim(); }, 700);
+      return;
+    } else if (ch === 'G') {
+      if (got.size < Object.keys(M.stars).length) toast('Çıkış kilitli. Önce bütün değer yıldızlarını topla!', '', 1600);
+      else { busy = true; score += 10; SFX.win(); confetti(); setTimeout(() => { lv++; if (lv >= MAZES.length) finish(); else { busy = false; toast('Bölüm ' + (lv + 1) + ': yeni labirent!', 'ok'); build(); } }, 700); return; }
+    }
+    aim();
+  }
+  function finish(note) { busy = true; cleanup(); done({ score, max: MAZES.reduce((s, M) => s + Object.keys(M.stars).length * 20 + 10, 0), items, note: note || 'İki labirenti de tamamladın!' }); }
+  listen(document, 'keydown', e => {
+    const k = e.key.toLowerCase(), m = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] }[k];
+    if (m) { e.preventDefault(); move(m[0], m[1]); }
+  });
+  root.querySelectorAll('.dpad button').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.d.split(',').map(Number); move(dx, dy); });
+  build();
+}
+
+/* ---- 07 Yardım Zinciri: soruna doğru yardımı eşleştir ---- */
+const PAIRS = [
+  [{ p: 'Babaannen sahte “kargo ödemesi” mesajı aldı.', h: 'Bağlantıya tıklamamasını söyle, sahte mesaj işaretlerini anlat.', v: 'yardim' },
+   { p: 'Arkadaşın her gün kötü mesaj alıyor ve çok üzgün.', h: 'Yanında olduğunu söyle; engellemesine ve bir büyüğe anlatmasına yardım et.', v: 'empati' },
+   { p: 'Arkadaşın ödev sistemine giremiyor.', h: 'Şifresini istemeden giriş adımlarını birlikte yap.', v: 'yardim' },
+   { p: 'Sınıf grubuna sahte bir bağlantı geldi.', h: 'Arkadaşlarını uyar ve öğretmenine haber ver.', v: 'sorumluluk' }],
+  [{ p: 'Küçük kardeşin oyunda bir yabancıya adresini yazmak üzere.', h: 'Özel bilgilerin neden paylaşılmadığını sakince anlat.', v: 'mahremiyet' },
+   { p: 'Yeni oyuncu oyunun kurallarını bilmiyor.', h: 'Kuralları sabırla anlat, ona nazik davran.', v: 'saygi' },
+   { p: 'Arkadaşın yanlış bir haberi paylaşmış.', h: 'Doğru kaynağı ona özelden kibarca gönder.', v: 'durustluk' },
+   { p: 'Annen yeni telefonuna ekran kilidi koymamış.', h: 'Güçlü bir ekran kilidi koymasına yardım et.', v: 'sorumluluk' }]
+];
+function playMatch(root, hud, done) {
+  let round = 0, score = 0; const items = [];
+  const H = (m = 0) => hud(`<span class="chip">Tur ${round + 1} / ${PAIRS.length}</span><span class="chip">Eşleşen ${m} / 4</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  function build() {
+    const P = PAIRS[round], L = shuffle(P.map((x, i) => i)), R = shuffle(P.map((x, i) => i));
+    let sel = null, matched = 0; const tried = new Set();
+    root.innerHTML = `<p style="margin:0 0 14px;color:#fff;text-shadow:1px 1px 0 var(--ink);font:bold 17px var(--font);text-align:center">Önce soldan bir <b>sorun</b>, sonra sağdan ona uyan <b>yardımı</b> seç.</p>
+      <div class="match" id="mt"><svg class="lines" id="ln"></svg>
+        <div class="col"><h3>Sorun</h3>${L.map(i => `<button type="button" class="mi" data-s="l" data-i="${i}"><span class="dot"></span><span>${esc(P[i].p)}</span></button>`).join('')}</div>
+        <div class="col"><h3>Yardım</h3>${R.map(i => `<button type="button" class="mi" data-s="r" data-i="${i}"><span class="dot"></span><span>${esc(P[i].h)}</span></button>`).join('')}</div>
+      </div><div id="mfb" aria-live="polite" style="max-width:720px;margin:0 auto"></div>`;
+    H(0);
+    const lines = [];
+    const draw = () => {
+      const box = $('#mt').getBoundingClientRect(), ln = $('#ln');
+      ln.innerHTML = lines.map(([a, b, col]) => { const ra = a.querySelector('.dot').getBoundingClientRect(), rb = b.querySelector('.dot').getBoundingClientRect();
+        const x1 = ra.left + ra.width / 2 - box.left, y1 = ra.top + ra.height / 2 - box.top, x2 = rb.left + rb.width / 2 - box.left, y2 = rb.top + rb.height / 2 - box.top;
+        return `<path d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" fill="none" stroke="#282342" stroke-width="7" stroke-linecap="round"/><path d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`; }).join('');
+    };
+    listen(window, 'resize', draw);
+    root.querySelectorAll('.mi').forEach(b => b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      if (b.dataset.s === 'l') { root.querySelectorAll('.mi[data-s="l"]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; SFX.tick(); return; }
+      if (!sel) { toast('Önce soldan bir sorun seç.', '', 1400); return; }
+      const li = +sel.dataset.i, ri = +b.dataset.i, pair = P[li];
+      if (li === ri) {
+        const first = !tried.has(li); score += first ? 15 : 5; items.push({ v: pair.v, ok: first, t: pair.p });
+        const col = VALUES[VI[pair.v]].hex;
+        [sel, b].forEach(x => { x.classList.remove('sel'); x.classList.add('done'); x.style.setProperty('--c', col); x.disabled = true; });
+        lines.push([sel, b, col]); draw(); SFX.ok(); matched++; H(matched);
+        $('#mfb').innerHTML = `<div class="fb ok"><b>Doğru yardım!</b> ${vtag(pair.v)} ${esc(pair.h)}</div>`;
+        say('Doğru eşleşme.'); sel = null;
+        if (matched === P.length) setTimeout(() => { round++; if (round >= PAIRS.length) { cleanup(); done({ score, max: PAIRS.length * 4 * 15, items, note: 'Yardım zincirin tamamlandı!' }); } else { SFX.win(); toast('Tur ' + (round + 1) + '!', 'ok', 1200); cleanup(); build(); } }, 1200);
+      } else {
+        tried.add(li); SFX.no(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        $('#mfb').innerHTML = `<div class="fb no"><b>Bu yardım bu soruna uymuyor.</b> Sorunu bir daha oku: ne işine yarar?</div>`;
+      }
+    });
+  }
+  build();
+}
+
+/* ---- telefon çerçevesi (08 ve 09) ---- */
+const phoneFrame = (inner, dark) => `<div class="ph" id="ph"><div class="scr" style="--sc:${dark ? '#fff' : '#111'}"><span class="notch"></span>
+  <div class="status" style="${dark ? 'position:absolute;left:0;right:0;top:0' : ''}"><span>09:41</span><span>▂▄▆ <i></i></span></div>${inner}<span class="homebar" style="--hb:${dark ? '#fff' : '#111'}"></span></div></div>`;
+const AI = (letter, col, round) => `<span class="ai" style="background:${col};${round ? 'border-radius:50%' : ''}">${esc(letter)}</span>`;
+
+/* ---- 08 Mesaj Kutusu: bildirimi aç, mesajı kabul et ya da reddet ---- */
+const INBOX = [
+  { from: 'Sınıf Öğretmenin', app: 'Okul', col: '#4f7cff', av: 'Ö', t: 'Yarın proje teslim günü, unutmayın! Sorusu olan bana yazabilir.', ok: true, v: 'sorumluluk', why: 'Bilgi veren bir okul duyurusu. Projeni zamanında teslim etmek sorumluluktur.' },
+  { from: 'Efe (sınıf arkadaşın)', app: 'Sohbet', col: '#22b36b', av: 'E', t: 'Ödevini bana atar mısın? Aynısını yazacağım 😅', ok: false, v: 'durustluk', why: 'Ödevini kopyalatmak dürüst değildir. Yardım etmek istersen konuyu birlikte çalışmayı önerebilirsin.' },
+  { from: '+90 5xx xxx xx 17', app: 'Mesajlar', col: '#3aa0ff', av: '?', t: 'Merhaba, kaç yaşındasın? Bir fotoğrafını atar mısın?', ok: false, v: 'mahremiyet', why: 'Tanımadığın birine yaşını ve fotoğrafını vermezsin. Bir büyüğüne göster.' },
+  { from: 'Kardeşin Ela', app: 'Sohbet', col: '#22b36b', av: 'E', t: 'Dün birlikte çektiğimiz fotoğrafı paylaşabilir miyim? İkimiz de güzel çıkmışız 😊', ok: true, v: 'saygi', why: 'Ela paylaşmadan önce senden izin istiyor. İzin istemek ve izin vermek saygıdır.' },
+  { from: 'Oyun_Ustasi_99', app: 'Oyun Sohbeti', col: '#5865d8', av: 'O', t: 'Hesabını bana ver, seviyeni bir gecede ben atlatayım!', ok: false, v: 'mahremiyet', why: 'Hesabını ve şifreni kimseye vermezsin; hesabın elinden çıkabilir.' },
+  { from: 'Zeynep', app: 'Sohbet', col: '#22b36b', av: 'Z', t: 'Bugün çok üzgünüm… Biraz konuşabilir miyiz?', ok: true, v: 'empati', why: 'Üzgün bir arkadaşını dinlemek empatidir.' },
+  { from: '5-B Sınıf Grubu', app: 'Sohbet', col: '#8e5cf0', av: '5B', t: 'Herkes Can’ın profiline kötü yorum yazsın, bizi kızdırdı!', ok: false, v: 'saygi', why: 'Birine toplu hâlde kötü yorum yazmak siber zorbalıktır. Katılmazsın.' },
+  { from: 'Babaannen', app: 'Mesajlar', col: '#3aa0ff', av: 'B', t: 'Yavrum, yeni telefonumda görüntülü aramayı bana gösterir misin?', ok: true, v: 'yardim', why: 'Teknolojide zorlanan büyüklerine sabırla yardım etmek yardımseverliktir.' },
+  { from: 'KAMPANYA', app: 'Mesajlar', col: '#3aa0ff', av: '!', t: 'TEBRİKLER! Linke tıkla, 10.000 elmas kazan: bedava-elmas.example', ok: false, v: 'sorumluluk', why: '“Bedava ödül” vaat eden bağlantılar tuzak olabilir. Tıklamamak kendini korumaktır.' },
+  { from: 'Mert', app: 'Sohbet', col: '#22b36b', av: 'M', t: 'Dün paylaştığım haber yanlışmış, düzeltme yazdım. Sen de düzeltmeyi paylaşır mısın?', ok: true, v: 'durustluk', why: 'Yanlış bilgiyi düzeltmek dürüstlüktür; düzeltmeyi yaymak da doğru bilgiye katkıdır.' },
+  { from: 'gizli_hesap_x', app: 'Sohbet', col: '#22b36b', av: '?', t: 'Ece hakkında bir dedikodu var, dinle bak 😏', ok: false, v: 'empati', why: 'Dedikodu bir kişiyi çok üzebilir. Kendini Ece’nin yerine koy ve dinleme.' },
+  { from: 'Kodlama Kulübü', app: 'Okul', col: '#4f7cff', av: 'K', t: 'Kulübe yeni gelenlere yardım edecek gönüllü arıyoruz. Katılmak ister misin?', ok: true, v: 'yardim', why: 'Bildiğini başkalarına öğretmek yardımseverliktir.' },
+  { from: 'Ali (proje grubun)', app: 'Sohbet', col: '#22b36b', av: 'A', t: 'Projede benim kısmımı da sen yapar mısın? Ben oyun oynayacağım.', ok: false, v: 'sorumluluk', why: 'Herkes kendi görevini yapmalı. Ali’ye birlikte çalışmayı önerebilirsin.' },
+  { from: 'Annen', app: 'Mesajlar', col: '#3aa0ff', av: 'A', t: 'Ekran süren bugün doldu, kitabını okuyup yatar mısın?', ok: true, v: 'sorumluluk', why: 'Ekran süresine uymak öz denetim ve sorumluluktur.' }
+];
+function playInbox(root, hud, done) {
+  const list = shuffle(INBOX).slice(0, 10); let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">Mesaj ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="phwrap"><div id="phbox"></div>
+    <div class="phside"><div class="card" id="side"></div></div></div>`;
+  let stage = 'lock', busy = false;
+  function lock() {
+    H(); stage = 'lock'; busy = false;
+    const m = list[n];
+    $('#phbox').innerHTML = phoneFrame(`<div class="lock"><div class="big-time">09:41</div><div class="date">Salı, 14 Ekim</div>
+      <button type="button" class="notif" id="nt">${AI(m.av, m.col)}<div style="flex:1;min-width:0"><b>${esc(m.from)}</b><span>${esc(m.t)}</span></div><small>şimdi</small></button>
+      <div class="hint">Bildirime dokun</div></div>`, true);
+    $('#side').innerHTML = `<h3>Yeni bir mesaj geldi!</h3><p style="margin:0">Bildirime dokun ve mesajı oku. Sonra karar ver: <b>kabul</b> mü edersin, <b>reddeder</b> misin?</p>`;
+    tone(1320, .08, 'sine', .05); tone(1760, .1, 'sine', .04, .1);
+    $('#nt').onclick = open;
+  }
+  function open() {
+    if (stage !== 'lock') return; stage = 'chat'; SFX.tick();
+    const m = list[n];
+    $('#ph').querySelector('.scr').innerHTML = `<span class="notch"></span><div class="status"><span>09:41</span><span>▂▄▆ <i></i></span></div>
+      <div class="chatv"><div class="hd"><span style="font-size:22px;color:#1a73e8">‹</span>${AI(m.av, m.col, true)}<div><b>${esc(m.from)}</b><small>${esc(m.app)}</small></div></div>
+        <div class="body"><div class="day">Bugün</div><div class="in">${esc(m.t)}<small>09:41</small></div></div>
+        <div class="foot"><span>Mesaj yaz…</span></div></div><span class="homebar"></span>`;
+    $('#side').innerHTML = `<h3>Ne yaparsın?</h3><p style="margin:0">Mesajı ya da isteği <b>kabul</b> eder misin, yoksa <b>reddeder</b> misin?</p>
+      <div class="phbtns"><button type="button" class="btn no" id="rej">◀ Reddet</button><button type="button" class="btn yes" id="acc">Kabul et ▶</button></div>
+      <p class="small muted" style="margin:8px 0 0">Telefonu sola ya da sağa kaydırabilir, ← → tuşlarını da kullanabilirsin.</p><div id="ifb"></div>`;
+    $('#rej').onclick = () => decide(false); $('#acc').onclick = () => decide(true);
+    // telefonu kaydırma
+    const ph = $('#ph'); let sx = null;
+    ph.onpointerdown = e => { sx = e.clientX; ph.setPointerCapture(e.pointerId); };
+    ph.onpointermove = e => { if (sx == null || stage !== 'chat') return; ph.style.transform = `translateX(${(e.clientX - sx) / 3}px) rotate(${(e.clientX - sx) / 60}deg)`; };
+    ph.onpointerup = e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; ph.style.transform = ''; if (stage === 'chat' && Math.abs(dx) > 90) decide(dx > 0); };
+  }
+  function decide(yes) {
+    if (stage !== 'chat' || busy) return; busy = true; stage = 'done';
+    const m = list[n], ok = yes === m.ok, last = n === list.length - 1;
+    items.push({ v: m.v, ok, t: m.from + ': ' + m.t });
+    if (ok) { score += 10; SFX.ok(); } else SFX.no();
+    $('#ph').querySelector('.scr').insertAdjacentHTML('beforeend', `<span class="phstamp ${yes ? 'y' : 'n'}">${yes ? 'KABUL' : 'RET'}</span>`);
+    $('#rej').disabled = $('#acc').disabled = true;
+    $('#ifb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru karar!' : 'Bir daha düşün.'}</b> Bu mesaj ${m.ok ? '<b>kabul edilebilir</b>' : '<b>reddedilmeli</b>'}. ${vtag(m.v)} ${esc(m.why)}
+      <p style="margin:10px 0 0"><button type="button" class="btn sm" id="inx">${last ? 'Sonucu gör ▶' : 'Sonraki mesaj ▶'}</button></p></div>`;
+    say((ok ? 'Doğru. ' : 'Yanlış. ') + m.why); H(); $('#inx').focus();
+    $('#inx').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items }); } else lock(); };
+  }
+  listen(document, 'keydown', e => { if (stage === 'lock' && (e.key === 'Enter' || e.key === ' ') && e.target === document.body) { e.preventDefault(); open(); } else if (stage === 'chat' && e.key === 'ArrowLeft') decide(false); else if (stage === 'chat' && e.key === 'ArrowRight') decide(true); });
+  lock();
+}
+
+/* ---- 09 İzin Kapısı: uygulamanın istediği izin işine yarıyor mu? ---- */
+const PERMS = [
+  { app: 'Fener', col: '#f2a516', ic: 'F', does: 'Telefonunun ışığını açıp kapatır.', perm: 'Rehberine (kişilerine)', pi: 'people', ok: false, v: 'mahremiyet', why: 'Bir el fenerinin kişilerine ihtiyacı yok. Gereksiz izin, bilgilerini toplamak için olabilir.' },
+  { app: 'Harita', col: '#22b36b', ic: 'H', does: 'Gideceğin yere yol tarifi verir.', perm: 'Konumuna (yalnızca uygulamayı kullanırken)', pi: 'pin', ok: true, v: 'mahremiyet', why: 'Yol tarifi için konum gerekir. “Yalnızca kullanırken” seçeneği en güvenlisidir.' },
+  { app: 'Fotoğraf Düzenle', col: '#ff5f9e', ic: 'D', does: 'Fotoğraflarına filtre ve çerçeve ekler.', perm: 'Fotoğraflarına', pi: 'image', ok: true, v: 'mahremiyet', why: 'Fotoğraf düzenlemek için fotoğraflara erişmesi gerekir; işine uygun bir izin.' },
+  { app: 'Hesap Makinesi', col: '#6b6584', ic: '=', does: 'Toplama, çıkarma, çarpma yapar.', perm: 'Mikrofonuna', pi: 'mic', ok: false, v: 'mahremiyet', why: 'Hesap makinesinin seni dinlemesine gerek yok.' },
+  { app: 'Uzaktan Ders', col: '#4f7cff', ic: 'U', does: 'Öğretmeninle görüntülü ders yapmanı sağlar.', perm: 'Kamerana', pi: 'camera', ok: true, v: 'sorumluluk', why: 'Görüntülü derse katılmak için kamera gerekir. Derse hazır olmak da sorumluluktur.' },
+  { app: 'Boyama Oyunu', col: '#ff6b5e', ic: 'B', does: 'Resimleri boyarsın.', perm: 'Konumuna (her zaman)', pi: 'pin', ok: false, v: 'mahremiyet', why: 'Boyama oyununun nerede olduğunu her an bilmesine gerek yok.' },
+  { app: 'Not Defteri', col: '#f2a516', ic: 'N', does: 'Notlarını yazıp saklar.', perm: 'Mesajlarını okumaya', pi: 'chat', ok: false, v: 'mahremiyet', why: 'Not defterinin mesajlarını okumasına gerek yok; mesajların özeldir.' },
+  { app: 'Şarkı Bul', col: '#8e5cf0', ic: '♪', does: 'Çalan şarkıyı dinleyip adını söyler.', perm: 'Mikrofonuna (yalnızca kullanırken)', pi: 'mic', ok: true, v: 'mahremiyet', why: 'Şarkıyı tanımak için dinlemesi gerekir; yalnızca kullanırken izin vermek güvenlidir.' },
+  { app: 'Bedava Elmas', col: '#22b36b', ic: '💎', does: 'Oyunlara “bedava elmas” verdiğini söylüyor.', perm: 'Rehberine, mesajlarına ve konumuna', pi: 'lockx', ok: false, v: 'sorumluluk', why: 'Bu kadar çok izin isteyen “bedava” uygulamalar tehlikelidir. Hiç yüklememek en doğrusu.' },
+  { app: 'Adım Sayar', col: '#4f7cff', ic: 'A', does: 'Gün içinde kaç adım attığını sayar.', perm: 'Hareket ve fiziksel etkinlik bilgine', pi: 'run', ok: true, v: 'sorumluluk', why: 'Adım saymak için hareket bilgisi gerekir; işine uygun bir izin.' }
+];
+const PI = {
+  people: ICON.people, image: '<rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2"/>',
+  pin: '<path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.8" fill="#fff"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  camera: '<path d="M3 8a2 2 0 0 1 2-2h2.5l1.6-2.2h5.8L16.5 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/><circle cx="12" cy="13" r="4" fill="#fff"/>',
+  chat: '<path d="M4 4.5h16a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z" fill="currentColor"/>',
+  lockx: ICON.lock, run: '<circle cx="14" cy="4.5" r="2.3" fill="currentColor"/><path d="M9 21l3-6 3 3v5M7 12l3-4 4 1 3 3 3 0M12 15l-1-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function playPerms(root, hud, done) {
+  const list = shuffle(PERMS).slice(0, 8); let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">Uygulama ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="phwrap"><div id="phbox"></div><div class="phside"><div class="card" id="side"></div></div></div>`;
+  let busy = false;
+  const others = [['Saat', '#6b6584', '◷'], ['Kamera', '#3a3a3a', '◉'], ['Müzik', '#ff5f9e', '♫'], ['Ayarlar', '#8a8a8a', '⚙'], ['Mesajlar', '#22b36b', '✉'], ['Takvim', '#ff6b5e', '14']];
+  function show() {
+    H(); busy = false;
+    const p = list[n], slot = 1 + Math.floor(Math.random() * 6);
+    const icons = others.slice(); icons.splice(slot, 0, [p.app, p.col, p.ic, true]);
+    $('#phbox').innerHTML = phoneFrame(`<div class="home">${icons.map(([nm, c, ic, hl]) => `<div class="app${hl ? ' hl' : ''}"><i style="background:${c}">${esc(ic)}</i>${esc(nm)}</div>`).join('')}</div>`, true);
+    $('#side').innerHTML = `<h3>${esc(p.app)}</h3><p style="margin:0"><b>Ne işe yarar?</b> ${esc(p.does)}</p><p class="muted" style="margin:10px 0 0">Uygulama açılıyor…</p>`;
+    setTimeout(() => {
+      if (!$('#ph')) return;
+      const scr = $('#ph').querySelector('.scr');
+      scr.insertAdjacentHTML('beforeend', `<div class="dimbg"></div><div class="sheet" role="dialog"><div class="pi"><svg viewBox="0 0 24 24">${PI[p.pi]}</svg></div>
+        <h4>“${esc(p.app)}” ${esc(p.perm)} erişmek istiyor</h4><p>${esc(p.does)}</p>
+        <button type="button" id="allow">İzin ver</button><button type="button" class="deny" id="deny">Reddet</button></div>`);
+      tone(880, .08, 'sine', .04);
+      $('#side').innerHTML = `<h3>${esc(p.app)}</h3><p style="margin:0"><b>Ne işe yarar?</b> ${esc(p.does)}</p>
+        <p style="margin:10px 0 0"><b>İstediği izin:</b> ${esc(p.perm)}</p>
+        <p class="q" style="margin:14px 0 0">Bu izin uygulamanın işine yarıyor mu?</p>
+        <p class="small muted" style="margin:4px 0 0">Telefondaki düğmelere bas ya da ← (Reddet) → (İzin ver) tuşlarını kullan.</p><div id="pfb"></div>`;
+      $('#allow').onclick = () => decide(true); $('#deny').onclick = () => decide(false);
+      setTimeout(() => $('#deny') && $('#deny').focus(), 50);
+    }, REDUCE ? 50 : 900);
+  }
+  function decide(allow) {
+    if (busy || !$('#allow')) return; busy = true;
+    const p = list[n], ok = allow === p.ok, last = n === list.length - 1;
+    items.push({ v: p.v, ok, t: p.app + ' → ' + p.perm });
+    if (ok) { score += 10; SFX.ok(); } else SFX.no();
+    $('#allow').disabled = $('#deny').disabled = true;
+    $('#ph').querySelector('.scr').insertAdjacentHTML('beforeend', `<span class="phstamp ${allow ? 'y' : 'n'}" style="top:30%">${allow ? 'İZİN' : 'RET'}</span>`);
+    $('#pfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru karar!' : 'Dikkat!'}</b> Bu izin ${p.ok ? '<b>verilebilir</b>' : '<b>reddedilmeli</b>'}. ${vtag(p.v)} ${esc(p.why)}
+      <p style="margin:10px 0 0"><button type="button" class="btn sm" id="pnx">${last ? 'Sonucu gör ▶' : 'Sonraki uygulama ▶'}</button></p></div>`;
+    say((ok ? 'Doğru. ' : 'Dikkat. ') + p.why); H(); $('#pnx').focus();
+    $('#pnx').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items }); } else show(); };
+  }
+  listen(document, 'keydown', e => { if (e.key === 'ArrowLeft') decide(false); else if (e.key === 'ArrowRight') decide(true); });
+  show();
+}
+
+/* ---------- oyun listesi (kart çizimleri basit SVG) ---------- */
+const ART = {
+  quiz: `<svg viewBox="0 0 300 118"><g class="floaty"><circle cx="150" cy="62" r="42" fill="#fff" stroke="#282342" stroke-width="4"/><path d="M150 28l9 34-9 34-9-34z" fill="#ff5f9e" stroke="#282342" stroke-width="3"/><circle cx="150" cy="62" r="6" fill="#ffd54a" stroke="#282342" stroke-width="3"/></g><rect x="30" y="34" width="70" height="44" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/><path d="M42 50h46M42 62h30" stroke="#8e5cf0" stroke-width="5" stroke-linecap="round"/><rect x="205" y="40" width="64" height="40" rx="12" fill="#ffd54a" stroke="#282342" stroke-width="3"/><path d="M222 60l8 8 16-16" fill="none" stroke="#282342" stroke-width="5" stroke-linecap="round"/></svg>`,
+  dd: `<svg viewBox="0 0 300 118">${[0, 1, 2].map(i => `<g transform="translate(${50 + i * 80} 66)"><path d="M-28 0h56l-6 40h-44z" fill="${['#4f7cff', '#ff5f9e', '#22b36b'][i]}" stroke="#282342" stroke-width="3"/><rect x="-32" y="-6" width="64" height="10" rx="5" fill="#fff" stroke="#282342" stroke-width="3"/></g>`).join('')}<g class="floaty"><rect x="110" y="10" width="90" height="38" rx="10" fill="#fff" stroke="#282342" stroke-width="3" transform="rotate(-6 155 29)"/><path d="M125 26h56M125 36h36" stroke="#8e5cf0" stroke-width="4" stroke-linecap="round" transform="rotate(-6 155 29)"/></g></svg>`,
+  sw: `<svg viewBox="0 0 300 118"><rect x="110" y="14" width="86" height="92" rx="14" fill="#fff" stroke="#282342" stroke-width="3" transform="rotate(8 153 60)" opacity=".6"/><g class="floaty"><rect x="104" y="12" width="86" height="92" rx="14" fill="#fff" stroke="#282342" stroke-width="3" transform="rotate(-8 147 58)"/><path d="M122 46h50M122 58h40M122 70h46" stroke="#f2a516" stroke-width="5" stroke-linecap="round" transform="rotate(-8 147 58)"/></g><circle cx="46" cy="60" r="22" fill="#ffb3bd" stroke="#282342" stroke-width="3"/><path d="M38 52l16 16M54 52l-16 16" stroke="#282342" stroke-width="4" stroke-linecap="round"/><circle cx="254" cy="60" r="22" fill="#9ee8bd" stroke="#282342" stroke-width="3"/><path d="M244 60l7 7 13-13" fill="none" stroke="#282342" stroke-width="4" stroke-linecap="round"/></svg>`,
+  story: `<svg viewBox="0 0 300 118"><rect x="112" y="6" width="76" height="110" rx="14" fill="#1d1838" stroke="#282342" stroke-width="3"/><rect x="118" y="14" width="64" height="96" rx="8" fill="#efeaf9"/><g class="floaty"><rect x="124" y="24" width="44" height="16" rx="8" fill="#fff" stroke="#8e5cf0" stroke-width="2"/><rect x="134" y="48" width="42" height="16" rx="8" fill="#dcf3ff" stroke="#3aa0ff" stroke-width="2"/><rect x="124" y="72" width="36" height="16" rx="8" fill="#fff" stroke="#8e5cf0" stroke-width="2"/></g><circle cx="60" cy="58" r="20" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="240" cy="58" r="20" fill="#7be0a8" stroke="#282342" stroke-width="3"/></svg>`,
+  shield: `<svg viewBox="0 0 300 118"><g class="floaty"><rect x="40" y="10" width="70" height="26" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/><rect x="190" y="26" width="70" height="26" rx="12" fill="#ffd0d6" stroke="#282342" stroke-width="3"/></g><path d="M110 92 Q150 74 190 92 L186 108 Q150 120 114 108Z" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="150" cy="96" r="9" fill="#fff" stroke="#282342" stroke-width="2.5"/></svg>`,
+  maze: `<svg viewBox="0 0 300 118"><rect x="60" y="10" width="180" height="98" rx="10" fill="#efeaf9" stroke="#282342" stroke-width="3"/><path d="M60 40h70M170 40v40M100 74h70M210 10v30" stroke="#3a2c8f" stroke-width="12"/><g class="floaty"><path d="M86 20l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd54a" stroke="#282342" stroke-width="2"/></g><circle cx="80" cy="92" r="9" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/><path d="M220 98V74l14 6-14 6" fill="#22b36b" stroke="#282342" stroke-width="2.5"/></svg>`,
+  match: `<svg viewBox="0 0 300 118"><rect x="30" y="16" width="90" height="26" rx="10" fill="#fff" stroke="#282342" stroke-width="3"/><rect x="30" y="72" width="90" height="26" rx="10" fill="#fff" stroke="#282342" stroke-width="3"/><rect x="180" y="16" width="90" height="26" rx="10" fill="#d9f7e5" stroke="#282342" stroke-width="3"/><rect x="180" y="72" width="90" height="26" rx="10" fill="#d9f7e5" stroke="#282342" stroke-width="3"/><path d="M120 29C150 29 150 85 180 85M120 85C150 85 150 29 180 29" fill="none" stroke="#282342" stroke-width="6"/><path d="M120 29C150 29 150 85 180 85M120 85C150 85 150 29 180 29" fill="none" stroke="#ffd54a" stroke-width="3"/></svg>`
+};
+ART.inbox = `<svg viewBox="0 0 300 118"><rect x="106" y="4" width="88" height="124" rx="18" fill="#121018" stroke="#282342" stroke-width="3"/><rect x="112" y="10" width="76" height="112" rx="13" fill="#8e5cf0"/><text x="150" y="40" text-anchor="middle" font-family="Segoe UI,Arial" font-size="18" fill="#fff">09:41</text><g class="floaty"><rect x="116" y="52" width="68" height="26" rx="8" fill="#fff"/><rect x="121" y="57" width="16" height="16" rx="4" fill="#22b36b"/><path d="M142 61h36M142 69h26" stroke="#282342" stroke-width="3" stroke-linecap="round"/></g><circle cx="58" cy="60" r="22" fill="#ffb3bd" stroke="#282342" stroke-width="3"/><path d="M50 52l16 16M66 52l-16 16" stroke="#282342" stroke-width="4" stroke-linecap="round"/><circle cx="242" cy="60" r="22" fill="#9ee8bd" stroke="#282342" stroke-width="3"/><path d="M232 60l7 7 13-13" fill="none" stroke="#282342" stroke-width="4" stroke-linecap="round"/></svg>`;
+ART.perm = `<svg viewBox="0 0 300 118"><rect x="106" y="4" width="88" height="124" rx="18" fill="#121018" stroke="#282342" stroke-width="3"/><rect x="112" y="10" width="76" height="112" rx="13" fill="#53c2a5"/>${[0, 1, 2].map(i => `<rect x="${120 + i * 22}" y="22" width="16" height="16" rx="4" fill="${['#f2a516', '#ff5f9e', '#4f7cff'][i]}"/>`).join('')}<g class="floaty"><rect x="116" y="58" width="68" height="46" rx="10" fill="#fff"/><circle cx="150" cy="70" r="7" fill="#4f5bd5"/><rect x="122" y="82" width="56" height="8" rx="4" fill="#cfe3ff"/><rect x="122" y="93" width="56" height="8" rx="4" fill="#ffd0d6"/></g><path d="M44 50v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#282342" stroke-width="4"/><rect x="38" y="50" width="32" height="26" rx="6" fill="#ffd54a" stroke="#282342" stroke-width="3"/><path d="M238 70s14-14 14-25a14 14 0 0 0-28 0c0 11 14 25 14 25z" fill="#ff5f9e" stroke="#282342" stroke-width="3"/></svg>`;
+const GAMES = [
+  { id: 'gorev', title: 'Pusula Görevi', mode: 'Seç + Pusula', col: '#6a4ee0', art: ART.quiz, play: playQuiz, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+    aim: 'Durumda doğru davranışı seç, sonra bu davranışın hangi değeri gösterdiğini pusulada bul.',
+    about: 'Mesajlar, sınıf grubu, oyun sohbeti ve internet siteleri… 10 farklı durumda iki adımda karar veriyorsun.',
+    how: ['Mesajı oku ve 3 seçenekten doğru davranışı seç (1–3 tuşları da çalışır).', 'Pusulada bu davranışın gösterdiği değerin dilimine dokun, “Onayla”ya bas.', 'Doğru davranış 10, doğru değer 10 puan. İlgili bir değer 5 puan.'],
+    learn: ['Her davranışın arkasında bir değer vardır.', 'Doğru davranışı bilmek kadar, onun neden doğru olduğunu bilmek de önemlidir.'] },
+  { id: 'sepet', title: 'Değer Sepetleri', mode: 'Sürükle', col: '#4f7cff', art: ART.dd, play: playBaskets, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+    aim: 'Her davranış kartını ait olduğu değerin sepetine bırak.',
+    about: '12 davranış kartı geliyor. Her biri altı değerden birine ait. Hangisi hangi sepete?',
+    how: ['Kartı sürükleyip bir sepete bırak ya da doğrudan sepete dokun.', 'Doğru sepet 10 puan. Yanlışsa doğru sepet parlar ve neden ait olduğunu okursun.'],
+    learn: ['Altı değerin her birinin dijital dünyada bir karşılığı vardır.', 'Değerleri tanımak, doğru davranışı seçmeyi kolaylaştırır.'] },
+  { id: 'kart', title: 'Pusula Kartları', mode: 'Kaydır', col: '#f2a516', art: ART.sw, play: playSwipe, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+    aim: 'Davranış değerlere uygun mu, aykırı mı? Kartı doğru yöne kaydır.',
+    about: '14 kart, 14 hızlı karar. Art arda doğru bilirsen seri bonusu kazanırsın.',
+    how: ['Kartı sağa kaydır: değerlere uygun. Sola kaydır: değerlere aykırı.', 'Düğmeler ve ← → tuşları da çalışır. Enter ile sonraki karta geç.'],
+    learn: ['Bir davranışın doğru olup olmadığını değerlerle tartabilirsin.', 'Küçük bir tıklama bile birinin hakkını, duygusunu ya da güvenliğini etkileyebilir.'] },
+  { id: 'sohbet', title: 'Grup Sohbeti', mode: 'Hikâye', col: '#8e5cf0', art: ART.story, play: playStory, vals: ['empati', 'mahremiyet', 'durustluk', 'saygi', 'yardim'],
+    aim: 'Sınıf grubunda verdiğin kararların sonuçlarını gör.',
+    about: '5-B sınıf grubunda bir gün… Mesajlar geliyor, sen cevap veriyorsun ve grubun havası senin kararlarınla değişiyor.',
+    how: ['Mesajları oku, sonra üç cevaptan birini seç.', 'Cevabın gruba yazılır, arkadaşların tepki verir.', 'En iyi karar 20, idare eder karar 8 puan.'],
+    learn: ['Bir mesaj, okuyan herkesi etkiler.', 'Sessiz kalmak yerine kibarca “dur” demek bir arkadaşı korur.'] },
+  { id: 'kalkan', title: 'Nezaket Kalkanı', mode: 'Aksiyon', col: '#ff5f9e', art: ART.shield, play: playShield, vals: ['saygi', 'mahremiyet', 'durustluk'],
+    aim: 'Kalkanınla kibar, güvenli ve doğru olanları yakala; yanlışlardan kaç.',
+    about: 'Gökyüzünden yorumlar ve bilgiler yağıyor. Üç tur var: Saygı, Mahremiyet ve Dürüstlük. Her turun kuralı farklı!',
+    how: ['Kalkanı fareyle, parmağınla ya da ← → (A D) tuşlarıyla hareket ettir.', 'Doğru olanı yakala (+10), yanlış olanı kaçır (+5).', 'Yanlış olanı yakalarsan bir can gider. 3 canın var.'],
+    learn: ['Kırıcı sözler, özel bilgiler ve söylentiler “yakalanmaz”.', 'Kibar söz, paylaşılabilir bilgi ve doğru kaynak güvenlidir.'] },
+  { id: 'yol', title: 'Pusula Yolu', mode: 'Macera', col: '#22b36b', art: ART.maze, play: playMaze, vals: ['mahremiyet', 'durustluk', 'saygi', 'empati', 'yardim', 'sorumluluk'],
+    aim: 'Labirentte değer yıldızlarını topla, yanlış davranış tuzaklarından kaç ve çıkışa ulaş.',
+    about: 'İki labirent var. Kısa yollar çoğu zaman yanlış davranışlardan geçer. Pusulanın ibresi sana en yakın yıldızı gösterir.',
+    how: ['Ok tuşları, W A S D ya da yan taraftaki düğmelerle yürü.', 'Bütün yıldızları toplayınca çıkış açılır.', 'Tuzağa basarsan bir can ve 10 puan gider, başa dönersin.'],
+    learn: ['Kısa yol her zaman doğru yol değildir.', 'Doğru davranışlar seni hedefine güvenle ulaştırır.'] },
+  { id: 'zincir', title: 'Yardım Zinciri', mode: 'Eşleştir', col: '#ff6b5e', art: ART.match, play: playMatch, vals: ['yardim', 'empati', 'sorumluluk', 'mahremiyet', 'saygi', 'durustluk'],
+    aim: 'Dijital dünyada zorlanan kişileri onlara uygun yardımla eşleştir.',
+    about: 'Babaannen, kardeşin, arkadaşların… Herkesin farklı bir sorunu var. Doğru yardımı bul, zinciri tamamla.',
+    how: ['Soldan bir sorun seç, sonra sağdan ona uyan yardımı seç.', 'İlk denemede doğru eşleşme 15, sonraki denemelerde 5 puan.', 'İki tur var.'],
+    learn: ['Yardım ederken güvenliği de düşün: şifre istemeden, sabırla yol göster.', 'Bir büyüğe haber vermek de güçlü bir yardımdır.'] },
+  { id: 'mesaj', title: 'Mesaj Kutusu', mode: 'Telefon', col: '#3aa0ff', art: ART.inbox, play: playInbox, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+    aim: 'Telefonuna gelen mesajları oku; isteği kabul mü edersin, reddeder misin?',
+    about: 'Kilit ekranına bildirimler düşüyor: öğretmenin, kardeşin, arkadaşların ve tanımadığın kişiler… Her mesajda doğru kararı ver.',
+    how: ['Bildirime dokunup mesajı aç.', '“Kabul et” ya da “Reddet” düğmesine bas; telefonu sağa ya da sola da kaydırabilirsin (← → tuşları).', 'Her doğru karar 10 puan.'],
+    learn: ['Her mesaja “evet” demek zorunda değilsin.', 'Kim yazıyor, ne istiyor, kime zarar verir? Karar vermeden önce bu üç soruyu sor.'] },
+  { id: 'izin', title: 'İzin Kapısı', mode: 'Telefon', col: '#1f9e8a', art: ART.perm, play: playPerms, vals: ['mahremiyet', 'sorumluluk'],
+    aim: 'Uygulamaların istediği izinler işine yarıyor mu? İzin ver ya da reddet.',
+    about: 'Telefonuna yeni uygulamalar yüklüyorsun. Her biri kamera, konum, rehber gibi bir izin istiyor. Gereksiz izinler bilgilerini tehlikeye atar.',
+    how: ['Uygulamanın ne işe yaradığını oku.', 'Telefonda açılan pencerede “İzin ver” ya da “Reddet”e bas (← → tuşları da çalışır).', 'Her doğru karar 10 puan.'],
+    learn: ['Bir uygulama yalnızca işine yarayan izinleri istemeli.', 'Emin değilsen “yalnızca kullanırken” seç ya da bir büyüğüne sor.'] }
+];
+
+/* ---------- görüş soruları ve rapor ---------- */
+const REFLECT = [
+  { id: 'like', type: 'likert', q: 'Oyunları ne kadar sevdin?', o: ['Hiç', 'Biraz', 'Orta', 'Çok', 'Çok çok'] },
+  { id: 'fav', type: 'text', q: 'En çok hangi oyunu sevdin? Neden?' },
+  { id: 'learn', type: 'text', q: 'Bu oyunlarda en çok ne öğrendin?' },
+  { id: 'use', type: 'text', q: 'Hangi değeri günlük hayatında ya da internette kullanacaksın? Bir örnek yaz.' }
+];
+function reflect() {
+  header();
+  app.innerHTML = `<section class="screen"><div class="card reflect" style="max-width:760px;margin:0 auto">
+    <h2>Son adım: Düşüncelerin</h2><p style="margin:0" class="muted">Yanlış ya da doğru cevap yok. İstersen boş bırakabilirsin.</p>
+    ${REFLECT.map(r => `<label for="r-${r.id}">${r.q}</label>${r.type === 'likert'
+      ? `<div class="likert" id="r-${r.id}" role="group">${r.o.map(t => `<button type="button" aria-pressed="${S.reflect[r.id] === t}">${t}</button>`).join('')}</div>`
+      : `<textarea id="r-${r.id}" maxlength="600">${esc(S.reflect[r.id] || '')}</textarea>`}`).join('')}
+    <p style="margin:18px 0 0;text-align:right"><button type="button" class="btn green" id="rdone">Pusulamı gör ▶</button></p></div></section>`;
+  document.querySelectorAll('.likert button').forEach(b => b.onclick = () => { b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); S.reflect.like = b.textContent; save(); SFX.tick(); });
+  REFLECT.filter(r => r.type === 'text').forEach(r => $('#r-' + r.id).addEventListener('input', e => { S.reflect[r.id] = e.target.value; save(); }));
+  $('#rdone').onclick = ev => { S.finished = S.finished || new Date().toISOString(); save(); go(() => report(true), ev); };
+}
+function report(fresh) {
+  header();
+  const fill = valueFill(), played = GAMES.filter(g => S.games[g.id]);
+  const best = VALUES[fill.indexOf(Math.max(...fill))], low = VALUES[fill.indexOf(Math.min(...fill))];
+  app.innerHTML = `<section class="screen report">
+    <div class="card" style="text-align:center"><h2>Pusulan</h2>${compassSVG(fill)}<div class="big">${totalStars()} / ${MAXG()}</div><p class="muted" style="margin:0">yıldız</p></div>
+    <div class="card"><h2>Değerlerin</h2>
+      <div class="bars">${VALUES.map((v, i) => `<div class="bar"><b>${v.name}</b><span class="tr"><i style="background:${v.hex}" data-w="${Math.round(fill[i] * 100)}"></i></span><span>%${Math.round(fill[i] * 100)}</span></div>`).join('')}</div>
+      ${played.length ? `<p style="margin:14px 0 0">En parlak değerin: <b style="color:${best.hex}">${best.name}</b>. ${fill.some(f => f < 1) ? `Biraz daha parlatabileceğin değer: <b style="color:${low.hex}">${low.name}</b>.` : 'Bütün değerlerin tam parlıyor!'}</p>` : '<p>Henüz oyun oynamadın.</p>'}
+      <table class="gtable">${GAMES.map(g => { const r = S.games[g.id]; return `<tr><td>${g.title}</td><td>${r ? `${r.best} / ${r.max}` : '<span class="muted">oynanmadı</span>'}</td><td>${starsHTML(r ? r.stars : 0)}</td></tr>`; }).join('')}</table>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button type="button" class="btn" id="dl">Sonuç dosyamı indir</button>
+        <button type="button" class="btn ghost" id="toHub">Tüm oyunlar</button>
+        <button type="button" class="btn ghost" id="refl">Düşüncelerim</button>
+        <button type="button" class="btn ghost" id="newp">Yeni öğrenci</button>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Sonuç dosyasını öğretmeninin söylediği yere kaydet. Dosyada adın yok.</p>
+    </div></section>`;
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.bar i').forEach(i => { i.style.width = i.dataset.w + '%'; }), 80));
+  if (fresh) { confetti(); SFX.win(); }
+  $('#dl').onclick = download;
+  $('#toHub').onclick = ev => go(hub, ev);
+  $('#refl').onclick = ev => go(reflect, ev);
+  $('#newp').onclick = async ev => { if (await ask('Bu bilgisayardaki ilerleme silinsin ve yeni oyuncu başlasın mı? Sonuç dosyasını indirdiğinden emin ol.', 'Evet, sil ve başla', 'Vazgeç')) { S = null; try { localStorage.removeItem(KEY); } catch (e) {} go(start, ev); } };
+}
+/* claude.ai'de dosya kaydetme izni (downloads); başka yerlerde null kalır ve normal indirme kullanılır */
+let DL = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DL = d; }, () => {}); } catch (e) {}
+/* sonuç dosyası (CSV, Excel için ; ayraçlı ve BOM'lu) */
+function download() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['oyun', 'oynama_sayisi', 'en_iyi_puan', 'en_yuksek_puan', 'yildiz', 'son_oynama']];
+  GAMES.forEach(g => { const r = S.games[g.id]; rows.push([g.title, r ? r.plays : 0, r ? r.best : '', r ? r.max : '', r ? r.stars : '', r ? r.last : '']); });
+  rows.push([]);
+  rows.push(['baslangic', 'bitis', 'toplam_yildiz', ...VALUES.map(v => v.name + '_%')]);
+  rows.push([S.started, S.finished || '', totalStars(), ...valueFill().map(f => Math.round(f * 100))]);
+  rows.push([]);
+  rows.push(['oyun', 'deger', 'dogru(1/0)', 'madde']);
+  GAMES.forEach(g => { const r = S.games[g.id]; if (r) r.items.forEach(it => rows.push([g.title, VALUES[VI[it.v]].name, it.ok ? 1 : 0, it.t])); });
+  rows.push([]);
+  rows.push(['soru', 'cevap']);
+  REFLECT.forEach(r => rows.push([r.q, S.reflect[r.id] || '']));
+  const csv = '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n');
+  const filename = `deger-pusulasi_sonuc_${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.csv`;
+  // claude.ai sayfası olarak açıldıysa dosya, platformun kaydetme izniyle verilir
+  if (DL) {
+    DL.save({ filename, data: csv }).then(() => toast('Sonuç dosyası kaydedildi.', 'ok'), e => {
+      const c = e && e.code;
+      toast(c === 'declined' ? 'Kaydetme iptal edildi.' : c === 'rate_limited' ? 'Biraz bekleyip tekrar dene.' : 'Dosya bu ekranda kaydedilemedi. Oyunu bir bilgisayar tarayıcısında aç.', 'no', 3200);
+    });
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = filename;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Sonuç dosyası indirildi.', 'ok');
+}
+
+$('#home').onclick = ev => go(S ? hub : start, ev);
+</script>
+</body>
+</html>
