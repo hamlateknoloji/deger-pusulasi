@@ -47,7 +47,11 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 @keyframes pop{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .shake{animation:shake .45s}
-.fb{margin-top:12px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;font-size:15px;animation:pop .4s both;background:#fff}
+.fb{position:relative;margin-top:12px;padding:12px 14px 12px 66px;min-height:66px;border:2.5px solid var(--ink);border-radius:14px;font-size:15px;animation:pop .4s both;background:#fff}
+/* rehber Pusi: geri bildirimde sevinir, düşünür ya da üzülür */
+.fb::before{content:"";position:absolute;left:9px;top:9px;width:48px;height:48px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 1l5 7h-10z' fill='%23ff5f9e' stroke='%23282342' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='26' r='20' fill='%23ffd54a' stroke='%23282342' stroke-width='3'/%3E%3Ccircle cx='24' cy='27' r='14' fill='%23fff' stroke='%23282342' stroke-width='2'/%3E%3Ccircle cx='19' cy='24' r='2.4' fill='%23282342'/%3E%3Ccircle cx='29' cy='24' r='2.4' fill='%23282342'/%3E%3Cpath d='M19 31h10' stroke='%23282342' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.fb.ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 1l5 7h-10z' fill='%23ff5f9e' stroke='%23282342' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='26' r='20' fill='%23ffd54a' stroke='%23282342' stroke-width='3'/%3E%3Ccircle cx='24' cy='27' r='14' fill='%23fff' stroke='%23282342' stroke-width='2'/%3E%3Cpath d='M16.5 24q2.5-3 5 0M26.5 24q2.5-3 5 0' fill='none' stroke='%23282342' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M17 29q7 8 14 0z' fill='%23ff6b5e' stroke='%23282342' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='30' r='2.4' fill='%23ffb3bd'/%3E%3Ccircle cx='34' cy='30' r='2.4' fill='%23ffb3bd'/%3E%3C/svg%3E")}
+.fb.no::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 1l5 7h-10z' fill='%23ff5f9e' stroke='%23282342' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='26' r='20' fill='%23ffd54a' stroke='%23282342' stroke-width='3'/%3E%3Ccircle cx='24' cy='27' r='14' fill='%23fff' stroke='%23282342' stroke-width='2'/%3E%3Cpath d='M16 20l5 2M32 20l-5 2' stroke='%23282342' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='25' r='2.4' fill='%23282342'/%3E%3Ccircle cx='29' cy='25' r='2.4' fill='%23282342'/%3E%3Cpath d='M18 34q6-5 12 0' fill='none' stroke='%23282342' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .fb.ok{background:#d9f7e5}.fb.no{background:#ffe3e6}.fb.mid{background:#fff4c9}
 .fb b{font-family:var(--font)}
 .vtag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:10px;border:2px solid var(--ink);color:#fff;font:bold 12.5px var(--font);white-space:nowrap}
@@ -60,11 +64,35 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- açılış: pusula çizilir, ibre döner, değerler belirir ---------- */
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow-x:hidden;overflow-y:auto;color:#fff;text-align:center;cursor:pointer;
   background:radial-gradient(70% 70% at 50% 45%,#3b2a9a 0,#170f45 70%)}
 #intro::before{content:"";position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent),radial-gradient(1px 1px at 90px 110px,#fff 50%,transparent),radial-gradient(2px 2px at 160px 60px,#ffd9f0 50%,transparent);background-size:220px 180px;animation:drift 40s linear infinite;opacity:.8}
 @keyframes drift{to{transform:translate(-220px,180px)}}
-#intro .stage{position:relative;width:min(78vmin,520px)}
+#intro .stage{position:relative;width:clamp(150px,min(78vmin,calc(100vh - 270px)),520px);margin:0 auto}
+#intro>div{margin:auto;padding:24px 12px}
+#intro .tap{margin:12px 0 0;font:bold 14px var(--font);opacity:0;animation:fadeIn .6s 4.2s forwards,blinkT 1.6s 4.8s ease-in-out infinite}
+@keyframes blinkT{50%{opacity:.45}}
+@keyframes goPulse{50%{box-shadow:4px 4px 0 var(--ink),0 0 0 8px rgba(255,213,74,.35)}}
+/* betik çalışmayan görünümler (ör. dosya önizlemesi) için uyarı */
+.nos{position:fixed;left:12px;right:12px;top:12px;z-index:300;padding:16px 18px;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:5px 5px 0 var(--ink);font:16px/1.5 'Trebuchet MS',Arial,sans-serif;color:var(--ink);text-align:center}
+.nos a{color:#4f3bd0;font-weight:bold;word-break:break-all}
+/* ana sayfa düğmesi */
+.homebtn{cursor:pointer;background:#fff}
+.homebtn svg{width:18px;height:18px}
+/* oyun ilerleme çubuğu */
+.gprog{height:10px;margin:-4px 0 14px;border:2.5px solid var(--ink);border-radius:8px;background:rgba(255,255,255,.35);overflow:hidden}
+.gprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54a,#ff5f9e);transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+/* doğru cevap kutlaması */
+.burst{position:fixed;z-index:85;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:3px;background:var(--c);border:1.5px solid var(--ink);animation:bst .75s ease-out forwards}
+@keyframes bst{from{transform:rotate(var(--a)) translateX(4px) scale(1)}to{transform:rotate(var(--a)) translateX(70px) scale(.3);opacity:0}}
+.burst b{position:absolute;left:0;top:0;font:bold 24px var(--font);color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;white-space:nowrap;animation:bstt 1s ease-out forwards}
+@keyframes bstt{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}30%{opacity:1;transform:translate(-50%,-90%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-180%)}}
+/* sonuç ekranı: tekrar bakalım */
+.review{text-align:left;max-width:600px;margin:8px auto 0;padding:0;list-style:none;display:grid;gap:8px}
+.review li{padding:8px 12px;border:2px dashed #e9a3ad;border-radius:12px;background:#fff6f7;font-size:14.5px}
+/* yeni oyun etiketi */
+.newb{position:absolute;left:10px;bottom:8px;z-index:2;padding:2px 10px;border:2px solid var(--ink);border-radius:10px;background:#ff5f9e;color:#fff;font:bold 12px var(--font);transform:rotate(-4deg)}
 #intro svg.big{width:100%;height:auto;overflow:visible;display:block}
 #intro .ring{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 1.3s .2s cubic-bezier(.6,0,.3,1) forwards}
 #intro .ticks{opacity:0;animation:fadeIn .6s 1s forwards}
@@ -82,7 +110,7 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 #intro h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:rise .6s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 #intro p{margin:0 0 18px;opacity:0;animation:fadeIn .6s 3.4s forwards;font-size:18px;text-shadow:1px 1px 0 var(--ink)}
-#intro .go{opacity:0;animation:pop .5s 3.7s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .go{opacity:0;animation:pop .5s 3.7s cubic-bezier(.3,1.6,.5,1) forwards,goPulse 1.4s 4.4s ease-in-out infinite}
 #intro .skip{position:absolute;right:16px;top:16px;z-index:2;padding:6px 14px;border:2px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(0,0,0,.25);color:#fff;font:bold 14px var(--font)}
 #intro.out{animation:introOut .9s cubic-bezier(.6,0,.4,1) forwards}
 #intro.out .stage{animation:zoomIn .9s cubic-bezier(.6,0,.4,1) forwards}
@@ -298,6 +326,55 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 .mi.done .dot{background:var(--c,#22b36b)}
 .mi[disabled]{cursor:default}
 
+/* 10 değer hafızası */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:0 auto 6px}
+.mc{aspect-ratio:3/3.4;padding:0;border:0;background:none;perspective:700px}
+.mc-in{position:relative;display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.mc.flip .mc-in,.mc.got .mc-in{transform:rotateY(180deg)}
+.mc-back,.mc-front{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;padding:8px;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc-back{background:repeating-linear-gradient(45deg,#5b3fd0 0 10px,#6a4ee0 10px 20px)}
+.mc-back svg{width:46%;height:auto}
+.mc:hover:not(.flip):not(.got) .mc-back{filter:brightness(1.12)}
+.mc-front{transform:rotateY(180deg);background:#fff;font:bold 13.5px/1.3 var(--font);text-align:center}
+.mc-front.name{background:var(--c);color:#fff;font-size:16px;text-shadow:1px 1px 0 var(--ink)}
+.mc-front.name svg{width:34px;height:34px;filter:drop-shadow(1px 1px 0 var(--ink))}
+.mc-front.act{border-color:var(--c);box-shadow:4px 4px 0 var(--c)}
+.mc.got .mc-front{animation:gotP .5s .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gotP{50%{transform:rotateY(180deg) scale(1.08)}}
+
+/* 11 haber dedektifi */
+.newsw{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.post{border:3px solid var(--ink);border-radius:20px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden;animation:pop .45s both}
+.post-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1.5px solid #eee}
+.post-h b{display:block;font-size:15.5px}.post-h small{color:#888;font-size:12.5px}
+.pav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:bold 17px var(--font);border:2px solid var(--ink)}
+.post-t{margin:0;padding:16px 16px 18px;font-size:19px;line-height:1.7}
+.nw{border-radius:6px;padding:1px 2px;cursor:pointer;transition:background .2s}
+.nw:hover{background:#fff4c9}
+.nw.nope{background:#eee;color:#999;cursor:default}
+.nw.hit{background:#ffd0d6;outline:2px solid #ff4d5e;color:#8c1426}
+.nw.clue.show:not(.hit){background:#fff1b8;outline:2px dashed #f2a516}
+.post-a{display:flex;justify-content:space-around;padding:10px;border-top:1.5px solid #eee;color:#777;font-size:14px}
+.clues{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}
+
+/* 12 şifre atölyesi */
+.pww{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.who{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#fff1f6;border:2px dashed #ff9ec2;font-size:14.5px}
+.pwbox{display:flex;flex-wrap:wrap;gap:6px;min-height:56px;padding:10px;border:3px solid var(--ink);border-radius:14px;background:#fff;align-items:center;font-family:'Courier New',monospace}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{padding:8px 13px;border:2.5px solid var(--ink);border-radius:11px;box-shadow:3px 3px 0 var(--ink);font:bold 16px var(--font);background:#cfe3ff;transition:transform .1s}
+.tile.k-n{background:#ffe7a8}.tile.k-s{background:#ffd0d6}
+.tile:hover:not([disabled]){transform:translate(-1px,-2px)}
+.tile[disabled]{opacity:.35;box-shadow:none;cursor:default}
+.pwbox .tile{padding:5px 9px;font-size:15px;box-shadow:2px 2px 0 var(--ink);animation:pop .3s both}
+.meter{height:14px;margin-top:12px;border:2.5px solid var(--ink);border-radius:9px;background:#f2f2f2;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .4s,background .4s}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.checks li{padding:7px 10px;border-radius:10px;background:#f6f4ff;border:2px solid #e1dbf7;transition:background .3s}
+.checks li.y{background:#d9f7e5;border-color:#8fe0b2;font-weight:bold}
+@media (max-width:860px){.newsw,.pww{grid-template-columns:1fr}}
+@media (max-width:560px){.mem{grid-template-columns:repeat(3,1fr);gap:8px}.mc-front{font-size:11.5px}.post-t{font-size:17px}}
+
 /* onay kutusu */
 .modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(23,15,69,.6);animation:fadeIn .2s both}
 .modal .card{max-width:440px;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
@@ -389,6 +466,7 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 </style>
 </head>
 <body>
+<noscript><div class="nos"><b>Bu oyun bu görünümde çalışmıyor.</b><br>Oyunu oynamak için sayfayı bir internet tarayıcısında (Chrome, Edge, Safari) aç:<br><a href="https://hamlateknoloji.github.io/deger-pusulasi/">hamlateknoloji.github.io/deger-pusulasi</a></div></noscript>
 <!-- açılış -->
 <div id="intro" role="dialog" aria-label="Açılış">
   <button type="button" class="skip" id="skip">Geç ▶</button>
@@ -397,6 +475,7 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
     <h1 id="introTitle"></h1>
     <p>Dijital dünyada doğru yolu bulmaya hazır mısın?</p>
     <button type="button" class="btn go" id="introGo">Yolculuğa başla ▶</button>
+    <p class="tap">ya da ekranda herhangi bir yere dokun</p>
   </div>
 </div>
 
@@ -406,6 +485,7 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="24" cy="24" r="15" fill="#fff" stroke="#282342" stroke-width="2"/><path d="M24 10l4 14-4 14-4-14z" fill="#ff5f9e" stroke="#282342" stroke-width="2" stroke-linejoin="round"/><path d="M24 24l4 0-4 14-4-14z" fill="#4f7cff" stroke="#282342" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#282342"/></svg>
       Değer Pusulası
     </button>
+    <button type="button" class="chip homebtn" id="homeBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7" fill="none" stroke="#282342" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v10h12V10" fill="#ffd54a" stroke="#282342" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="#fff" stroke="#282342" stroke-width="2"/></svg>Ana sayfa</button>
     <span class="chip gold" id="scoreChip" hidden></span>
     <button type="button" class="iconbtn" id="sound" aria-label="Sesi kapat"></button>
   </header>
@@ -479,8 +559,20 @@ function tone(f, d = .12, type = 'sine', v = .08, when = 0, slide = 0) {
     o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
   } catch (e) {}
 }
+/* doğru cevap kutlaması: son dokunulan/tıklanan yerde renkli parçalar ve "Doğru!" yazısı */
+let LP = null;
+document.addEventListener('pointerdown', e => { LP = { x: e.clientX, y: e.clientY }; }, true);
+document.addEventListener('keydown', () => { const a = document.activeElement; if (a && a !== document.body) { const r = a.getBoundingClientRect(); LP = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; } }, true);
+const PRAISE = ['Doğru!', 'Harika!', 'Süper!', 'Aferin!', 'Tam isabet!'];
+function burst() {
+  if (REDUCE) return;
+  const p = LP || { x: innerWidth / 2, y: innerHeight / 2 }, d = document.createElement('div');
+  d.className = 'burst'; d.style.left = p.x + 'px'; d.style.top = p.y + 'px';
+  d.innerHTML = Array.from({ length: 12 }, (_, k) => `<i style="--a:${k * 30}deg;--c:${['#4f7cff', '#8e5cf0', '#ff5f9e', '#f2a516', '#ff6b5e', '#22b36b'][k % 6]}"></i>`).join('') + `<b>${PRAISE[Math.floor(Math.random() * PRAISE.length)]}</b>`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+}
 const SFX = {
-  ok: () => { tone(660, .12, 'triangle'); tone(990, .18, 'triangle', .07, .1); },
+  ok: quiet => { tone(660, .12, 'triangle'); tone(990, .18, 'triangle', .07, .1); if (!quiet) burst(); },
   no: () => tone(300, .3, 'sawtooth', .05, 0, 160),
   tick: () => tone(880, .05, 'square', .03),
   spin: () => tone(300, .6, 'sine', .05, 0, 900),
@@ -612,6 +704,9 @@ function compassSVG(fill, mode = 'show', sel = -1) {
     S ? hub() : start();
   };
   $('#introGo').onclick = close; $('#skip').onclick = close;
+  // ekranda herhangi bir yere dokunmak da devam ettirir (düğme ekran dışında kalsa bile)
+  const opened = performance.now();
+  $('#intro').addEventListener('click', () => { if (performance.now() - opened > 400) close(); });
   addEventListener('keydown', function k(e) { if (!done && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) { e.preventDefault(); removeEventListener('keydown', k); close(); } });
   setTimeout(() => { if (!done) { tone(200, 1.6, 'sine', .04, 0, 800); } }, 900);
   if (REDUCE) setTimeout(close, 0); // betiğin geri kalanı yüklendikten sonra
@@ -620,9 +715,12 @@ function compassSVG(fill, mode = 'show', sel = -1) {
 /* ---------- üst çubuk ---------- */
 const MAXG = () => GAMES.length * 3;
 function totalStars() { return S ? GAMES.reduce((s, g) => s + ((S.games[g.id] || {}).stars || 0), 0) : 0; }
-function header() {
+let CUR = 'start'; // hangi ekrandayız: start, hub, intro, game, end, rep
+function header(cur) {
+  if (cur) CUR = cur;
   const on = !!S;
   $('#scoreChip').hidden = !on;
+  $('#homeBtn').hidden = !on || CUR === 'hub';
   if (on) { $('#scoreChip').innerHTML = svg('star') + ` ${totalStars()} / ${MAXG()}`; }
 }
 /* değer başına dolma: oyunların en iyi denemesindeki doğru / toplam */
@@ -634,7 +732,7 @@ function valueFill() {
 
 /* ---------- başlangıç ekranı (kod sorulmaz) ---------- */
 function start() {
-  header();
+  header('start');
   app.innerHTML = `<section class="screen">
     <div class="hero">
       <div>
@@ -647,13 +745,13 @@ function start() {
     <h2 style="color:#fff;text-shadow:2px 2px 0 #282342;margin-top:24px">Pusulandaki 6 değer</h2>
     <div class="values">${VALUES.map(v => `<div class="val"><i style="background:${v.hex}">${svg(v.icon)}</i><div><b>${v.name}</b><small>${v.def}</small></div></div>`).join('')}</div>
   </section>`;
-  $('#goBtn').onclick = ev => { S = blank(); save(); SFX.ok(); go(hub, ev); };
+  $('#goBtn').onclick = ev => { S = blank(); save(); SFX.tick(); go(hub, ev); };
   setTimeout(() => $('#goBtn').focus(), 50);
 }
 
 /* ---------- merkez ---------- */
 function hub() {
-  header();
+  header('hub');
   const fill = valueFill(), played = GAMES.filter(g => S.games[g.id]).length;
   app.innerHTML = `<section class="screen">
     <div class="hubtop">
@@ -667,7 +765,7 @@ function hub() {
       </div>
     </div>
     <div class="games">${GAMES.map((g, i) => { const r = S.games[g.id]; return `<button type="button" class="gcard" data-g="${i}" style="--c:${g.col}">
-      <div class="art"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="mode chip">${g.mode}</span>${g.art}</div>
+      <div class="art"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="mode chip">${g.mode}</span>${g.art}${g.isNew && !r ? '<span class="newb">YENİ</span>' : ''}</div>
       <div class="body"><h3>${g.title}</h3><p>${g.aim}</p>
         <div class="foot">${g.vals.map(vtag).join('')}${starsHTML(r ? r.stars : 0)}</div></div>
     </button>`; }).join('')}</div>
@@ -678,7 +776,7 @@ function hub() {
 
 /* ---------- oyun tanıtımı, oyun alanı, sonuç ---------- */
 function gameIntro(g) {
-  header();
+  header('intro');
   const i = GAMES.indexOf(g), r = S.games[g.id];
   app.innerHTML = `<section class="screen">
     <p style="margin:0 0 12px"><button type="button" class="btn ghost sm" id="back">${svg('back')} Tüm oyunlar</button></p>
@@ -700,13 +798,19 @@ function gameIntro(g) {
   setTimeout(() => $('#play').focus(), 60);
 }
 function playGame(g) {
-  header();
+  header('game');
   app.innerHTML = `<section class="screen">
     <div class="ghead"><button type="button" class="btn ghost sm" id="back">${svg('back')} Çık</button><h2>${g.title}</h2><div class="hud" id="hud"></div></div>
+    <div class="gprog" aria-hidden="true"><i id="gbar"></i></div>
     <div id="groot"></div>
   </section>`;
   $('#back').onclick = async ev => { if (await ask('Oyundan çıkılsın mı? Bu denemenin puanı kaydedilmez.', 'Evet, çık', 'Oyuna dön')) go(() => gameIntro(g), ev); };
-  const hud = html => { $('#hud').innerHTML = html; };
+  // HUD'daki ilk "x / y" sayacı ilerleme çubuğunu da sürer (her oyun kendi sayacını yazar)
+  const hud = html => {
+    $('#hud').innerHTML = html;
+    const m = /(\d+)\s*\/\s*(\d+)/.exec($('#hud').textContent), bar = $('#gbar');
+    if (m && bar) bar.style.width = Math.min(100, (+m[1] - 1) / +m[2] * 100) + '%';
+  };
   g.play($('#groot'), hud, res => go(() => gameEnd(g, res), null, g.col));
 }
 function gameEnd(g, res) {
@@ -715,7 +819,7 @@ function gameEnd(g, res) {
   const prev = S.games[g.id];
   const rec = { best: res.score, max: res.max, stars, vals, items: res.items, plays: 1, last: new Date().toISOString() };
   if (prev) { rec.plays = prev.plays + 1; if (prev.best / prev.max > ratio) { rec.best = prev.best; rec.max = prev.max; rec.stars = prev.stars; rec.vals = prev.vals; rec.items = prev.items; } }
-  S.games[g.id] = rec; save(); header();
+  S.games[g.id] = rec; save(); header('end');
   const newBest = !prev || ratio >= prev.best / prev.max;
   const i = GAMES.indexOf(g), next = GAMES.slice(i + 1).concat(GAMES.slice(0, i)).find(x => !S.games[x.id]);
   app.innerHTML = `<section class="screen">
@@ -726,6 +830,7 @@ function gameEnd(g, res) {
       ${res.note ? `<p style="margin:0 0 6px">${res.note}</p>` : ''}
       ${prev && !newBest ? `<p class="small muted">En iyi sonucun (${prev.best}/${prev.max}) pusulanda kalmaya devam ediyor.</p>` : ''}
       <div class="bars" style="max-width:520px;margin:14px auto 0">${Object.keys(vals).map(id => { const v = VALUES[VI[id]], p = Math.round(vals[id][0] / vals[id][1] * 100); return `<div class="bar"><b>${v.name}</b><span class="tr"><i style="background:${v.hex}" data-w="${p}"></i></span><span>%${p}</span></div>`; }).join('')}</div>
+      ${(() => { const wrong = res.items.filter(x => !x.ok); return wrong.length ? `<h3 style="margin-top:18px">Tekrar bakalım</h3><ul class="review">${wrong.slice(0, 6).map(x => `<li>${vtag(x.v)} ${esc(x.t)}</li>`).join('')}</ul>${wrong.length > 6 ? `<p class="small muted">ve ${wrong.length - 6} madde daha…</p>` : ''}` : '<p style="margin:14px 0 0"><b>Hiç yanlışın yok, harika!</b></p>'; })()}
       <h3 style="margin-top:18px">Unutma</h3><ul>${g.learn.map(t => `<li>${t}</li>`).join('')}</ul>
       <p style="margin:20px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button type="button" class="btn ghost" id="again">Tekrar oyna</button>
@@ -1114,7 +1219,7 @@ function playShield(root, hud, done) {
     if (caught) {
       o.el.style.setProperty('--p', `translate(${o.x}px,${o.y}px)`); o.el.classList.add(ok ? 'done-ok' : 'done-no');
       setTimeout(() => o.el.remove(), 500);
-      if (ok) { score += 10; SFX.ok(); float(o.x + o.w / 2, Hh - 110, '+10', '#7be0a8'); }
+      if (ok) { score += 10; SFX.ok(true); float(o.x + o.w / 2, Hh - 110, '+10', '#7be0a8'); }
       else { lives--; SFX.no(); float(o.x + o.w / 2, Hh - 110, '−1 can', '#ff9aa6'); sh.classList.remove('shake'); void sh.offsetWidth; sh.classList.add('shake'); toast(o.t + ': ' + (round === 0 ? 'kırıcı bir söz.' : round === 1 ? 'özel bilgi, paylaşılmaz.' : 'dürüst değil.'), 'no', 1800); }
     } else {
       o.el.remove();
@@ -1207,7 +1312,7 @@ function playMaze(root, hud, done) {
     if (!ch || ch === '#') { tone(150, .06, 'square', .03); return; }
     px = nx; py = ny; place(); SFX.step();
     if (M.stars[ch] && !got.has(ch)) {
-      got.add(ch); score += 20; SFX.ok(); items.push({ v: M.stars[ch][1], ok: true, t: M.stars[ch][0] });
+      got.add(ch); score += 20; SFX.ok(true); items.push({ v: M.stars[ch][1], ok: true, t: M.stars[ch][0] });
       $(`#c${nx}_${ny}`).classList.add('got'); $('#sc').textContent = got.size + ' / ' + Object.keys(M.stars).length;
       toast('Değer yıldızı: ' + M.stars[ch][0] + ' (' + VALUES[VI[M.stars[ch][1]]].name + ')', 'ok', 1500);
       if (got.size === Object.keys(M.stars).length) { $('#goal').classList.remove('locked'); $('#goal').classList.add('open'); SFX.win(); }
@@ -1420,6 +1525,176 @@ function playPerms(root, hud, done) {
   show();
 }
 
+/* ---- 10 Değer Hafızası: değer kartını davranış kartıyla eşleştir ---- */
+const MEM = {
+  sorumluluk: ['Ödevimi zamanında teslim ederim.', 'Ekran süremi kendim sınırlarım.'],
+  saygi: ['Farklı fikre kibarca cevap veririm.', 'Oyunda kaybedince rakibimi tebrik ederim.'],
+  mahremiyet: ['Şifremi kimseyle paylaşmam.', 'Fotoğraf paylaşmadan önce izin isterim.'],
+  durustluk: ['Kaynağını yazarım, kopya çekmem.', 'Hatamı fark edince düzeltirim.'],
+  empati: ['“Bunu okuyunca ne hisseder?” diye düşünürüm.', 'Üzgün arkadaşımı dinlerim.'],
+  yardim: ['Zorlanan arkadaşıma yol gösteririm.', 'Büyüklerime sahte mesajları anlatırım.']
+};
+function playMemory(root, hud, done) {
+  const cards = shuffle(VALUES.flatMap(v => [{ v: v.id, k: 'name' }, { v: v.id, k: 'act', t: MEM[v.id][Math.floor(Math.random() * 2)] }]));
+  let open = [], found = 0, score = 0, tries = 0, lock = false; const miss = {}, items = [];
+  const H = () => hud(`<span class="chip">Eşleşen ${found} / 6</span><span class="chip">Deneme ${tries}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<p style="margin:0 0 12px;color:#fff;text-shadow:1px 1px 0 var(--ink);font:bold 17px var(--font);text-align:center">Bir <b>değer</b> kartını, o değeri gösteren <b>davranış</b> kartıyla eşleştir.</p>
+    <div class="mem">${cards.map((c, i) => { const V = VALUES[VI[c.v]]; return `<button type="button" class="mc" data-i="${i}" aria-label="Kapalı kart ${i + 1}">
+      <span class="mc-in"><span class="mc-back">${miniCompass()}</span>
+      <span class="mc-front ${c.k}" style="--c:${V.hex}">${c.k === 'name' ? `${svg(V.icon)}<b>${V.name}</b>` : `<span>${esc(c.t)}</span>`}</span></span></button>`; }).join('')}</div>
+    <div id="mfb2" aria-live="polite" style="max-width:640px;margin:0 auto"></div>`;
+  H();
+  const els = [...root.querySelectorAll('.mc')];
+  els.forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (lock || b.classList.contains('flip') || b.classList.contains('got')) return;
+    b.classList.add('flip'); b.setAttribute('aria-label', cards[i].k === 'name' ? VALUES[VI[cards[i].v]].name : cards[i].t); SFX.tick();
+    open.push(i);
+    if (open.length < 2) return;
+    tries++; const [a, c] = open.map(x => cards[x]); open = open.slice();
+    if (a.v === c.v && a.k !== c.k) {
+      const V = VALUES[VI[a.v]], pts = miss[a.v] ? 5 : 10; score += pts; found++;
+      items.push({ v: a.v, ok: !miss[a.v], t: V.name + ': ' + (a.t || c.t) });
+      open.forEach(x => { els[x].classList.add('got'); els[x].disabled = true; });
+      SFX.ok(); $('#mfb2').innerHTML = `<div class="fb ok"><b>Eşleşti!</b> ${vtag(a.v)} ${esc(V.def)}</div>`; say('Eşleşti: ' + V.name);
+      open = []; H();
+      if (found === 6) setTimeout(() => { cleanup(); done({ score, max: 60, items, note: `${tries} denemede bütün değerleri buldun.` }); }, 1300);
+    } else {
+      lock = true; open.forEach(x => { miss[cards[x].v] = true; }); SFX.no(); H();
+      setTimeout(() => { open.forEach(x => { els[x].classList.remove('flip'); els[x].setAttribute('aria-label', 'Kapalı kart ' + (x + 1)); }); open = []; lock = false; }, 1000);
+    }
+  });
+}
+
+/* ---- 11 Haber Dedektifi: ipuçlarını bul, doğru bilgi mi söylenti mi karar ver ---- */
+const NEWS = [
+  { who: 'Herkese_Duyuru', sub: '2 saat önce · Herkese açık', av: 'H', col: '#ff6b5e', real: false, v: 'durustluk',
+    p: [{ t: 'SON DAKİKA!!!', w: 'Büyük harf ve ünlemler heyecan yaratıp düşünmeni engellemek için kullanılır.' }, ' Yarın ', { t: 'bütün okullar tatil', w: 'Böyle bir karar valilik ya da okul gibi resmî yerlerden duyurulur.' }, '! ', { t: 'Kaynak: bir arkadaşım', w: 'Kaynak belirsiz: “bir arkadaşım” doğrulanamaz.' }, ' ', { t: 'Herkese iletin!!', w: '“Hemen yay” baskısı söylentinin işaretidir.' }],
+    why: 'Resmî kaynak yok, acele ettiriyor. Paylaşmadan önce okulunun ya da valiliğin sayfasına bak.' },
+  { who: 'Valilik (resmî hesap ✓)', sub: '1 saat önce · Herkese açık', av: 'V', col: '#4f7cff', real: true, v: 'durustluk',
+    p: ['Kar yağışı nedeniyle yarın ilimizdeki okullarda eğitime 1 gün ara verilmiştir. Ayrıntılar valiliğin internet sitesinde yer almaktadır.'],
+    why: 'Resmî ve doğrulanmış bir hesaptan, sakin bir dille ve kaynağıyla paylaşılmış.' },
+  { who: 'mucize_saglik', sub: 'Sponsorlu', av: 'M', col: '#22b36b', real: false, v: 'durustluk',
+    p: ['Bu içeceği içen çocuklar ', { t: 'bir haftada 10 cm uzuyor', w: 'Gerçek olamayacak kadar iyi bir vaat.' }, '! ', { t: 'Bilim insanları şok oldu', w: 'Hangi bilim insanı? İsim ve kaynak yok.' }, '. Sırrı öğrenmek için ', { t: 'hemen linke tıkla', w: 'Seni bir siteye çekmek için yazılmış.' }, '.'],
+    why: 'Abartılı vaat, belirsiz kaynak ve bağlantı tuzağı var.' },
+  { who: 'Belediye (resmî hesap ✓)', sub: 'Dün · Herkese açık', av: 'B', col: '#8e5cf0', real: true, v: 'durustluk',
+    p: ['Pazar günü saat 14.00’te kütüphanemizde çocuklar için ücretsiz kodlama atölyesi düzenlenecektir. Kayıt belediyenin resmî internet sitesinden yapılabilir.'],
+    why: 'Resmî hesap, tarih, yer ve kayıt bilgisi açık; abartı ya da baskı yok.' },
+  { who: 'Bilinmeyen numara', sub: 'İletildi · çok kez iletildi', av: '?', col: '#6b6584', real: false, v: 'durustluk',
+    p: ['Uygulama ', { t: 'yarın paralı oluyor', w: 'Uygulamalar böyle değişiklikleri kendi resmî kanallarından duyurur.' }, '! ', { t: 'Bu mesajı 10 kişiye göndermezsen', w: 'Zincir mesajlar korku yayar.' }, ' ', { t: 'hesabın silinecek', w: 'Korkutma, söylenti işaretidir.' }, '.'],
+    why: 'Zincir mesaj: korkutuyor ve yaymanı istiyor. İletme, sil.' },
+  { who: 'gizli_hesap_x', sub: '10 dk önce · Sınıf grubunda paylaşıldı', av: 'G', col: '#ff5f9e', real: false, v: 'empati',
+    p: ['Sınıfımızdaki Ece ', { t: 'kopya çekerken yakalanmış', w: 'Doğruluğu belli değil ve bir kişiyi küçük düşürüyor.' }, ', ', { t: 'herkes bilsin', w: 'Birini herkesin önünde utandırmak için yazılmış.' }, ' 😂'],
+    why: 'Doğru olsa bile birini küçük düşüren bilgiyi yaymayız. Ece’nin yerinde olsan ne hissederdin?' }
+];
+function playNews(root, hud, done) {
+  const list = shuffle(NEWS); let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">Paylaşım ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  const max = NEWS.reduce((s, x) => s + 10 + x.p.filter(p => typeof p !== 'string').length * 5, 0);
+  function show() {
+    H(); const P = list[n]; let found = 0, decided = false;
+    root.innerHTML = `<div class="newsw">
+      <div class="post"><div class="post-h"><span class="pav" style="background:${P.col}">${esc(P.av)}</span><div><b>${esc(P.who)}</b><small>${esc(P.sub)}</small></div></div>
+        <p class="post-t">${P.p.map((x, k) => typeof x === 'string' ? esc(x).split(/(\s+)/).map(w => w.trim() ? `<span class="nw">${w}</span>` : w).join('') : `<span class="nw clue" data-k="${k}">${esc(x.t)}</span>`).join('')}</p>
+        <div class="post-a"><span>♡ Beğen</span><span>💬 Yorum</span><span>↪ Paylaş</span></div></div>
+      <div class="card"><h3>Dedektif defteri</h3><p class="small muted" style="margin:0">Şüpheli kelimelere dokun. Bulduğun ipuçları buraya yazılır.</p>
+        <ul class="clues" id="clues"><li class="muted">Henüz ipucu yok.</li></ul>
+        <p class="q" style="margin:12px 0 8px">Bu paylaşım…</p>
+        <div class="phbtns"><button type="button" class="btn yes" id="real">✓ Doğru bilgi</button><button type="button" class="btn no" id="fake">✗ Söylenti</button></div>
+        <div id="nfb"></div></div></div>`;
+    const clueList = () => { const got = [...root.querySelectorAll('.clue.hit')]; $('#clues').innerHTML = got.length ? got.map(c => `<li>🔎 <b>${esc(c.textContent)}</b>: ${esc(P.p[+c.dataset.k].w)}</li>`).join('') : '<li class="muted">Henüz ipucu yok.</li>'; };
+    root.querySelector('.post-t').addEventListener('click', e => {
+      const w = e.target.closest('.nw'); if (!w || decided || w.classList.contains('hit') || w.classList.contains('nope')) return;
+      if (w.classList.contains('clue')) { w.classList.add('hit'); found++; score += 5; SFX.ok(); clueList(); H(); }
+      else { w.classList.add('nope'); SFX.tick(); }
+    });
+    const decide = real => {
+      if (decided) return; decided = true;
+      const ok = real === P.real; if (ok) { score += 10; SFX.ok(); } else SFX.no();
+      items.push({ v: P.v, ok, t: P.who + ': ' + P.p.map(x => typeof x === 'string' ? x : x.t).join('').slice(0, 70) + '…' });
+      root.querySelectorAll('.clue').forEach(c => c.classList.add('show'));
+      const total = root.querySelectorAll('.clue').length, last = n === list.length - 1;
+      $('#real').disabled = $('#fake').disabled = true;
+      $('#nfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru karar!' : 'Dikkat!'}</b> Bu paylaşım <b>${P.real ? 'doğru bilgi' : 'söylenti'}</b>. ${vtag(P.v)} ${esc(P.why)}
+        ${total ? `<br><span class="small">${total} ipucundan ${found} tanesini buldun. Bulamadıkların sarı ile gösterildi.</span>` : ''}
+        <p style="margin:10px 0 0"><button type="button" class="btn sm" id="nnx">${last ? 'Sonucu gör ▶' : 'Sonraki paylaşım ▶'}</button></p></div>`;
+      say((ok ? 'Doğru. ' : 'Dikkat. ') + P.why); H(); $('#nnx').focus();
+      $('#nnx').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max, items }); } else { show(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+    };
+    $('#real').onclick = () => decide(true); $('#fake').onclick = () => decide(false);
+  }
+  show();
+}
+
+/* ---- 12 Şifre Atölyesi: parçalarla her hesaba ayrı, güçlü şifre kur ---- */
+const PW_ROUNDS = [
+  { acc: 'Oyun hesabı', ic: '🎮', personal: ['Ayşe', '2014'], common: ['123456'] },
+  { acc: 'Okul hesabı', ic: '🏫', personal: ['5B', 'Demir'], common: ['sifre'] },
+  { acc: 'E-posta', ic: '✉', personal: ['0532', 'Ayşe2014'], common: ['qwerty'] }
+];
+const PW_WORDS = ['bulut', 'mavi', 'kaplan', 'gitar', 'limon', 'roket', 'orman', 'deniz', 'kalem', 'yıldız', 'zeytin', 'fener', 'çilek', 'balon'];
+function playPassword(root, hud, done) {
+  let r = 0, score = 0; const items = [], used = [];
+  const H = () => hud(`<span class="chip">Hesap ${Math.min(r + 1, 3)} / 3</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  function round() {
+    H(); const R = PW_ROUNDS[r];
+    const tiles = shuffle([...shuffle(PW_WORDS).slice(0, 6).map(t => ({ t, k: 'w' })), ...shuffle(['7', '42', '9', '58', '3']).slice(0, 2).map(t => ({ t, k: 'n' })), ...shuffle(['!', '?', '*', '#']).slice(0, 2).map(t => ({ t, k: 's' })),
+      ...R.personal.map(t => ({ t, k: 'p' })), ...R.common.map(t => ({ t, k: 'c' }))]);
+    let pick = [];
+    root.innerHTML = `<div class="pww">
+      <div class="card"><div class="who"><span class="pav" style="background:#ff5f9e">A</span><div><b>Bu oyunda sen:</b> Ayşe Demir, 2014 doğumlu, 5-B sınıfı, telefon 0532… ile başlıyor.</div></div>
+        <h3 style="margin:14px 0 6px">${R.ic} ${R.acc} için şifre kur</h3>
+        <div class="pwbox" id="pwbox" aria-live="polite"></div>
+        <div class="meter"><i id="meter"></i></div><p class="small" id="mtxt" style="margin:4px 0 12px"></p>
+        <div class="tiles" id="tiles">${tiles.map((x, i) => `<button type="button" class="tile k-${x.k === 'n' ? 'n' : x.k === 's' ? 's' : 'w'}" data-i="${i}">${esc(x.t)}</button>`).join('')}</div>
+        <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost sm" id="clr">Temizle</button><button type="button" class="btn" id="savepw">Kaydet ▶</button></p>
+        <div id="pfb2"></div></div>
+      <div class="card"><h3>Kontrol listesi</h3><ul class="checks" id="checks"></ul></div></div>`;
+    const checks = () => {
+      const s = pick.map(i => tiles[i].t).join(''), words = pick.filter(i => tiles[i].k === 'w').map(i => tiles[i].t);
+      const prevWords = used.flat();
+      return [
+        ['En az 12 karakter', s.length >= 12, 'sorumluluk'],
+        ['En az 3 kelime', words.length >= 3, 'sorumluluk'],
+        ['Rakam var', pick.some(i => tiles[i].k === 'n'), 'sorumluluk'],
+        ['Sembol var (! ? * #)', pick.some(i => tiles[i].k === 's'), 'sorumluluk'],
+        ['Kişisel bilgi yok (ad, yıl, sınıf, telefon)', pick.length > 0 && !pick.some(i => tiles[i].k === 'p'), 'mahremiyet'],
+        ['Kolay tahmin edilen parça yok (123456, sifre, qwerty)', pick.length > 0 && !pick.some(i => tiles[i].k === 'c'), 'mahremiyet'],
+        ['Önceki şifrelerden farklı (en fazla 1 ortak kelime)', pick.length > 0 && words.filter(w => prevWords.includes(w)).length <= 1, 'sorumluluk']
+      ];
+    };
+    const draw = () => {
+      $('#pwbox').innerHTML = pick.length ? pick.map((i, k) => `<button type="button" class="tile k-${tiles[i].k === 'n' ? 'n' : tiles[i].k === 's' ? 's' : 'w'}" data-p="${k}" aria-label="${esc(tiles[i].t)} parçasını çıkar">${esc(tiles[i].t)}</button>`).join('') : '<span class="muted">Parçalara dokunarak şifreni kur…</span>';
+      root.querySelectorAll('#tiles .tile').forEach(b => { b.disabled = pick.includes(+b.dataset.i); });
+      const C = checks(), ok = C.filter(c => c[1]).length;
+      $('#checks').innerHTML = C.map(c => `<li class="${c[1] ? 'y' : ''}">${c[1] ? '✓' : '○'} ${c[0]}</li>`).join('');
+      $('#meter').style.width = (ok / C.length * 100) + '%'; $('#meter').style.background = ok >= 7 ? '#22b36b' : ok >= 5 ? '#f2a516' : '#ff4d5e';
+      $('#mtxt').textContent = 'Şifre gücü: ' + (ok >= 7 ? 'Çok güçlü' : ok >= 5 ? 'Orta' : 'Zayıf') + ` (${ok}/7)`;
+    };
+    $('#tiles').onclick = e => { const b = e.target.closest('.tile'); if (!b || b.disabled || pick.length >= 9) return; pick.push(+b.dataset.i); SFX.step(); draw(); };
+    $('#pwbox').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; pick.splice(+b.dataset.p, 1); SFX.tick(); draw(); };
+    $('#clr').onclick = () => { pick = []; draw(); };
+    $('#savepw').onclick = () => {
+      if (!pick.length) { toast('Önce birkaç parça ekle.', '', 1500); return; }
+      const C = checks(), ok = C.filter(c => c[1]).length, last = r === 2;
+      // kişisel bilgi ya da kolay tahmin edilen parça en önemli hata: o hesabın puanı yarıya iner
+      const unsafe = !C[4][1] || !C[5][1], got = unsafe ? Math.floor(ok * 3 / 2) : ok * 3;
+      score += got; items.push({ v: 'mahremiyet', ok: C[4][1] && C[5][1], t: R.acc + ': kişisel bilgi ve kolay parça kullanmamak' }, { v: 'sorumluluk', ok: C[0][1] && C[1][1] && C[2][1] && C[3][1] && C[6][1], t: R.acc + ': uzun, karışık ve hesaba özel şifre' });
+      used.push(pick.filter(i => tiles[i].k === 'w').map(i => tiles[i].t));
+      ok === 7 ? SFX.ok() : SFX.no();
+      root.querySelectorAll('.tile').forEach(b => b.disabled = true); $('#savepw').disabled = $('#clr').disabled = true;
+      const missing = C.filter(c => !c[1]).map(c => c[0]);
+      $('#pfb2').innerHTML = `<div class="fb ${ok === 7 ? 'ok' : ok >= 5 ? 'mid' : 'no'}"><b>${ok === 7 ? 'Çok güçlü bir şifre!' : 'Şifren kaydedildi ama eksikleri var.'}</b> +${got} puan.${unsafe ? ' <b>Kişisel bilgi ya da kolay tahmin edilen parça olduğu için puanın yarıya indi.</b>' : ''}
+        ${missing.length ? `<br>Eksik: ${missing.map(esc).join(', ')}.` : ''}<br><span class="small">Unutma: şifreni kimseyle paylaşma ve ekrana yapıştırılmış bir kâğıda yazma.</span>
+        <p style="margin:10px 0 0"><button type="button" class="btn sm" id="pwn">${last ? 'Sonucu gör ▶' : 'Sonraki hesap ▶'}</button></p></div>`;
+      $('#pwn').focus(); H();
+      $('#pwn').onclick = () => { r++; if (r >= 3) { cleanup(); done({ score, max: 63, items, note: 'Üç hesap, üç ayrı şifre!' }); } else round(); };
+    };
+    draw();
+  }
+  round();
+}
+
 /* ---------- oyun listesi (kart çizimleri basit SVG) ---------- */
 const ART = {
   quiz: `<svg viewBox="0 0 300 118"><g class="floaty"><circle cx="150" cy="62" r="42" fill="#fff" stroke="#282342" stroke-width="4"/><path d="M150 28l9 34-9 34-9-34z" fill="#ff5f9e" stroke="#282342" stroke-width="3"/><circle cx="150" cy="62" r="6" fill="#ffd54a" stroke="#282342" stroke-width="3"/></g><rect x="30" y="34" width="70" height="44" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/><path d="M42 50h46M42 62h30" stroke="#8e5cf0" stroke-width="5" stroke-linecap="round"/><rect x="205" y="40" width="64" height="40" rx="12" fill="#ffd54a" stroke="#282342" stroke-width="3"/><path d="M222 60l8 8 16-16" fill="none" stroke="#282342" stroke-width="5" stroke-linecap="round"/></svg>`,
@@ -1432,6 +1707,9 @@ const ART = {
 };
 ART.inbox = `<svg viewBox="0 0 300 118"><rect x="106" y="4" width="88" height="124" rx="18" fill="#121018" stroke="#282342" stroke-width="3"/><rect x="112" y="10" width="76" height="112" rx="13" fill="#8e5cf0"/><text x="150" y="40" text-anchor="middle" font-family="Segoe UI,Arial" font-size="18" fill="#fff">09:41</text><g class="floaty"><rect x="116" y="52" width="68" height="26" rx="8" fill="#fff"/><rect x="121" y="57" width="16" height="16" rx="4" fill="#22b36b"/><path d="M142 61h36M142 69h26" stroke="#282342" stroke-width="3" stroke-linecap="round"/></g><circle cx="58" cy="60" r="22" fill="#ffb3bd" stroke="#282342" stroke-width="3"/><path d="M50 52l16 16M66 52l-16 16" stroke="#282342" stroke-width="4" stroke-linecap="round"/><circle cx="242" cy="60" r="22" fill="#9ee8bd" stroke="#282342" stroke-width="3"/><path d="M232 60l7 7 13-13" fill="none" stroke="#282342" stroke-width="4" stroke-linecap="round"/></svg>`;
 ART.perm = `<svg viewBox="0 0 300 118"><rect x="106" y="4" width="88" height="124" rx="18" fill="#121018" stroke="#282342" stroke-width="3"/><rect x="112" y="10" width="76" height="112" rx="13" fill="#53c2a5"/>${[0, 1, 2].map(i => `<rect x="${120 + i * 22}" y="22" width="16" height="16" rx="4" fill="${['#f2a516', '#ff5f9e', '#4f7cff'][i]}"/>`).join('')}<g class="floaty"><rect x="116" y="58" width="68" height="46" rx="10" fill="#fff"/><circle cx="150" cy="70" r="7" fill="#4f5bd5"/><rect x="122" y="82" width="56" height="8" rx="4" fill="#cfe3ff"/><rect x="122" y="93" width="56" height="8" rx="4" fill="#ffd0d6"/></g><path d="M44 50v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#282342" stroke-width="4"/><rect x="38" y="50" width="32" height="26" rx="6" fill="#ffd54a" stroke="#282342" stroke-width="3"/><path d="M238 70s14-14 14-25a14 14 0 0 0-28 0c0 11 14 25 14 25z" fill="#ff5f9e" stroke="#282342" stroke-width="3"/></svg>`;
+ART.mem = `<svg viewBox="0 0 300 118">${[0, 1, 2, 3].map(i => `<g transform="translate(${46 + i * 56} ${i % 2 ? 22 : 30}) rotate(${i % 2 ? 6 : -6})"><rect width="46" height="62" rx="9" fill="${i === 1 ? '#fff' : i === 2 ? '#ff5f9e' : '#5b3fd0'}" stroke="#282342" stroke-width="3"/>${i === 1 ? '<path d="M10 22h26M10 32h20M10 42h24" stroke="#8e5cf0" stroke-width="4" stroke-linecap="round"/>' : i === 2 ? '<path d="M16 26v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3"/><rect x="12" y="26" width="22" height="16" rx="3" fill="#fff"/>' : '<circle cx="23" cy="31" r="12" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/><path d="M23 21l3 10-3 10-3-10z" fill="#ff5f9e"/>'}</g>`).join('')}</svg>`;
+ART.news = `<svg viewBox="0 0 300 118"><rect x="70" y="12" width="160" height="96" rx="14" fill="#fff" stroke="#282342" stroke-width="3"/><circle cx="92" cy="34" r="10" fill="#ff6b5e" stroke="#282342" stroke-width="2"/><path d="M110 30h60M110 40h36" stroke="#282342" stroke-width="4" stroke-linecap="round"/><rect x="84" y="56" width="84" height="12" rx="6" fill="#ffd0d6"/><path d="M84 82h120" stroke="#8b959c" stroke-width="4" stroke-linecap="round"/><g class="floaty"><circle cx="214" cy="70" r="22" fill="#d8efff" stroke="#3b6fd8" stroke-width="5"/><path d="M230 86l22 22" stroke="#3b6fd8" stroke-width="8" stroke-linecap="round"/></g></svg>`;
+ART.pw = `<svg viewBox="0 0 300 118"><rect x="40" y="40" width="220" height="40" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/>${[['bulut', '#cfe3ff', 52], ['7', '#ffe7a8', 112], ['roket', '#cfe3ff', 140], ['!', '#ffd0d6', 202]].map(([t, c, x]) => `<rect x="${x}" y="48" width="${t.length * 11 + 12}" height="24" rx="7" fill="${c}" stroke="#282342" stroke-width="2"/><text x="${x + 6}" y="65" font-family="Comic Sans MS,sans-serif" font-weight="bold" font-size="14" fill="#282342">${t}</text>`).join('')}<rect x="40" y="90" width="220" height="10" rx="5" fill="#eee" stroke="#282342" stroke-width="2"/><rect x="40" y="90" width="190" height="10" rx="5" fill="#22b36b"/><g class="floaty"><path d="M140 30v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#282342" stroke-width="4"/><rect x="134" y="26" width="32" height="12" rx="3" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/></g></svg>`;
 const GAMES = [
   { id: 'gorev', title: 'Pusula Görevi', mode: 'Seç + Pusula', col: '#6a4ee0', art: ART.quiz, play: playQuiz, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
     aim: 'Durumda doğru davranışı seç, sonra bu davranışın hangi değeri gösterdiğini pusulada bul.',
@@ -1477,7 +1755,22 @@ const GAMES = [
     aim: 'Uygulamaların istediği izinler işine yarıyor mu? İzin ver ya da reddet.',
     about: 'Telefonuna yeni uygulamalar yüklüyorsun. Her biri kamera, konum, rehber gibi bir izin istiyor. Gereksiz izinler bilgilerini tehlikeye atar.',
     how: ['Uygulamanın ne işe yaradığını oku.', 'Telefonda açılan pencerede “İzin ver” ya da “Reddet”e bas (← → tuşları da çalışır).', 'Her doğru karar 10 puan.'],
-    learn: ['Bir uygulama yalnızca işine yarayan izinleri istemeli.', 'Emin değilsen “yalnızca kullanırken” seç ya da bir büyüğüne sor.'] }
+    learn: ['Bir uygulama yalnızca işine yarayan izinleri istemeli.', 'Emin değilsen “yalnızca kullanırken” seç ya da bir büyüğüne sor.'] },
+  { id: 'hafiza', isNew: true, title: 'Değer Hafızası', mode: 'Hafıza', col: '#8e5cf0', art: ART.mem, play: playMemory, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+    aim: 'Kartları çevir; her değeri onu gösteren davranışla eşleştir.',
+    about: '12 kart ters duruyor: 6 değer ve 6 davranış. Hangi davranış hangi değere ait? Hafızana güven!',
+    how: ['Bir karta dokun, sonra bir kart daha çevir.', 'Değer kartı ile ona ait davranış kartını bulursan ikisi açık kalır.', 'Bir değeri hiç yanılmadan bulursan 10, yanıldıktan sonra bulursan 5 puan.'],
+    learn: ['Her değerin günlük hayatta ve internette görünen bir davranışı vardır.', 'Değerleri tanıdıkça doğru davranışı bulmak kolaylaşır.'] },
+  { id: 'haber', isNew: true, title: 'Haber Dedektifi', mode: 'İpucu Bul', col: '#f2a516', art: ART.news, play: playNews, vals: ['durustluk', 'empati', 'sorumluluk'],
+    aim: 'Paylaşımdaki şüpheli ipuçlarını bul; doğru bilgi mi, söylenti mi karar ver.',
+    about: 'Telefonuna “son dakika” haberleri ve dedikodular geliyor. Bir dedektif gibi ipuçlarını topla, sonra kararını ver.',
+    how: ['Paylaşımdaki şüpheli kelimelere dokun: doğru ipucu +5.', 'Sonra “Doğru bilgi” ya da “Söylenti” düğmesine bas: doğru karar +10.', 'Resmî ve kaynaklı paylaşımlarda şüpheli ipucu olmayabilir!'],
+    learn: ['BÜYÜK HARF, “herkese iletin” baskısı ve kaynağı belli olmayan bilgi söylenti işaretidir.', 'Paylaşmadan önce doğrula; birini küçük düşüren bilgiyi hiç yayma.'] },
+  { id: 'sifre', isNew: true, title: 'Şifre Atölyesi', mode: 'Kur', col: '#4f7cff', art: ART.pw, play: playPassword, vals: ['mahremiyet', 'sorumluluk'],
+    aim: 'Parçaları birleştirerek her hesaba ayrı, güçlü bir şifre kur.',
+    about: 'Üç hesabın var: oyun, okul ve e-posta. Kelime, rakam ve sembol parçalarından şifre yap. Kişisel bilgiler ve kolay şifreler tuzak!',
+    how: ['Parçalara dokunarak şifreni kur; eklenen parçaya dokunursan çıkar.', 'Kontrol listesindeki maddeleri yeşile çevir.', 'Her tamamlanan madde 3 puan. Şifrede kişisel bilgi ya da kolay parça varsa o hesabın puanı yarıya iner.'],
+    learn: ['Uzun ve birkaç kelimeden oluşan şifreler zor kırılır.', 'Adını, doğum yılını, telefonunu şifrene koyma; her hesaba ayrı şifre kullan ve kimseyle paylaşma.'] }
 ];
 
 /* ---------- görüş soruları ve rapor ---------- */
@@ -1488,7 +1781,7 @@ const REFLECT = [
   { id: 'use', type: 'text', q: 'Hangi değeri günlük hayatında ya da internette kullanacaksın? Bir örnek yaz.' }
 ];
 function reflect() {
-  header();
+  header('rep');
   app.innerHTML = `<section class="screen"><div class="card reflect" style="max-width:760px;margin:0 auto">
     <h2>Son adım: Düşüncelerin</h2><p style="margin:0" class="muted">Yanlış ya da doğru cevap yok. İstersen boş bırakabilirsin.</p>
     ${REFLECT.map(r => `<label for="r-${r.id}">${r.q}</label>${r.type === 'likert'
@@ -1500,7 +1793,7 @@ function reflect() {
   $('#rdone').onclick = ev => { S.finished = S.finished || new Date().toISOString(); save(); go(() => report(true), ev); };
 }
 function report(fresh) {
-  header();
+  header('rep');
   const fill = valueFill(), played = GAMES.filter(g => S.games[g.id]);
   const best = VALUES[fill.indexOf(Math.max(...fill))], low = VALUES[fill.indexOf(Math.min(...fill))];
   app.innerHTML = `<section class="screen report">
@@ -1558,7 +1851,14 @@ function download() {
   toast('Sonuç dosyası indirildi.', 'ok');
 }
 
-$('#home').onclick = ev => go(S ? hub : start, ev);
+// sol üstteki logo ve "Ana sayfa" düğmesi oyun merkezine döner; oyun ortasındaysa önce sorar
+async function goHome(ev) {
+  if (!S) return go(start, ev);
+  if (CUR === 'game' && !(await ask('Ana sayfaya dönülsün mü? Bu oyundaki puanın kaydedilmez.', 'Evet, ana sayfa', 'Oyuna dön'))) return;
+  go(hub, ev);
+}
+$('#home').onclick = goHome;
+$('#homeBtn').onclick = goHome;
 </script>
 </body>
 </html>
