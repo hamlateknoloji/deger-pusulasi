@@ -2058,6 +2058,7 @@ function playCity(root, hud, done) {
   /* ---------- yerleştirme modu ---------- */
   let place = null; // { kind: 'B'|'D', id/k, size, cost, move, gx, gy }
   const canPlace = (gx, gy, size, ignoreId) => {
+    if (size === 3) for (let y = gy - 2; y < gy + 5; y++) for (let x = gx - 2; x < gx + 5; x++) { const o = occ[y] && occ[y][x]; if (o && o[0] === 'B' && o !== 'B:' + ignoreId) return false; } // yapılar arasında en az 2 kare boşluk
     for (let y = gy; y < gy + size; y++) for (let x = gx; x < gx + size; x++) {
       if (x < 1 || y < 1 || x >= WW - 1 || y >= WH - 1 || !'gfshkt'.includes(map[y][x])) return false;
       const o = occ[y][x]; if (o && o !== 'B:' + ignoreId) return false;
@@ -2067,12 +2068,13 @@ function playCity(root, hud, done) {
     return true;
   };
   // yapılar şehirdeki yerlerinde hazır durur: kurulmamış olanlar inşaat alanıdır (lv 0); XP ile kurulur, sonra büyür
-  const SPOTS = { sorumluluk: [16, 9], mahremiyet: [12, 9], durustluk: [22, 3], saygi: [22, 16], yardim: [14, 16], adalet: [24, 20], duyarlilik: [34, 9] };
+  const SPOTS = { sorumluluk: [15, 9], durustluk: [24, 2], mahremiyet: [5, 3], yardim: [5, 16], saygi: [16, 20], adalet: [24, 17], duyarlilik: [35, 8] }; // şehrin farklı köşelerine dağılmış yerler
   { let changed = false;
     VALUES.forEach(v => {
-      if (C.bl[v.id]) return;
+      if (C.bl[v.id] && (C.bl[v.id].lv > 0 || C.bl[v.id].moved)) return; // kurulmuş ya da oyuncunun taşıdığı yapı yerinde kalır
+      if (C.bl[v.id]) { delete C.bl[v.id]; rebuildOcc(); }
       const [sx, sy] = SPOTS[v.id]; let best = null;
-      for (let r = 0; r <= 6 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) === r && canPlace(sx + dx, sy + dy, 3)) { best = [sx + dx, sy + dy]; break; } }
+      for (let r = 0; r <= 9 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) === r && canPlace(sx + dx, sy + dy, 3, v.id)) { best = [sx + dx, sy + dy]; break; } }
       if (best) { C.bl[v.id] = { x: best[0], y: best[1], lv: 0 }; rebuildOcc(); changed = true; }
     });
     if (changed) { save(); fillChests(); } }
@@ -2095,7 +2097,7 @@ function playCity(root, hud, done) {
     }
     if (!place.move && C.xp < place.cost) { SFX.no(); toast(`${place.cost - C.xp} XP daha lazım.`, 'no', 1500); return endPlace(); }
     if (place.kind === 'B') {
-      if (place.move) { C.bl[place.id].x = place.gx; C.bl[place.id].y = place.gy; toast(`${CITY_B[place.id]} taşındı.`, 'ok', 1200); }
+      if (place.move) { C.bl[place.id].x = place.gx; C.bl[place.id].y = place.gy; C.bl[place.id].moved = 1; toast(`${CITY_B[place.id]} taşındı.`, 'ok', 1200); }
       else { C.xp -= place.cost; C.bl[place.id] = { x: place.gx, y: place.gy, lv: 1 }; C.lv[place.id] = 1; SFX.win(); confetti(); toast(`${CITY_B[place.id]} kuruldu!`, 'ok', 1600); }
     } else { C.xp -= place.cost; C.deco.push({ k: place.k, x: place.gx, y: place.gy }); SFX.ok(true); puff(place.gx * T + 16, place.gy * T + 24, 8, ['#9dff7a', '#ffffff'], 50, 30, 4, .6); }
     save(); rebuildOcc(); fillChests(); const keep = place.kind === 'D' && !place.move && C.xp >= place.cost; const p = place; endPlace(); H();
