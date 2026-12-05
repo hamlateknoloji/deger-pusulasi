@@ -2047,6 +2047,19 @@ function playCity(root, hud, done) {
     }
     return true;
   };
+  // yapılar şehirdeki yerlerinde hazır durur: kurulmamış olanlar inşaat alanıdır (lv 0); XP ile kurulur, sonra büyür
+  const SPOTS = { sorumluluk: [16, 9], mahremiyet: [12, 9], durustluk: [22, 3], saygi: [22, 16], yardim: [14, 16], adalet: [24, 20], duyarlilik: [34, 9] };
+  { let changed = false;
+    VALUES.forEach(v => {
+      if (C.bl[v.id]) return;
+      const [sx, sy] = SPOTS[v.id]; let best = null;
+      for (let r = 0; r <= 6 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) === r && canPlace(sx + dx, sy + dy, 3)) { best = [sx + dx, sy + dy]; break; } }
+      if (best) { C.bl[v.id] = { x: best[0], y: best[1], lv: 0 }; rebuildOcc(); changed = true; }
+    });
+    if (changed) { save(); fillChests(); } }
+  const isBuilt = id => C.bl[id] && C.bl[id].lv > 0, builtCount = () => VALUES.filter(v => isBuilt(v.id)).length;
+  let focus = null; // kamerayı kısa süre bir yapıya çevirir
+  const look = id => { const b = C.bl[id]; if (b) focus = { x: b.x + 1, y: b.y + 1, t: 2.2 }; };
   function startPlace(p) {
     place = { ...p, gx: Math.max(1, me.x - 1), gy: Math.max(1, me.y - (p.size === 3 ? 4 : 2)) };
     $('#ptxt').textContent = `${p.name}: haritada istediğin yere dokun${p.move ? ' (taşıma ücretsiz)' : ` (${p.cost} XP)`}. Yeşil = uygun.`;
@@ -2072,14 +2085,14 @@ function playCity(root, hud, done) {
   function upgrade(id) {
     const b = C.bl[id], cost = CITY_COST[b.lv];
     if (b.lv >= 3) return;
-    if (C.xp < cost) { SFX.no(); toast(`${cost - C.xp} XP daha lazım: soru sandıklarına git!`, 'no', 1600); return; }
-    C.xp -= cost; b.lv++; C.lv[id] = b.lv; save(); SFX.win(); confetti(); toast(`${CITY_B[id]} ${b.lv}. seviyeye büyüdü!`, 'ok', 1600); H(); bar();
+    if (C.xp < cost) { SFX.no(); look(id); toast(`${CITY_B[id]} için ${cost - C.xp} XP daha lazım: soru sandıklarına git!`, 'no', 1800); return; }
+    C.xp -= cost; b.lv++; C.lv[id] = b.lv; save(); SFX.win(); confetti(); look(id); toast(b.lv === 1 ? `${CITY_B[id]} kuruldu!` : `${CITY_B[id]} ${b.lv}. seviyeye büyüdü!`, 'ok', 1600); H(); bar(); hint();
   }
   // alttaki bina çubuğu
   function bar() {
     const bb = $('#bbar'); if (!bb) return;
-    bb.innerHTML = `<div class="bb-title"><b>Yapılar</b><span class="small muted">Bir yapı seç, haritada yerini göster.</span></div><div class="bb-row">${VALUES.map(v => {
-      const b = C.bl[v.id], L = b ? b.lv : 0, cost = CITY_COST[L], act = place && place.kind === 'B' && place.id === v.id;
+    bb.innerHTML = `<div class="bb-title"><b>Yapılar</b><span class="small muted">Yapılar şehirde yerinde hazır: seç, kur ve büyüt. İstersen taşı.</span></div><div class="bb-row">${VALUES.map(v => {
+      const L = C.bl[v.id] ? C.bl[v.id].lv : 0, b = L > 0, cost = CITY_COST[L], act = place && place.kind === 'B' && place.id === v.id;
       return `<div class="bcard ${act ? 'act' : ''} ${b ? 'built' : ''} ${!b && C.xp >= cost ? 'can' : ''}" style="--c:${v.hex}">
         <span class="bc-key">${VALUES.indexOf(v) + 1}</span><button type="button" class="bc-main" data-b="${v.id}" title="${esc(v.def)}"><span class="bc-ic">${svg(v.icon)}</span><b>${CITY_B[v.id]}</b><small>${v.name}</small>
         <span class="bc-st">${b ? `${'■'.repeat(L)}${'□'.repeat(3 - L)}` : `Kur · ${cost} XP`}</span></button>
@@ -2088,10 +2101,9 @@ function playCity(root, hud, done) {
       <div class="bb-title"><b>Süsler</b><span class="small muted">Şehrini güzelleştir.</span></div><div class="bb-row deco">${DECOS.map(d => `<button type="button" class="dcard ${place && place.kind === 'D' && place.k === d.k ? 'act' : ''}" data-d="${d.k}"><canvas width="32" height="32" data-k="${d.k}"></canvas><b>${d.name}</b><small>${d.cost} XP</small></button>`).join('')}</div>`;
     bb.querySelectorAll('canvas[data-k]').forEach(c => { const cg = c.getContext('2d'); drawDecoIcon(cg, c.dataset.k); });
     bb.querySelectorAll('[data-b]').forEach(el => el.onclick = () => {
-      const id = el.dataset.b, b = C.bl[id];
-      if (b) return openBuilding(id);
-      if (C.xp < CITY_COST[0]) { SFX.no(); toast(`${CITY_B[id]} için ${CITY_COST[0] - C.xp} XP daha lazım. Soru sandıklarına git!`, 'no', 1800); return; }
-      startPlace({ kind: 'B', id, size: 3, cost: CITY_COST[0], name: CITY_B[id] });
+      const id = el.dataset.b;
+      if (isBuilt(id) || !C.bl[id]) return C.bl[id] ? openBuilding(id) : null;
+      upgrade(id); // inşaat alanında kurulur
     });
     bb.querySelectorAll('[data-up]').forEach(el => el.onclick = () => upgrade(el.dataset.up));
     bb.querySelectorAll('[data-mv]').forEach(el => el.onclick = () => startPlace({ kind: 'B', id: el.dataset.mv, size: 3, cost: 0, move: true, name: CITY_B[el.dataset.mv] }));
@@ -2105,8 +2117,8 @@ function playCity(root, hud, done) {
     const v = VALUES[VI[id]], b = C.bl[id], L = b.lv, cost = CITY_COST[L];
     modal(`<div class="qhead">${vtag(id)}<span class="qkind">TYMM ${v.code}</span></div>
       <h3 style="margin:6px 0 4px">${CITY_B[id]}</h3><p class="small" style="margin:0 0 8px">${esc(v.def)}</p>
-      <p style="margin:0 0 12px">Seviye: <b>${L} / 3</b> ${'■'.repeat(L)}${'□'.repeat(3 - L)} · Sende <b>${C.xp} XP</b> var.</p>
-      <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">${L < 3 ? `<button type="button" class="btn" id="mup" ${C.xp < cost ? 'disabled' : ''}>Büyüt (${cost} XP)</button>` : '<b>En üst seviyede!</b>'}<button type="button" class="btn ghost" id="mmv">↔ Taşı</button><button type="button" class="btn ghost" id="mx">Kapat</button></p>`);
+      <p style="margin:0 0 12px">${L ? '' : '<b>İnşaat alanı.</b> '}Seviye: <b>${L} / 3</b> ${'■'.repeat(L)}${'□'.repeat(3 - L)} · Sende <b>${C.xp} XP</b> var.</p>
+      <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">${L < 3 ? `<button type="button" class="btn" id="mup" ${C.xp < cost ? 'disabled' : ''}>${L ? 'Büyüt' : 'Kur'} (${cost} XP)</button>` : '<b>En üst seviyede!</b>'}<button type="button" class="btn ghost" id="mmv">↔ Taşı</button><button type="button" class="btn ghost" id="mx">Kapat</button></p>`);
     $('#mx').onclick = close; $('#mmv').onclick = () => { close(); startPlace({ kind: 'B', id, size: 3, cost: 0, move: true, name: CITY_B[id] }); };
     const u = $('#mup'); if (u) u.onclick = () => { close(); upgrade(id); };
     setTimeout(() => (u && !u.disabled ? u : $('#mx')).focus(), 30);
@@ -2189,10 +2201,26 @@ function playCity(root, hud, done) {
   function building(id, b, t, ghost) {
     const v = VALUES[VI[id]], L = ghost ? Math.max(1, b.lv) : b.lv, x0 = b.x * T, w = 3 * T, yb = (b.y + 3) * T - 4;
     for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 3; xx++) tx('p', b.x + xx, b.y + yy, x0 + xx * T, b.y * T + yy * T); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.strokeRect(x0 + 1, b.y * T + 1, w - 2, 3 * T - 2);
+    if (L === 0) { // inşaat alanı: toprak, çit, iskele, temel ve tabela
+      const y0 = b.y * T, col = v.hex;
+      for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 3; xx++) tx('r', b.x + xx, b.y + yy, x0 + xx * T, y0 + yy * T);
+      rect(x0 + 14, yb - 22, w - 28, 18, shade(col, -.15)); g.fillStyle = BRICK; g.fillRect(x0 + 14, yb - 22, w - 28, 18); rect(x0 + 14, yb - 22, w - 28, 4, shade(col, .3));
+      g.strokeStyle = '#7a4f2e'; g.lineWidth = 3;
+      [[x0 + 16, y0 + 18], [x0 + w - 16, y0 + 18]].forEach(([px, py]) => { g.beginPath(); g.moveTo(px, py); g.lineTo(px, yb - 20); g.stroke(); });
+      for (let k = 0; k < 3; k++) rect(x0 + 12, y0 + 22 + k * 18, w - 24, 4, k % 2 ? '#a87a48' : '#c49660');
+      g.lineWidth = 2; g.beginPath(); g.moveTo(x0 + 16, y0 + 26); g.lineTo(x0 + w - 16, y0 + 58); g.stroke();
+      const sw = Math.sin(t * 1.5) * .25; g.save(); g.translate(x0 + w - 16, y0 + 10); g.rotate(sw); rect(-36, -3, 40, 4, '#ffb000'); rect(-36, 1, 2, 12, '#444'); rect(-40, 13, 10, 7, col); g.restore();
+      rect(x0 + w - 18, y0 + 6, 4, 14, '#ffb000');
+      for (let k = 0; k < 7; k++) { rect(x0 + 3 + k * 15, yb - 2, 3, 8, '#8a5a32'); } rect(x0 + 3, yb, w - 6, 2, '#a87a48'); rect(x0 + 3, yb + 4, w - 6, 2, '#a87a48');
+      const sx = x0 + w / 2 - 22, sy = yb - 4; rect(sx + 20, sy, 4, 10, '#5e3b20'); rect(sx, sy - 16, 44, 18, '#f4ecd8'); rect(sx, sy - 16, 44, 4, col); g.strokeStyle = '#282342'; g.lineWidth = 1.5; g.strokeRect(sx + .5, sy - 15.5, 43, 17);
+      g.font = 'bold 9px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#282342'; g.fillText(`${CITY_COST[0]} XP`, sx + 22, sy - 2);
+      if (!ghost && C.xp >= CITY_COST[0]) { const a = .5 + .5 * Math.sin(t * 5); g.strokeStyle = `rgba(63,191,63,${.5 + a * .5})`; g.lineWidth = 3; g.strokeRect(x0 + 2, y0 + 2, w - 4, 3 * T - 4); }
+      return;
+    }
     const fh = 22, bw = w - 18, bx = x0 + 9, h = L * fh + 12, top = yb - h, col = v.hex;
     rect(x0 + 4, yb - 2, w - 8, 6, '#9aa0a8'); rect(x0 + 4, yb - 2, w - 8, 2, '#b8bec6');
     rect(bx + 6, top + 6, bw, h, 'rgba(0,0,0,.2)');
-    rect(bx, top, bw, h, col); g.fillStyle = BRICK; g.fillRect(bx, top, bw, h); rect(bx, top, bw, 5, shade(col, .4)); rect(bx + bw - 9, top + 5, 9, h - 5, shade(col, -.22)); rect(bx, top + 5, 3, h - 5, shade(col, .15));
+    rect(bx, top, bw, h, col); g.fillStyle = BRICK; g.fillRect(bx, top, bw, h); rect(bx - 4, top - 6, bw + 8, 7, shade(col, .3)); rect(bx - 4, top + 1, bw + 8, 3, shade(col, -.35)); rect(bx, top, bw, 5, shade(col, .4)); rect(bx + bw - 9, top + 5, 9, h - 5, shade(col, -.22)); rect(bx, top + 5, 3, h - 5, shade(col, .15));
     for (let f = 0; f < L; f++) { rect(bx, top + 10 + f * fh + fh - 4, bw, 2, shade(col, -.12)); for (let k = 0; k < 4; k++) { const lit = (k + f + Math.floor(t / 2)) % 4 === 0; rect(bx + 7 + k * 17, top + 11 + f * fh, 10, 11, '#2a3550'); rect(bx + 8 + k * 17, top + 12 + f * fh, 8, 9, lit ? '#fff1a0' : '#bfe0ff'); rect(bx + 8 + k * 17, top + 12 + f * fh, 8, 3, lit ? '#fff8cc' : '#e0f1ff'); } }
     rect(bx + bw / 2 - 8, yb - 18, 16, 18, shade(col, -.45)); rect(bx + bw / 2 - 6, yb - 16, 12, 16, shade(col, -.3)); rect(bx + bw / 2 + 2, yb - 9, 2, 2, '#ffd54a');
     rect(x0 + 4, yb - 10, 8, 8, '#3e9e4a'); rect(x0 + w - 12, yb - 10, 8, 8, '#3e9e4a'); rect(x0 + 6, yb - 12, 4, 3, '#ff8fb8'); rect(x0 + w - 10, yb - 12, 4, 3, '#ffd54a');
@@ -2242,7 +2270,8 @@ function playCity(root, hud, done) {
       tx = cam.x; ty = cam.y;
       if (gx < cam.x + m) tx = gx - m; else if (gx + s > cam.x + VWT * T - m) tx = gx + s - VWT * T + m;
       if (gy < cam.y + m) ty = gy - m; else if (gy + s > cam.y + VHT * T - m) ty = gy + s - VHT * T + m;
-    } else { tx = me.fx * T - VWT * T / 2 + 16; ty = me.fy * T - VHT * T / 2 + 16; }
+    } else if (focus) { tx = focus.x * T - VWT * T / 2 + 16; ty = focus.y * T - VHT * T / 2 + 16; }
+    else { tx = me.fx * T - VWT * T / 2 + 16; ty = me.fy * T - VHT * T / 2 + 16; }
     cam.x += (Math.max(0, Math.min(WW * T - VWT * T, tx)) - cam.x) * .15; cam.y += (Math.max(0, Math.min(WH * T - VHT * T, ty)) - cam.y) * .15;
     g.save(); g.translate(-Math.round(cam.x), -Math.round(cam.y));
     const x0 = Math.max(0, Math.floor(cam.x / T) - 1), y0 = Math.max(0, Math.floor(cam.y / T) - 1), x1 = Math.min(WW - 1, x0 + VWT + 2), y1 = Math.min(WH - 1, y0 + VHT + 3);
@@ -2265,7 +2294,7 @@ function playCity(root, hud, done) {
       actors.filter(a => Math.round(a.p.fy) === y).forEach(a => person(a.p, a.me ? '#ff5f9e' : a.p.col, a.me));
     }
     npcs.forEach(p => { if (p.sayT > 0) bubble(p, p.say); });
-    if (!place && !Object.keys(C.bl).length && C.xp < CITY_COST[0] && chests.length) { // yeni oyuncuya yol göster: en yakın sandığın üstünde zıplayan ok
+    if (!place && !builtCount() && C.xp < CITY_COST[0] && chests.length) { // yeni oyuncuya yol göster: en yakın sandığın üstünde zıplayan ok
       const c = chests.reduce((a, b) => Math.abs(b.x - me.x) + Math.abs(b.y - me.y) < Math.abs(a.x - me.x) + Math.abs(a.y - me.y) ? b : a), ax = c.x * T + 16, ay = c.y * T - 14 + Math.sin(t * 5) * 4;
       g.fillStyle = '#ffd54a'; g.strokeStyle = '#282342'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(ax - 9, ay - 12); g.lineTo(ax + 9, ay - 12); g.lineTo(ax, ay); g.closePath(); g.fill(); g.stroke();
     }
@@ -2309,8 +2338,8 @@ function playCity(root, hud, done) {
   function hint() {
     const near = Object.entries(C.bl).find(([id, b]) => me.x >= b.x - 1 && me.x <= b.x + 3 && me.y >= b.y - 1 && me.y <= b.y + 3), el = $('#chint');
     if (place) el.hidden = true;
-    else if (near) { el.textContent = `${CITY_B[near[0]]} · Seviye ${near[1].lv}: büyütmek ya da taşımak için yapıya dokun`; el.hidden = false; }
-    else if (!Object.keys(C.bl).length) { el.textContent = C.xp >= CITY_COST[0] ? `${C.xp} XP oldu! Alttaki çubuktan bir yapı seç ve haritaya kur.` : `Parlayan sandıklara git, soruları çöz: ${C.xp} / ${CITY_COST[0]} XP`; el.hidden = false; }
+    else if (near) { el.textContent = near[1].lv ? `${CITY_B[near[0]]} · Seviye ${near[1].lv}: büyütmek ya da taşımak için yapıya dokun` : `${CITY_B[near[0]]} inşaat alanı: kurmak için dokun (${CITY_COST[0]} XP)`; el.hidden = false; }
+    else if (!builtCount()) { el.textContent = C.xp >= CITY_COST[0] ? `${C.xp} XP oldu! Alttaki çubuktan bir yapı seç: inşaat alanında kurulur.` : `Parlayan sandıklara git, soruları çöz: ${C.xp} / ${CITY_COST[0]} XP`; el.hidden = false; }
     else el.hidden = true;
   }
   function arrive() {
@@ -2387,6 +2416,7 @@ function playCity(root, hud, done) {
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
     clouds.forEach(c => { c.x += c.v * dt; if (c.x - c.s > WW * T) { c.x = -c.s * 2; c.y = Math.random() * WH * T; } });
+    if (focus && (focus.t -= dt) <= 0) focus = null;
     for (let i = floats.length - 1; i >= 0; i--) { floats[i].a += dt * .9; if (floats[i].a >= 1) floats.splice(i, 1); }
     if (!busy && !PAUSE) {
       moveNpcs(dt);
@@ -2588,8 +2618,8 @@ const ALL7 = VALUES.map(v => v.id);
 const GAMES = [
   { id: 'sehir', isNew: true, title: 'Değer Şehri', mode: 'Strateji · İnşa', col: '#2f9e44', art: ART.city, play: playCity, vals: ALL7,
     aim: 'Blok karakterinle şehirde gez, soru sandıklarını aç, XP kazan ve her değerin yapısını kur.',
-    about: 'Göllü, nehirli, ormanlı kocaman bir blok şehir seni bekliyor! Sorular bitmez: istediğin kadar soru çöz, XP biriktir. Alttaki bina çubuğundan Saat Kulesi, İletişim Merkezi, Güvenlik Merkezi, Bilgi Kütüphanesi, Yardımlaşma Merkezi, Adalet Sarayı ve Gözlem Kulesi’ni seç, haritada istediğin yere kur. Ağaç, çiçek, lamba, bank ve çeşmeyle süsle. Şehrin kaydedilir.',
-    how: ['Karakterini ok tuşları, W A S D, yandaki düğmeler ya da haritaya dokunarak yürüt. Mini haritaya dokunup uzak yerlere gidebilirsin.', 'Parlayan soru sandığına bas: doğru cevap +10 XP. XP’n haritanın sol üstünde görünür.', 'Alttaki çubuktan bir yapı seç (30 XP), haritada istediğin yere dokun: yeşil önizleme uygun demektir. Yapıyı büyüt (50, 80 XP) ya da taşı.', '“Şehirden ayrıl ve kaydet” ile bu ziyaretin sonucunu gör.'],
+    about: 'Göllü, nehirli, ormanlı kocaman bir blok şehir seni bekliyor! Sorular bitmez: istediğin kadar soru çöz, XP biriktir. Saat Kulesi, İletişim Merkezi, Güvenlik Merkezi, Bilgi Kütüphanesi, Yardımlaşma Merkezi, Adalet Sarayı ve Gözlem Kulesi’nin inşaat alanları şehirde hazır: XP ile kur, büyüt, istersen taşı. Ağaç, çiçek, lamba, bank ve çeşmeyle süsle. Şehrin kaydedilir.',
+    how: ['Karakterini ok tuşları, W A S D, yandaki düğmeler ya da haritaya dokunarak yürüt. Mini haritaya dokunup uzak yerlere gidebilirsin.', 'Parlayan soru sandığına bas: doğru cevap +10 XP. XP’n haritanın sol üstünde görünür.', 'Alttaki çubuktan ya da haritadaki inşaat alanından bir yapı seç: 30 XP ile yerinde kurulur. Sonra büyüt (50, 80 XP) ya da istediğin yere taşı.', '“Şehirden ayrıl ve kaydet” ile bu ziyaretin sonucunu gör.'],
     learn: ['Her yapı bir değeri temsil eder: değerler büyüdükçe şehir de büyür.', 'Doğru bilgi ve doğru davranış, birlikte yaşadığımız yeri güzelleştirir.'] },
   { id: 'gorev', title: 'Pusula Görevi', mode: 'Seç + Pusula', col: '#6a4ee0', art: ART.quiz, play: playQuiz, vals: ALL7,
     aim: 'Durumda doğru davranışı seç, sonra bu davranışın hangi değeri gösterdiğini pusulada bul.',
