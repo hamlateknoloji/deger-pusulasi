@@ -406,6 +406,13 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 .citym{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:rgba(23,15,69,.5);overflow:auto}
 .citym .card{width:min(540px,100%);animation:pop .4s both}
 .cside .card{padding:16px}
+.quests{margin:8px 0 4px;padding:8px 10px;border:2.5px solid var(--ink);border-radius:10px;background:#f6f4ff}
+.qs-head{display:flex;justify-content:space-between;font-size:13.5px}
+.qs{margin-top:7px}
+.qs-t{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:700;line-height:1.2}
+.qs-t small{color:#1f7a1f;white-space:nowrap}
+.qs-bar{height:8px;background:#ddd6f3;border:1.5px solid var(--ink);margin-top:3px}
+.qs-bar i{display:block;height:100%;background:#3fbf3f;transition:width .4s}
 .citymain{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 #mini{display:block;width:100%;height:auto;image-rendering:pixelated;border:2.5px solid var(--ink);border-radius:10px;cursor:pointer;touch-action:none}
 .cityhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;pointer-events:none;z-index:3}
@@ -2012,7 +2019,7 @@ function playCity(root, hud, done) {
   const plevel = () => 1 + Math.floor(C.earned / 60);
   const built = () => VALUES.reduce((s, v) => s + (C.bl[v.id] ? C.bl[v.id].lv : 0), 0);
   const floats = []; // "+10 XP" gibi uçan yazılar
-  const H = () => hud(`<span class="chip gold">${svg('star')} ${C.xp} XP</span><span class="chip">Ajan seviyesi ${plevel()}</span><span class="chip">Yapılar ${built()} / ${NV * 3}</span>`);
+  const H = () => { quests(); hud(`<span class="chip gold">${svg('star')} ${C.xp} XP</span><span class="chip">Ajan seviyesi ${plevel()}</span><span class="chip">Yapılar ${built()} / ${NV * 3}</span>`); };
   root.innerHTML = `<div class="citywrap">
     <div class="citymain">
       <div class="citybox"><canvas id="city" width="${VWT * T}" height="${VHT * T}" aria-label="Değer Şehri haritası: karakteri ok tuşlarıyla yürüt"></canvas>
@@ -2024,8 +2031,9 @@ function playCity(root, hud, done) {
     <div class="cside"><div class="card">
       <canvas id="mini" width="${WW * 4}" height="${WH * 4}" aria-label="Mini harita"></canvas>
       <p class="small muted" style="margin:4px 0 8px;text-align:center"><span style="color:#ff4d5e">●</span> sen · <span style="color:#d68a3a">■</span> soru sandığı · renkli kareler yapılar</p>
+      <div class="quests" id="quests"></div>
       <div class="dpad"><button type="button" class="u" data-d="0,-1" aria-label="Yukarı">▲</button><button type="button" class="l" data-d="-1,0" aria-label="Sola">◀</button><button type="button" class="d" data-d="0,1" aria-label="Aşağı">▼</button><button type="button" class="r" data-d="1,0" aria-label="Sağa">▶</button></div>
-      <p class="small" style="margin:10px 0 0"><b>Nasıl oynanır?</b> Soru sandıklarına yürü: doğru cevap <b>+10 XP</b>. Alttaki çubuktan bir yapı seç, haritada istediğin yere koy. Yapıya tıklayıp büyütebilir ya da taşıyabilirsin.</p>
+      <p class="small" style="margin:10px 0 0"><b>Nasıl oynanır?</b> Soru sandıklarına yürü: doğru cevap <b>+10 XP</b>, üst üste 3 doğruda seri bonusu. XP ile inşaat alanlarındaki yapıları kur ve büyüt, görevleri tamamla.</p>
       <button type="button" class="btn green sm" id="leave" style="width:100%;margin-top:12px">Şehirden ayrıl ve kaydet</button>
     </div></div></div>`;
   const cv = $('#city'), mini = $('#mini'), mg = mini.getContext('2d');
@@ -2078,7 +2086,7 @@ function playCity(root, hud, done) {
     if (place.kind === 'B') {
       if (place.move) { C.bl[place.id].x = place.gx; C.bl[place.id].y = place.gy; toast(`${CITY_B[place.id]} taşındı.`, 'ok', 1200); }
       else { C.xp -= place.cost; C.bl[place.id] = { x: place.gx, y: place.gy, lv: 1 }; C.lv[place.id] = 1; SFX.win(); confetti(); toast(`${CITY_B[place.id]} kuruldu!`, 'ok', 1600); }
-    } else { C.xp -= place.cost; C.deco.push({ k: place.k, x: place.gx, y: place.gy }); SFX.ok(true); }
+    } else { C.xp -= place.cost; C.deco.push({ k: place.k, x: place.gx, y: place.gy }); SFX.ok(true); puff(place.gx * T + 16, place.gy * T + 24, 8, ['#9dff7a', '#ffffff'], 50, 30, 4, .6); }
     save(); rebuildOcc(); fillChests(); const keep = place.kind === 'D' && !place.move && C.xp >= place.cost; const p = place; endPlace(); H();
     if (keep) startPlace(p); // süsler art arda konabilir
   }
@@ -2086,7 +2094,7 @@ function playCity(root, hud, done) {
     const b = C.bl[id], cost = CITY_COST[b.lv];
     if (b.lv >= 3) return;
     if (C.xp < cost) { SFX.no(); look(id); toast(`${CITY_B[id]} için ${cost - C.xp} XP daha lazım: soru sandıklarına git!`, 'no', 1800); return; }
-    C.xp -= cost; b.lv++; C.lv[id] = b.lv; save(); SFX.win(); confetti(); look(id); toast(b.lv === 1 ? `${CITY_B[id]} kuruldu!` : `${CITY_B[id]} ${b.lv}. seviyeye büyüdü!`, 'ok', 1600); H(); bar(); hint();
+    C.xp -= cost; b.lv++; C.lv[id] = b.lv; save(); SFX.win(); confetti(); look(id); rise[id] = 0; for (let k = 0; k < 3; k++) puff((b.x + .5 + k) * T, (b.y + 3) * T - 6, 8, ['#ffffff', '#e6e1d6', '#cfc8b8'], 70, 25, 7, 1.1); toast(b.lv === 1 ? `${CITY_B[id]} kuruldu!` : `${CITY_B[id]} ${b.lv}. seviyeye büyüdü!`, 'ok', 1600); H(); bar(); hint();
   }
   // alttaki bina çubuğu
   function bar() {
@@ -2198,7 +2206,7 @@ function playCity(root, hud, done) {
     }
   }
   function decoDraw(d, t, night) { const X = d.x * T, Y = d.y * T; if (d.k === 't') tree(X, Y, hsh(d.x, d.y), t, d.x); else if (d.k === 'f') flower(X, Y, hsh(d.x, d.y), t, d.x); else if (d.k === 'l') lamp(X, Y, night); else if (d.k === 'n') bench(X, Y); else if (d.k === 'c') miniFountain(X, Y, t); }
-  function building(id, b, t, ghost) {
+  function buildingRaw(id, b, t, ghost) {
     const v = VALUES[VI[id]], L = ghost ? Math.max(1, b.lv) : b.lv, x0 = b.x * T, w = 3 * T, yb = (b.y + 3) * T - 4;
     for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 3; xx++) tx('p', b.x + xx, b.y + yy, x0 + xx * T, b.y * T + yy * T); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.strokeRect(x0 + 1, b.y * T + 1, w - 2, 3 * T - 2);
     if (L === 0) { // inşaat alanı: toprak, çit, iskele, temel ve tabela
@@ -2260,6 +2268,49 @@ function playCity(root, hud, done) {
     g.beginPath(); g.moveTo(x + w / 2 - 4, y + 18); g.lineTo(x + w / 2, y + 24); g.lineTo(x + w / 2 + 4, y + 18); g.fill(); g.stroke();
     g.fillStyle = '#282342'; g.textAlign = 'center'; g.fillText(text, x + w / 2, y + 13);
   }
+  /* ---------- görevler, seri bonusu, efektler ve canlılar ---------- */
+  C.quests = C.quests || {}; C.best = C.best || 0;
+  let streak = 0;
+  const QUESTS = [
+    { id: 'q1', t: 'İlk soruyu doğru cevapla', r: 10, p: () => [Math.min(C.c, 1), 1] },
+    { id: 'b1', t: 'İlk yapını kur', r: 10, p: () => [Math.min(builtCount(), 1), 1] },
+    { id: 'st5', t: 'Üst üste 5 doğru cevap ver', r: 20, p: () => [Math.min(C.best, 5), 5] },
+    { id: 'd3', t: 'Şehrine 3 süs koy', r: 10, p: () => [Math.min(C.deco.length, 3), 3] },
+    { id: 'q15', t: '15 soruyu doğru cevapla', r: 25, p: () => [Math.min(C.c, 15), 15] },
+    { id: 'up3', t: 'Bir yapıyı 3. seviyeye çıkar', r: 30, p: () => [VALUES.some(v => C.bl[v.id] && C.bl[v.id].lv >= 3) ? 1 : 0, 1] },
+    { id: 'all', t: 'Yedi yapının hepsini kur', r: 50, p: () => [builtCount(), NV] }
+  ];
+  function quests() {
+    let got = 0;
+    QUESTS.forEach(q => { const [a, b] = q.p(); if (a >= b && !C.quests[q.id]) { C.quests[q.id] = 1; C.xp += q.r; C.earned += q.r; got++; setTimeout(() => { SFX.win(); toast(`Görev tamam: ${q.t} (+${q.r} XP)`, 'ok', 2400); }, 1700 * got); floats.push({ t: `Görev +${q.r} XP`, x: me.fx * T + 16, y: me.fy * T - 24, a: -.3 * got }); } });
+    if (got) { save(); bar(); }
+    const el = $('#quests'); if (!el) return;
+    const open = QUESTS.filter(q => !C.quests[q.id]);
+    el.innerHTML = `<div class="qs-head"><b>Görevler</b><span>${QUESTS.length - open.length} / ${QUESTS.length}</span></div>` + (open.length ? open.slice(0, 3).map(q => { const [a, b] = q.p(); return `<div class="qs"><div class="qs-t"><span>${q.t}</span><small>+${q.r} XP</small></div><div class="qs-bar"><i style="width:${Math.round(a / b * 100)}%"></i></div></div>`; }).join('') : '<p class="small" style="margin:4px 0 0">Bütün görevler tamam. Harika ajan!</p>');
+  }
+  const parts = [];
+  const puff = (x, y, n, cols, sp = 60, up = 30, sz = 4, life = .8) => { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * sp, vy: -Math.random() * up - 10, l: life * (.6 + Math.random() * .6), m: life, c: cols[i % cols.length], s: sz * (.6 + Math.random() * .8) }); };
+  const rise = {}; // yeni kurulan ya da büyüyen yapı yerden yükselir
+  const flies = Array.from({ length: 7 }, (_, i) => ({ x: (4 + i * 5) * T, y: (5 + (i * 5) % 18) * T, a: Math.random() * 6, c: ['#ffd54a', '#ff8fb8', '#9fd3ff', '#ffffff'][i % 4] }));
+  const birds = [0, 1, 2].map(i => ({ x: -100 - i * 34, y: 80 + i * 16, v: 64 }));
+  let fish = null;
+  function lifeStep(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 70 * dt; if (p.l <= 0) parts.splice(i, 1); }
+    Object.keys(rise).forEach(k => { rise[k] += dt / .7; if (rise[k] >= 1) delete rise[k]; });
+    flies.forEach(f => { f.a += dt * (.6 + Math.random() * .8); f.x = Math.max(T, Math.min((WW - 1) * T, f.x + Math.cos(f.a) * 24 * dt)); f.y = Math.max(T, Math.min((WH - 1) * T, f.y + Math.sin(f.a * 1.3) * 18 * dt)); });
+    birds.forEach(b => { b.x += b.v * dt; if (b.x > WW * T + 60) { b.x = -60 - Math.random() * 300; b.y = 40 + Math.random() * (WH * T - 80); } });
+    if (fish) { fish.t += dt; if (fish.t > 1.1) fish = null; } else if (Math.random() < dt * .3) { const x = 3 + Math.floor(Math.random() * 8), y = 22 + Math.floor(Math.random() * 3); if (map[y] && map[y][x] === 'w') fish = { x: x * T + 16, y: y * T + 16, t: 0 }; }
+  }
+  function lifeDraw(t) {
+    if (fish) { const k = fish.t / 1.1, fx = fish.x - 14 + k * 28, fy = fish.y - Math.sin(k * Math.PI) * 22; rect(fx - 5, fy - 2, 10, 5, '#ff9f1a'); rect(fx - 7, fy - 1, 3, 3, '#e8781a'); rect(fx + 3, fy - 1, 1, 1, '#282342'); if (k < .18 || k > .82) { rect(fx - 6, fish.y + 3, 12, 2, '#d6efff'); rect(fx - 2, fish.y - 1, 2, 2, '#d6efff'); } }
+    flies.forEach(f => { const w = Math.abs(Math.sin(t * 14 + f.a)) * 4 + 1; rect(f.x - w, f.y - 2, w, 4, f.c); rect(f.x + 1, f.y - 2, w, 4, f.c); rect(f.x, f.y - 2, 1, 5, '#282342'); });
+    parts.forEach(p => { g.globalAlpha = Math.max(0, p.l / p.m); rect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s, p.c); }); g.globalAlpha = 1;
+  }
+  function birdsDraw(t) { g.strokeStyle = '#282342'; g.lineWidth = 2; birds.forEach((b, i) => { const f = Math.sin(t * 8 + i) * 4; g.beginPath(); g.moveTo(b.x - 7, b.y - f); g.lineTo(b.x, b.y); g.lineTo(b.x + 7, b.y - f); g.stroke(); }); }
+  function building(id, b, t, ghost) {
+    const r = rise[id]; if (r === undefined || ghost) return buildingRaw(id, b, t, ghost);
+    const k = 1 - (1 - r) ** 3, yb = (b.y + 3) * T - 4; g.save(); g.translate(0, yb); g.scale(1, .15 + .85 * k); g.translate(0, -yb); buildingRaw(id, b, t, ghost); g.restore();
+  }
   const cam = { x: me.fx * T - VWT * T / 2, y: me.fy * T - VHT * T / 2 };
   const clouds = [0, 1, 2, 3].map(() => ({ x: Math.random() * WW * T, y: Math.random() * WH * T, s: 50 + Math.random() * 40, v: 8 + Math.random() * 8 }));
   function draw(t) {
@@ -2293,6 +2344,7 @@ function playCity(root, hud, done) {
       blds.forEach(([id, b]) => { if (b.y + 2 === y && b.x + 3 >= x0 && b.x <= x1) building(id, b, t); });
       actors.filter(a => Math.round(a.p.fy) === y).forEach(a => person(a.p, a.me ? '#ff5f9e' : a.p.col, a.me));
     }
+    lifeDraw(t);
     npcs.forEach(p => { if (p.sayT > 0) bubble(p, p.say); });
     if (!place && !builtCount() && C.xp < CITY_COST[0] && chests.length) { // yeni oyuncuya yol göster: en yakın sandığın üstünde zıplayan ok
       const c = chests.reduce((a, b) => Math.abs(b.x - me.x) + Math.abs(b.y - me.y) < Math.abs(a.x - me.x) + Math.abs(a.y - me.y) ? b : a), ax = c.x * T + 16, ay = c.y * T - 14 + Math.sin(t * 5) * 4;
@@ -2308,6 +2360,7 @@ function playCity(root, hud, done) {
     }
     floats.forEach(f => { g.globalAlpha = Math.max(0, 1 - f.a); g.font = 'bold 18px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#282342'; g.strokeText(f.t, f.x, f.y - f.a * 40); g.fillStyle = '#ffd54a'; g.fillText(f.t, f.x, f.y - f.a * 40); g.globalAlpha = 1; });
     clouds.forEach(c => { g.fillStyle = 'rgba(30,20,60,.07)'; g.beginPath(); g.ellipse(c.x, c.y, c.s, c.s * .55, 0, 0, 7); g.ellipse(c.x + c.s * .6, c.y + 6, c.s * .7, c.s * .4, 0, 0, 7); g.fill(); });
+    birdsDraw(t);
     g.restore();
     if (night > 0) { g.fillStyle = `rgba(40,20,90,${night})`; g.fillRect(0, 0, cv.width, cv.height); }
     // haritanın üstünde XP paneli: seviye rozeti, harcanabilir XP ve bir sonraki seviyeye dolan bölmeli çubuk
@@ -2323,6 +2376,7 @@ function playCity(root, hud, done) {
       g.fillStyle = '#5ddc3a'; g.fillRect(bx, by, Math.round(bw * prog), 7); g.fillStyle = '#9dff7a'; g.fillRect(bx, by, Math.round(bw * prog), 2);
       g.fillStyle = '#1b1530'; for (let k = 1; k < seg; k++) g.fillRect(bx + Math.round(bw * k / seg), by, 1, 7);
       g.font = 'bold 9px Comic Sans MS, sans-serif'; g.fillStyle = '#cfc8ef'; g.fillText(`sonraki seviye: ${60 - C.earned % 60} XP`, bx, by + 17); }
+    { const q = QUESTS.find(q => !C.quests[q.id]); if (q) { const [a, b] = q.p(); g.font = 'bold 11px Comic Sans MS, sans-serif'; const s = `Görev: ${q.t}  ${a}/${b}`, w = g.measureText(s).width + 16, X = cv.width - w - 10; g.fillStyle = 'rgba(20,16,40,.72)'; g.fillRect(X, 10, w, 24); g.fillStyle = '#3fbf3f'; g.fillRect(X, 31, w * a / b, 3); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(s, X + 8, 26); } }
     // mini harita
     mg.drawImage(miniBase, 0, 0);
     C.deco.forEach(d => { mg.fillStyle = d.k === 't' ? '#2f8f40' : '#ffd54a'; mg.fillRect(d.x * 4, d.y * 4, 4, 4); });
@@ -2353,7 +2407,7 @@ function playCity(root, hud, done) {
     const q = nextQ(); modal('<div id="cq"></div>');
     askQ($('#cq'), q, ok => {
       sess.q++; C.q++; sess.items.push({ v: q.v, ok, t: (q.q || 'Eşleştirme: ' + VALUES[VI[q.v]].name).slice(0, 90) });
-      if (ok) { sess.c++; C.c++; C.xp += 10; C.earned += 10; floats.push({ t: '+10 XP', x: me.fx * T + 16, y: me.fy * T, a: 0 }); }
+      if (ok) { sess.c++; C.c++; streak++; C.best = Math.max(C.best, streak); const bonus = streak >= 3 ? 5 : 0; C.xp += 10 + bonus; C.earned += 10 + bonus; floats.push({ t: `+${10 + bonus} XP${bonus ? ` · seri x${streak}` : ''}`, x: me.fx * T + 16, y: me.fy * T, a: 0 }); puff(me.fx * T + 16, me.fy * T + 8, 14, ['#ffd54a', '#fff6b0', '#9dff7a'], 90, 60, 4, .9); } else streak = 0;
       save(); close();
     }, 'Haritaya dön ▶');
   }
@@ -2422,12 +2476,13 @@ function playCity(root, hud, done) {
       moveNpcs(dt);
       if (moving) {
         moving.p = Math.min(1, moving.p + dt / .15); me.fx = moving.x0 + (me.x - moving.x0) * moving.p; me.fy = moving.y0 + (me.y - moving.y0) * moving.p; me.step += dt * 6;
-        if (moving.p >= 1) { moving = null; me.fx = me.x; me.fy = me.y; SFX.step(); arrive(); }
+        if (moving.p >= 1) { moving = null; me.fx = me.x; me.fy = me.y; SFX.step(); puff(me.fx * T + 16, me.fy * T + 29, 2, ['#c9a070', '#e3d3b0'], 30, 8, 3, .35); arrive(); }
       } else if (!place) {
         const d = me.path.length ? me.path.shift() : keys.u ? [0, -1] : keys.d ? [0, 1] : keys.l ? [-1, 0] : keys.r ? [1, 0] : null;
         if (d) { const x0 = me.x, y0 = me.y; if (tryStep(me, d[0], d[1])) moving = { x0, y0, p: 0 }; else me.path = []; }
       }
     }
+    lifeStep(dt);
     draw(clock); raf = requestAnimationFrame(loop);
   }
   onLeave(() => cancelAnimationFrame(raf));
