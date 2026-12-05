@@ -403,35 +403,41 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 .citywrap{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:start}
 .citybox{position:relative;width:fit-content;max-width:100%;margin:0 auto;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#76cb62}
 #city{display:block;width:auto;height:auto;max-width:100%;max-height:max(260px,calc(100vh - 330px));margin:0 auto;image-rendering:pixelated;touch-action:none;cursor:pointer}
-.citym{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px;background:rgba(23,15,69,.5);overflow:auto}
+.citym{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:rgba(23,15,69,.5);overflow:auto}
 .citym .card{width:min(540px,100%);animation:pop .4s both}
 .cside .card{padding:16px}
-.citymain{display:grid;gap:12px;min-width:0}
+.citymain{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 #mini{display:block;width:100%;height:auto;image-rendering:pixelated;border:2.5px solid var(--ink);border-radius:10px;cursor:pointer;touch-action:none}
 .cityhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;pointer-events:none;z-index:3}
-.placebar{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff8d6;border:2.5px solid var(--ink);border-radius:14px;padding:6px 8px 6px 14px;font-size:13.5px;font-weight:700;box-shadow:3px 3px 0 var(--ink);z-index:4}
-.buildbar{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 6px 0 var(--ink);padding:10px 12px 12px}
-.bb-title{display:flex;align-items:baseline;gap:10px;margin:2px 2px 6px}
-.bb-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
-.bcard{flex:0 0 132px;scroll-snap-align:start;border:2.5px solid var(--ink);border-radius:14px;background:#f6f4ff;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
-.bcard:hover{transform:translateY(-2px)}
-.bcard.built{background:color-mix(in srgb,var(--c) 14%,#fff)}
-.bcard.act{outline:4px solid #22b36b;outline-offset:1px}
+.placebar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff8d6;border:2.5px solid var(--ink);border-radius:14px;padding:6px 8px 6px 14px;font-size:13.5px;font-weight:700;box-shadow:3px 3px 0 var(--ink);z-index:4}
+.placebar .btn{white-space:nowrap;flex:none}
+.buildbar{min-width:0;border:3px solid #1b1726;border-radius:6px;background:#3d3a4a;box-shadow:6px 6px 0 var(--ink),inset 0 3px 0 #5a5668,inset 0 -3px 0 #24212e;padding:10px 12px 12px;color:#fff}
+.bb-title{display:flex;align-items:baseline;gap:10px;margin:2px 2px 6px;text-shadow:2px 2px 0 #1b1726}
+.bb-title .muted{color:#c9c3e6!important}
+.bb-row{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
+.bcard{position:relative;flex:0 0 128px;scroll-snap-align:start;border:3px solid;border-color:#f4f4f4 #555 #555 #f4f4f4;border-radius:2px;background:#c6c6c6;color:#26222f;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s}
+.bcard:hover{transform:translateY(-2px);background:#d6d6d6}
+.bcard.built{background:color-mix(in srgb,var(--c) 22%,#d0d0d0)}
+.bcard.act{outline:4px solid #fff;outline-offset:0;box-shadow:0 0 0 7px #1b1726}
+.bcard.can{animation:cancard 1.1s ease-in-out infinite}.bcard.can .bc-st{background:#3fbf3f!important;color:#fff!important;border-color:#1f6b1f!important}
+@keyframes cancard{50%{transform:translateY(-3px)}}
+.bc-key{position:absolute;left:4px;top:3px;font:bold 11px monospace;color:#fff;text-shadow:1px 1px 0 #000,-1px 0 0 #000,0 -1px 0 #000}
 .bc-main{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px 6px;text-align:center;font-size:12.5px;line-height:1.2}
-.bc-main:focus-visible{outline:3px solid var(--c)}
-.bc-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff;border:2px solid var(--ink);margin-bottom:3px}
+.bc-main:focus-visible{outline:3px solid #fff}
+.bc-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:3px;background:var(--c);color:#fff;border:3px solid;border-color:rgba(255,255,255,.55) rgba(0,0,0,.45) rgba(0,0,0,.45) rgba(255,255,255,.55);margin-bottom:3px;image-rendering:pixelated}
 .bc-ic svg{width:22px;height:22px}
-.bc-main small{color:#6b6490;font-size:11px}
-.bc-st{margin-top:4px;font-size:11.5px;font-weight:700;color:#2f9e44;letter-spacing:1px}
-.bcard:not(.built) .bc-st{color:var(--ink);letter-spacing:0;background:#ffd54a;border:2px solid var(--ink);border-radius:999px;padding:1px 8px}
-.bc-acts{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
-.bc-acts button,.bc-max{all:unset;cursor:pointer;text-align:center;font-size:11.5px;font-weight:700;padding:5px 2px;background:#fff}
-.bc-acts button+button,.bc-max+button{border-left:2px solid var(--ink)}
-.bc-up{background:#e7fbe9!important;color:#1d7a3a}.bc-up[aria-disabled=true]{color:#a39dbd;background:#f3f1f8!important}
-.bc-max{color:#b07b00;cursor:default}
-.dcard{all:unset;cursor:pointer;flex:0 0 82px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border:2.5px solid var(--ink);border-radius:14px;background:#f6f4ff;font-size:12px;text-align:center}
-.dcard canvas{width:40px;height:40px;image-rendering:pixelated;border-radius:8px;border:2px solid var(--ink)}
-.dcard small{color:#6b6490}.dcard.act{outline:4px solid #22b36b}
+.bc-main small{color:#4a4558;font-size:11px}
+.bc-st{margin-top:4px;font-size:11.5px;font-weight:700;color:#1f7a1f;letter-spacing:1px}
+.bcard:not(.built) .bc-st{color:#26222f;letter-spacing:0;background:#ffd54a;border:2px solid #8a6d00;border-radius:2px;padding:1px 8px}
+.bc-acts{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid #555}
+.bc-acts button,.bc-max{all:unset;cursor:pointer;text-align:center;font-size:11.5px;font-weight:700;padding:5px 2px;background:#b4b4b4}
+.bc-acts button+button,.bc-max+button{border-left:3px solid #555}
+.bc-up{background:#8fdc7a!important;color:#14450f}.bc-up[aria-disabled=true]{color:#6f6a7e;background:#a9a9a9!important}
+.bc-max{color:#7a5a00;cursor:default}
+.dcard{all:unset;cursor:pointer;flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border:3px solid;border-color:#f4f4f4 #555 #555 #f4f4f4;border-radius:2px;background:#c6c6c6;color:#26222f;font-size:12px;text-align:center}
+.dcard:hover{background:#d6d6d6}
+.dcard canvas{width:40px;height:40px;image-rendering:pixelated;border:2px solid #555}
+.dcard small{color:#4a4558}.dcard.act{outline:4px solid #fff;box-shadow:0 0 0 7px #1b1726}
 
 /* 14 olta radarı: kurgusal bilgisayar */
 .os{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
@@ -1995,7 +2001,7 @@ function playCity(root, hud, done) {
   rebuildOcc();
   const terrainSolid = (x, y) => 'wtkhlun'.includes(map[y][x]);
   const solid = (x, y) => x < 0 || y < 0 || x >= WW || y >= WH || terrainSolid(x, y) || !!occ[y][x];
-  const buildable = (x, y) => x >= 1 && y >= 1 && x < WW - 1 && y < WH - 1 && 'gfs'.includes(map[y][x]) && !occ[y][x];
+  const buildable = (x, y) => x >= 1 && y >= 1 && x < WW - 1 && y < WH - 1 && 'gfshkt'.includes(map[y][x]) && !occ[y][x];
   let me = { x: 19, y: 13, fx: 19, fy: 13, dir: 'd', step: 0, path: [] };
   let chests = [];
   const free = () => { for (let i = 0; i < 400; i++) { const x = 1 + Math.floor(Math.random() * (WW - 2)), y = 1 + Math.floor(Math.random() * (WH - 2)); if (!solid(x, y) && Math.abs(x - me.x) + Math.abs(y - me.y) > 3 && !chests.some(c => c.x === x && c.y === y)) return { x, y, t: Math.random() * 6 }; } return null; };
@@ -2035,7 +2041,7 @@ function playCity(root, hud, done) {
   let place = null; // { kind: 'B'|'D', id/k, size, cost, move, gx, gy }
   const canPlace = (gx, gy, size, ignoreId) => {
     for (let y = gy; y < gy + size; y++) for (let x = gx; x < gx + size; x++) {
-      if (x < 1 || y < 1 || x >= WW - 1 || y >= WH - 1 || !'gfs'.includes(map[y][x])) return false;
+      if (x < 1 || y < 1 || x >= WW - 1 || y >= WH - 1 || !'gfshkt'.includes(map[y][x])) return false;
       const o = occ[y][x]; if (o && o !== 'B:' + ignoreId) return false;
       if ((me.x === x && me.y === y) || npcs.some(p => p.x === x && p.y === y)) return false;
     }
@@ -2044,12 +2050,17 @@ function playCity(root, hud, done) {
   function startPlace(p) {
     place = { ...p, gx: Math.max(1, me.x - 1), gy: Math.max(1, me.y - (p.size === 3 ? 4 : 2)) };
     $('#ptxt').textContent = `${p.name}: haritada istediğin yere dokun${p.move ? ' (taşıma ücretsiz)' : ` (${p.cost} XP)`}. Yeşil = uygun.`;
-    $('#pbar').hidden = false; me.path = []; SFX.tick(); bar();
+    $('#pbar').hidden = false; me.path = []; SFX.tick(); bar(); hint();
   }
-  function endPlace() { place = null; $('#pbar').hidden = true; bar(); }
+  function endPlace() { place = null; $('#pbar').hidden = true; bar(); hint(); }
   function doPlace() {
     if (!place) return;
-    if (!canPlace(place.gx, place.gy, place.size, place.move ? place.id : null)) { SFX.no(); toast('Buraya konamaz: çim üzerinde boş bir yer seç.', 'no', 1500); return; }
+    if (!canPlace(place.gx, place.gy, place.size, place.move ? place.id : null)) { // en yakın uygun yere kaydır
+      let best = null;
+      for (let r = 1; r <= 4 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r; dx++) { const x = place.gx + dx, y = place.gy + dy; if (Math.max(Math.abs(dx), Math.abs(dy)) === r && canPlace(x, y, place.size, place.move ? place.id : null)) { best = [x, y]; break; } }
+      if (!best) { SFX.no(); toast('Buraya konamaz: çim üzerinde boş bir yer seç.', 'no', 1500); return; }
+      place.gx = best[0]; place.gy = best[1];
+    }
     if (!place.move && C.xp < place.cost) { SFX.no(); toast(`${place.cost - C.xp} XP daha lazım.`, 'no', 1500); return endPlace(); }
     if (place.kind === 'B') {
       if (place.move) { C.bl[place.id].x = place.gx; C.bl[place.id].y = place.gy; toast(`${CITY_B[place.id]} taşındı.`, 'ok', 1200); }
@@ -2069,8 +2080,8 @@ function playCity(root, hud, done) {
     const bb = $('#bbar'); if (!bb) return;
     bb.innerHTML = `<div class="bb-title"><b>Yapılar</b><span class="small muted">Bir yapı seç, haritada yerini göster.</span></div><div class="bb-row">${VALUES.map(v => {
       const b = C.bl[v.id], L = b ? b.lv : 0, cost = CITY_COST[L], act = place && place.kind === 'B' && place.id === v.id;
-      return `<div class="bcard ${act ? 'act' : ''} ${b ? 'built' : ''}" style="--c:${v.hex}">
-        <button type="button" class="bc-main" data-b="${v.id}" title="${esc(v.def)}"><span class="bc-ic">${svg(v.icon)}</span><b>${CITY_B[v.id]}</b><small>${v.name}</small>
+      return `<div class="bcard ${act ? 'act' : ''} ${b ? 'built' : ''} ${!b && C.xp >= cost ? 'can' : ''}" style="--c:${v.hex}">
+        <span class="bc-key">${VALUES.indexOf(v) + 1}</span><button type="button" class="bc-main" data-b="${v.id}" title="${esc(v.def)}"><span class="bc-ic">${svg(v.icon)}</span><b>${CITY_B[v.id]}</b><small>${v.name}</small>
         <span class="bc-st">${b ? `${'■'.repeat(L)}${'□'.repeat(3 - L)}` : `Kur · ${cost} XP`}</span></button>
         ${b ? `<div class="bc-acts">${L < 3 ? `<button type="button" class="bc-up" data-up="${v.id}" ${C.xp < cost ? 'aria-disabled="true"' : ''}>▲ ${cost} XP</button>` : '<span class="bc-max">En üst</span>'}<button type="button" class="bc-mv" data-mv="${v.id}">↔ Taşı</button></div>` : ''}
       </div>`; }).join('')}</div>
@@ -2102,29 +2113,60 @@ function playCity(root, hud, done) {
   }
 
   /* ---------- çizim ---------- */
+  // blok dokuları: 16×16 piksellik özgün desenler, her kare çeşidi için 4 varyant (tekrar eden görüntü olmasın diye)
+  const TEX = (() => {
+    const mk = (pal, seed, fn) => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
+      for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { const r = hsh(i * 7 + seed, j * 13 + seed * 3); x.fillStyle = pal[Math.floor(r * pal.length)]; x.fillRect(i * 2, j * 2, 2, 2); }
+      if (fn) fn(x, seed); return c; };
+    const v4 = (pal, fn) => [1, 2, 3, 4].map(s => mk(pal, s * 31, fn));
+    const px = (x, i, j, c) => { x.fillStyle = c; x.fillRect(i * 2, j * 2, 2, 2); };
+    return {
+      g: v4(['#6cc455', '#74cc5d', '#7ad463', '#66bb50', '#74cc5d', '#82da6b']),
+      r: v4(['#b98d5c', '#c39866', '#ad8352', '#c9a070', '#b98d5c'], (x, s) => { for (let k = 0; k < 4; k++) px(x, Math.floor(hsh(k, s) * 16), Math.floor(hsh(s, k) * 16), '#8f8a82'); }),
+      s: v4(['#ead39a', '#e3ca8e', '#f0dca8', '#e7cf95']),
+      p: v4(['#c9c4b8', '#bfbaae', '#d2cdc1'], x => { x.fillStyle = '#9e998e'; for (let j = 0; j < 4; j++) { x.fillRect(0, j * 8 + 7, 32, 1); for (let i = 0; i < 2; i++) x.fillRect(((j % 2) * 8 + i * 16 + 15) % 32, j * 8, 1, 8); } }),
+      w: v4(['#3b86d8', '#3f8ee0', '#367ccc', '#4594e6']),
+      b: v4(['#a87a48', '#9c7040', '#b2834f'], x => { x.fillStyle = '#6e4a28'; for (let j = 0; j < 4; j++) x.fillRect(0, j * 8 + 7, 32, 1); x.fillStyle = '#5a3c20'; x.fillRect(3, 2, 2, 2); x.fillRect(27, 18, 2, 2); }),
+      leaf: v4(['#2f9440', '#38a34a', '#287f37', '#43b456', '#2f9440']),
+      leafD: v4(['#23752f', '#2a8438', '#1e6629']),
+      bark: v4(['#6e4a2a', '#7c5532', '#5f3f23']),
+      cob: v4(['#9a9a9a', '#a8a8a8', '#8a8a8a', '#b4b4b4', '#7b7b7b']),
+      cobD: v4(['#6f6f6f', '#7a7a7a', '#626262'])
+    };
+  })();
+  const BRICK = (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 8; const x = c.getContext('2d'); x.fillStyle = 'rgba(0,0,0,.13)'; x.fillRect(0, 3, 16, 1); x.fillRect(0, 7, 16, 1); x.fillRect(7, 0, 1, 3); x.fillRect(15, 4, 1, 3); x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(0, 0, 7, 1); x.fillRect(8, 4, 7, 1); return g.createPattern(c, 'repeat'); })();
+  const tx = (k, x, y, X, Y, w = T, h = T, sx = 0, sy = 0) => { const v = TEX[k][Math.floor(hsh(x + 3, y + 5) * 4)]; g.drawImage(v, sx, sy, w, h, Math.round(X), Math.round(Y), w, h); };
+  const lowered = k => 'wrpb'.includes(k); // çimden alçakta duran kareler: üst kenarlarında blok yüzü görünür
   function tile(k, x, y, t) {
     const X = x * T, Y = y * T, n = hsh(x, y);
-    const grass = () => { rect(X, Y, T, T, n > .5 ? '#7ccf68' : '#76c962'); if (n > .7) { rect(X + 6 + n * 14, Y + 8, 2, 4, '#5fb54f'); rect(X + 18, Y + 20 - n * 6, 2, 4, '#5fb54f'); } if (n < .12) rect(X + 12, Y + 14, 6, 2, '#8fdc79'); };
-    switch (k) {
-      case 'w': { rect(X, Y, T, T, '#3d9be9'); const s = Math.sin(t * 2 + x * .9 + y * .6); rect(X + 4 + s * 3, Y + 8, 10, 2, '#7cc6ff'); rect(X + 16 - s * 3, Y + 20, 10, 2, '#7cc6ff'); if (map[y - 1] && map[y - 1][x] !== 'w' && map[y - 1][x] !== 'b') rect(X, Y, T, 3, '#bfe6ff'); break; }
-      case 'b': rect(X, Y, T, T, '#3d9be9'); rect(X, Y + 2, T, T - 4, '#a0703e'); for (let i = 0; i < 4; i++) rect(X + i * 8, Y + 2, 1, T - 4, '#7a4f2e'); rect(X, Y + 2, T, 3, '#5e3b20'); rect(X, Y + T - 5, T, 3, '#5e3b20'); break;
-      case 's': rect(X, Y, T, T, n > .5 ? '#f2dfa5' : '#ecd798'); if (n > .8) rect(X + 10, Y + 12, 3, 2, '#d9c07c'); break;
-      case 'r': rect(X, Y, T, T, '#d9c49a'); rect(X, Y, T, 1, '#cbb487'); if (n > .6) rect(X + 6 + n * 16, Y + 10 + n * 8, 3, 3, '#c4ad80'); if ((x + 1) % 4 === 0 && y === 13) rect(X + 10, Y + T - 2, 12, 2, '#fff8e0'); break;
-      case 'p': rect(X, Y, T, T, '#ead9ad'); if (n > .5) rect(X + 6, Y + 6 + n * 16, 4, 3, '#d8c48f'); break;
-      default: grass();
-    }
+    const base = 'wrspb'.includes(k) ? k : 'g';
+    tx(base, x, y, X, Y);
+    if (k === 'w') { const s = Math.sin(t * 2 + x * .9 + y * .6); rect(X + 4 + s * 3, Y + 8, 10, 2, 'rgba(190,225,255,.55)'); rect(X + 16 - s * 3, Y + 22, 8, 2, 'rgba(190,225,255,.45)'); }
+    // üstteki kare daha yüksekse, onun yan yüzü (toprak) bu karenin üstüne düşer: blok derinliği
+    const up = map[y - 1] && map[y - 1][x];
+    if (up && lowered(base) && !lowered(up)) { rect(X, Y, T, 6, '#8a5a32'); for (let i = 0; i < 8; i++) rect(X + i * 4, Y + 2 + (hsh(x * 9 + i, y) > .5 ? 2 : 0), 2, 2, '#734a28'); rect(X, Y, T, 2, '#5aa646'); rect(X, Y + 6, T, 2, 'rgba(0,0,0,.18)'); }
+    else if (up && base === 'w' && up === 'b') rect(X, Y, T, 3, 'rgba(0,0,0,.2)');
+    if (base === 'r' && (x + 1) % 4 === 0 && y === 13) rect(X + 10, Y + T - 2, 12, 2, 'rgba(255,248,224,.8)');
     if (k === 'f') flower(X, Y, n, t, x);
-    if (k === 'k') { rect(X + 7, Y + 14, 18, 12, '#9aa0a8'); rect(X + 9, Y + 12, 14, 4, '#b8bec6'); rect(X + 20, Y + 16, 5, 10, '#7d838b'); }
-    if (k === 'h') { rect(X + 4, Y + 10, 24, 18, '#3e9e4a'); rect(X + 6, Y + 8, 20, 6, '#55b860'); rect(X + 9, Y + 14, 4, 4, '#2f8f40'); rect(X + 19, Y + 18, 4, 4, '#2f8f40'); if (n > .6) { rect(X + 12, Y + 11, 3, 3, '#ff6b8e'); rect(X + 21, Y + 13, 3, 3, '#ff6b8e'); } }
+    if (k === 'k') block(X + 5, Y + 8, 22, 'cob', 'cobD', x, y, 10);
+    if (k === 'h') { block(X + 4, Y + 8, 24, 'leaf', 'leafD', x, y, 10); if (n > .6) { rect(X + 10, Y + 12, 3, 3, '#ff6b8e'); rect(X + 20, Y + 15, 3, 3, '#ff6b8e'); } }
     if (k === 'n') bench(X, Y);
   }
-  const flower = (X, Y, n, t, x) => { const c = ['#ffd54a', '#ff8fb8', '#ffffff', '#c39bff'][Math.floor(n * 4)]; for (let i = 0; i < 3; i++) { const fx = X + 6 + i * 9, fy = Y + 12 + (i % 2) * 8 + Math.sin(t * 2 + i + x) * 1; rect(fx + 1, fy + 3, 2, 6, '#3f8f35'); rect(fx - 1, fy, 6, 4, c); rect(fx + 1, fy + 1, 2, 2, '#ffd54a'); } };
-  const bench = (X, Y) => { rect(X + 4, Y + 16, 24, 5, '#a0703e'); rect(X + 4, Y + 12, 24, 3, '#8a5a32'); rect(X + 6, Y + 21, 3, 7, '#5e3b20'); rect(X + 23, Y + 21, 3, 7, '#5e3b20'); };
+  // küp çizer: dokulu üst yüz + daha koyu ön yüz + gölge
+  function block(X, Y, w, top, side, x, y, h = 10, d = 0) {
+    rect(X + 3, Y + w - d + h - 2, w, 4, 'rgba(0,0,0,.2)');
+    tx(top, x, y, X, Y, w, w - d); tx(side, x + 1, y, X, Y + w - d, w, h);
+    rect(X, Y, w, 2, 'rgba(255,255,255,.22)'); rect(X, Y + w - d, w, 2, 'rgba(0,0,0,.25)');
+  }
+  const flower = (X, Y, n, t, x) => { const c = ['#ffd54a', '#ff6b8e', '#ffffff', '#b98cff'][Math.floor(n * 4)]; for (let i = 0; i < 3; i++) { const fx = X + 6 + i * 9, fy = Y + 12 + (i % 2) * 8 + Math.round(Math.sin(t * 2 + i + x)); rect(fx + 1, fy + 3, 2, 6, '#2e7d2a'); rect(fx - 1, fy, 6, 4, c); rect(fx + 1, fy + 1, 2, 2, i === 1 ? '#ff9f1a' : '#ffd54a'); } };
+  const bench = (X, Y) => { rect(X + 4, Y + 12, 24, 4, '#7c5532'); rect(X + 4, Y + 17, 24, 5, '#a87a48'); rect(X + 4, Y + 17, 24, 1, '#c49660'); rect(X + 6, Y + 22, 3, 7, '#4a3020'); rect(X + 23, Y + 22, 3, 7, '#4a3020'); };
   function tree(X, Y, n, t, x) {
-    const c1 = n > .5 ? '#2f9e44' : '#37a94c', c2 = n > .5 ? '#43b85a' : '#4cc463', c3 = '#26853a', sw = Math.sin(t * 1.2 + x) * 1.2;
-    rect(X + 5, Y + 26, 22, 5, 'rgba(0,0,0,.18)'); rect(X + 13, Y + 16, 6, 14, '#7a4f2e'); rect(X + 13, Y + 16, 2, 14, '#8f6038');
-    rect(X + 2 + sw, Y - 6, 28, 22, c1); rect(X + 6 + sw, Y - 12, 20, 8, c1); rect(X + 2 + sw, Y - 6, 28, 5, c2); rect(X + 6 + sw, Y - 12, 20, 3, c2); rect(X + 6 + sw, Y + 4, 6, 6, c3); rect(X + 20 + sw, Y - 2, 6, 6, c3);
-    if (n > .85) { rect(X + 10 + sw, Y - 2, 3, 3, '#ff4d5e'); rect(X + 21 + sw, Y + 6, 3, 3, '#ff4d5e'); }
+    const sw = Math.round(Math.sin(t * 1.2 + x) * 1), y = Math.round(Y / T), big = n > .4;
+    rect(X + 2, Y + 25, 30, 6, 'rgba(0,0,0,.2)');
+    tx('bark', x, y, X + 11, Y + 10, 10, 20); rect(X + 11, Y + 10, 2, 20, 'rgba(255,255,255,.12)'); rect(X + 19, Y + 10, 2, 20, 'rgba(0,0,0,.2)');
+    if (big) { block(X - 2 + sw, Y - 18, 36, 'leaf', 'leafD', x, y, 10, 6); block(X + 6 + sw, Y - 26, 20, 'leaf', 'leafD', x + 2, y, 6, 4); }
+    else block(X + 1 + sw, Y - 12, 30, 'leaf', 'leafD', x, y, 9, 4);
+    if (n > .85) { rect(X + 6 + sw, Y - 6, 4, 4, '#e8323f'); rect(X + 22 + sw, Y - 12, 4, 4, '#e8323f'); rect(X + 6 + sw, Y - 6, 2, 2, '#ff8a8a'); }
   }
   function lamp(X, Y, night) {
     rect(X + 14, Y - 4, 4, 32, '#4a4f5a'); rect(X + 10, Y - 10, 12, 8, '#2f3540'); rect(X + 12, Y - 8, 8, 4, night > .08 ? '#fff3a0' : '#cfd7e0');
@@ -2133,6 +2175,7 @@ function playCity(root, hud, done) {
   function miniFountain(X, Y, t) { rect(X + 3, Y + 12, 26, 16, '#9aa0a8'); rect(X + 5, Y + 14, 22, 12, '#3d9be9'); rect(X + 14, Y + 8, 4, 10, '#b8bec6'); for (let i = 0; i < 3; i++) { const h = 6 + Math.sin(t * 3 + i * 2) * 3; rect(X + 12 + i * 3, Y + 8 - h, 2, h, 'rgba(190,230,255,.95)'); } }
   function drawDecoIcon(cg, k) { const og = g; g = cg; g.imageSmoothingEnabled = false; rect(0, 0, 32, 32, '#7ccf68'); if (k === 't') { g.save(); g.translate(0, 8); g.scale(1, .8); tree(0, 0, .3, 0, 0); g.restore(); } else if (k === 'f') flower(0, -2, .1, 0, 0); else if (k === 'l') { g.save(); g.translate(0, 10); lamp(0, 0, 0); g.restore(); } else if (k === 'n') bench(0, -2); else if (k === 'c') miniFountain(0, 0, 0); g = og; }
   function tall(k, x, y, t, night) {
+    if (occ[y][x] && occ[y][x][0] === 'B') return; // yapının altında kalan ağaç çizilmez
     const X = x * T, Y = y * T, n = hsh(x, y);
     if (k === 't') tree(X, Y, n, t, x);
     if (k === 'l') lamp(X, Y, night);
@@ -2145,11 +2188,11 @@ function playCity(root, hud, done) {
   function decoDraw(d, t, night) { const X = d.x * T, Y = d.y * T; if (d.k === 't') tree(X, Y, hsh(d.x, d.y), t, d.x); else if (d.k === 'f') flower(X, Y, hsh(d.x, d.y), t, d.x); else if (d.k === 'l') lamp(X, Y, night); else if (d.k === 'n') bench(X, Y); else if (d.k === 'c') miniFountain(X, Y, t); }
   function building(id, b, t, ghost) {
     const v = VALUES[VI[id]], L = ghost ? Math.max(1, b.lv) : b.lv, x0 = b.x * T, w = 3 * T, yb = (b.y + 3) * T - 4;
-    rect(x0 + 2, b.y * T + 2, w - 4, 3 * T - 4, '#c9a77a'); rect(x0 + 4, b.y * T + 4, w - 8, 3 * T - 8, '#d4b689');
+    for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 3; xx++) tx('p', b.x + xx, b.y + yy, x0 + xx * T, b.y * T + yy * T); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.strokeRect(x0 + 1, b.y * T + 1, w - 2, 3 * T - 2);
     const fh = 22, bw = w - 18, bx = x0 + 9, h = L * fh + 12, top = yb - h, col = v.hex;
     rect(x0 + 4, yb - 2, w - 8, 6, '#9aa0a8'); rect(x0 + 4, yb - 2, w - 8, 2, '#b8bec6');
     rect(bx + 6, top + 6, bw, h, 'rgba(0,0,0,.2)');
-    rect(bx, top, bw, h, col); rect(bx, top, bw, 5, shade(col, .4)); rect(bx + bw - 9, top + 5, 9, h - 5, shade(col, -.22)); rect(bx, top + 5, 3, h - 5, shade(col, .15));
+    rect(bx, top, bw, h, col); g.fillStyle = BRICK; g.fillRect(bx, top, bw, h); rect(bx, top, bw, 5, shade(col, .4)); rect(bx + bw - 9, top + 5, 9, h - 5, shade(col, -.22)); rect(bx, top + 5, 3, h - 5, shade(col, .15));
     for (let f = 0; f < L; f++) { rect(bx, top + 10 + f * fh + fh - 4, bw, 2, shade(col, -.12)); for (let k = 0; k < 4; k++) { const lit = (k + f + Math.floor(t / 2)) % 4 === 0; rect(bx + 7 + k * 17, top + 11 + f * fh, 10, 11, '#2a3550'); rect(bx + 8 + k * 17, top + 12 + f * fh, 8, 9, lit ? '#fff1a0' : '#bfe0ff'); rect(bx + 8 + k * 17, top + 12 + f * fh, 8, 3, lit ? '#fff8cc' : '#e0f1ff'); } }
     rect(bx + bw / 2 - 8, yb - 18, 16, 18, shade(col, -.45)); rect(bx + bw / 2 - 6, yb - 16, 12, 16, shade(col, -.3)); rect(bx + bw / 2 + 2, yb - 9, 2, 2, '#ffd54a');
     rect(x0 + 4, yb - 10, 8, 8, '#3e9e4a'); rect(x0 + w - 12, yb - 10, 8, 8, '#3e9e4a'); rect(x0 + 6, yb - 12, 4, 3, '#ff8fb8'); rect(x0 + w - 10, yb - 12, 4, 3, '#ffd54a');
@@ -2193,9 +2236,14 @@ function playCity(root, hud, done) {
   const clouds = [0, 1, 2, 3].map(() => ({ x: Math.random() * WW * T, y: Math.random() * WH * T, s: 50 + Math.random() * 40, v: 8 + Math.random() * 8 }));
   function draw(t) {
     const night = Math.max(0, Math.sin(t / 40) - .55) * .45;
-    const fx = place ? place.gx + place.size / 2 - .5 : me.fx, fy = place ? place.gy + place.size / 2 - .5 : me.fy;
-    const tx = fx * T - VWT * T / 2 + 16, ty = fy * T - VHT * T / 2 + 16;
-    cam.x += (Math.max(0, Math.min(WW * T - VWT * T, tx)) - cam.x) * (place ? .08 : .15); cam.y += (Math.max(0, Math.min(WH * T - VHT * T, ty)) - cam.y) * (place ? .08 : .15);
+    let tx, ty;
+    if (place) { // yerleştirirken kamera sabit kalır; önizleme kenara gelirse kayar
+      const m = T * 1.5, gx = place.gx * T, gy = place.gy * T, s = place.size * T;
+      tx = cam.x; ty = cam.y;
+      if (gx < cam.x + m) tx = gx - m; else if (gx + s > cam.x + VWT * T - m) tx = gx + s - VWT * T + m;
+      if (gy < cam.y + m) ty = gy - m; else if (gy + s > cam.y + VHT * T - m) ty = gy + s - VHT * T + m;
+    } else { tx = me.fx * T - VWT * T / 2 + 16; ty = me.fy * T - VHT * T / 2 + 16; }
+    cam.x += (Math.max(0, Math.min(WW * T - VWT * T, tx)) - cam.x) * .15; cam.y += (Math.max(0, Math.min(WH * T - VHT * T, ty)) - cam.y) * .15;
     g.save(); g.translate(-Math.round(cam.x), -Math.round(cam.y));
     const x0 = Math.max(0, Math.floor(cam.x / T) - 1), y0 = Math.max(0, Math.floor(cam.y / T) - 1), x1 = Math.min(WW - 1, x0 + VWT + 2), y1 = Math.min(WH - 1, y0 + VHT + 3);
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) tile(map[y][x], x, y, t);
@@ -2217,6 +2265,10 @@ function playCity(root, hud, done) {
       actors.filter(a => Math.round(a.p.fy) === y).forEach(a => person(a.p, a.me ? '#ff5f9e' : a.p.col, a.me));
     }
     npcs.forEach(p => { if (p.sayT > 0) bubble(p, p.say); });
+    if (!place && !Object.keys(C.bl).length && C.xp < CITY_COST[0] && chests.length) { // yeni oyuncuya yol göster: en yakın sandığın üstünde zıplayan ok
+      const c = chests.reduce((a, b) => Math.abs(b.x - me.x) + Math.abs(b.y - me.y) < Math.abs(a.x - me.x) + Math.abs(a.y - me.y) ? b : a), ax = c.x * T + 16, ay = c.y * T - 14 + Math.sin(t * 5) * 4;
+      g.fillStyle = '#ffd54a'; g.strokeStyle = '#282342'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(ax - 9, ay - 12); g.lineTo(ax + 9, ay - 12); g.lineTo(ax, ay); g.closePath(); g.fill(); g.stroke();
+    }
     if (place) { // önizleme
       const ok = canPlace(place.gx, place.gy, place.size, place.move ? place.id : null) && (place.move || C.xp >= place.cost);
       g.globalAlpha = .55;
@@ -2229,13 +2281,19 @@ function playCity(root, hud, done) {
     clouds.forEach(c => { g.fillStyle = 'rgba(30,20,60,.07)'; g.beginPath(); g.ellipse(c.x, c.y, c.s, c.s * .55, 0, 0, 7); g.ellipse(c.x + c.s * .6, c.y + 6, c.s * .7, c.s * .4, 0, 0, 7); g.fill(); });
     g.restore();
     if (night > 0) { g.fillStyle = `rgba(40,20,90,${night})`; g.fillRect(0, 0, cv.width, cv.height); }
-    // haritanın üstünde XP göstergesi
-    const xpTxt = `${C.xp} XP`; g.font = 'bold 20px Comic Sans MS, sans-serif'; const xw = g.measureText(xpTxt).width;
-    g.fillStyle = '#ffd54a'; g.strokeStyle = '#282342'; g.lineWidth = 3; g.beginPath(); g.rect(10, 10, xw + 50, 34); g.fill(); g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 5 : 11; g.lineTo(28 + Math.cos(a) * r, 27 + Math.sin(a) * r); } g.closePath(); g.fill(); g.lineWidth = 2; g.stroke();
-    g.fillStyle = '#282342'; g.textAlign = 'left'; g.fillText(xpTxt, 44, 34);
-    g.font = 'bold 13px Comic Sans MS, sans-serif'; const lt = `Ajan seviyesi ${plevel()}`, lw = g.measureText(lt).width;
-    g.fillStyle = '#fff'; g.beginPath(); g.rect(10, 48, lw + 16, 22); g.fill(); g.lineWidth = 2.5; g.stroke(); g.fillStyle = '#282342'; g.fillText(lt, 18, 64);
+    // haritanın üstünde XP paneli: seviye rozeti, harcanabilir XP ve bir sonraki seviyeye dolan bölmeli çubuk
+    { const lv = plevel(), prog = (C.earned % 60) / 60, X0 = 10, Y0 = 10, W = 196;
+      g.fillStyle = 'rgba(20,16,40,.72)'; g.fillRect(X0, Y0, W, 58); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(X0, Y0, W, 2);
+      g.fillStyle = '#3fbf3f'; g.fillRect(X0 + 8, Y0 + 8, 30, 30); g.fillStyle = '#2a8f2a'; g.fillRect(X0 + 8, Y0 + 34, 30, 4); g.fillStyle = '#7fe07f'; g.fillRect(X0 + 8, Y0 + 8, 30, 3);
+      g.font = 'bold 17px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#123'; g.fillText(lv, X0 + 24, Y0 + 30); g.fillStyle = '#fff'; g.fillText(lv, X0 + 23, Y0 + 29);
+      g.textAlign = 'left'; g.font = 'bold 18px Comic Sans MS, sans-serif'; const s = `${C.xp} XP`;
+      const sw = g.measureText(s).width; g.fillStyle = '#3a2a00'; g.fillText(s, X0 + 48, Y0 + 26); g.fillStyle = '#ffe14a'; g.fillText(s, X0 + 47, Y0 + 25);
+      g.font = 'bold 10px Comic Sans MS, sans-serif'; g.fillStyle = '#d8d2ff'; g.fillText(`Seviye ${lv}`, X0 + 55 + sw, Y0 + 24);
+      const bx = X0 + 48, by = Y0 + 33, bw = W - 56, seg = 10;
+      g.fillStyle = '#1b1530'; g.fillRect(bx - 1, by - 1, bw + 2, 9);
+      g.fillStyle = '#5ddc3a'; g.fillRect(bx, by, Math.round(bw * prog), 7); g.fillStyle = '#9dff7a'; g.fillRect(bx, by, Math.round(bw * prog), 2);
+      g.fillStyle = '#1b1530'; for (let k = 1; k < seg; k++) g.fillRect(bx + Math.round(bw * k / seg), by, 1, 7);
+      g.font = 'bold 9px Comic Sans MS, sans-serif'; g.fillStyle = '#cfc8ef'; g.fillText(`sonraki seviye: ${60 - C.earned % 60} XP`, bx, by + 17); }
     // mini harita
     mg.drawImage(miniBase, 0, 0);
     C.deco.forEach(d => { mg.fillStyle = d.k === 't' ? '#2f8f40' : '#ffd54a'; mg.fillRect(d.x * 4, d.y * 4, 4, 4); });
@@ -2250,15 +2308,18 @@ function playCity(root, hud, done) {
   function tryStep(p, dx, dy) { p.dir = dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd'; const nx = p.x + dx, ny = p.y + dy; if (solid(nx, ny)) return false; if (p !== me && nx === me.x && ny === me.y) return false; p.x = nx; p.y = ny; return true; }
   function hint() {
     const near = Object.entries(C.bl).find(([id, b]) => me.x >= b.x - 1 && me.x <= b.x + 3 && me.y >= b.y - 1 && me.y <= b.y + 3), el = $('#chint');
-    if (near && !place) { el.textContent = `${CITY_B[near[0]]} · Seviye ${near[1].lv}: büyütmek için yapıya dokun`; el.hidden = false; } else el.hidden = true;
+    if (place) el.hidden = true;
+    else if (near) { el.textContent = `${CITY_B[near[0]]} · Seviye ${near[1].lv}: büyütmek ya da taşımak için yapıya dokun`; el.hidden = false; }
+    else if (!Object.keys(C.bl).length) { el.textContent = C.xp >= CITY_COST[0] ? `${C.xp} XP oldu! Alttaki çubuktan bir yapı seç ve haritaya kur.` : `Parlayan sandıklara git, soruları çöz: ${C.xp} / ${CITY_COST[0]} XP`; el.hidden = false; }
+    else el.hidden = true;
   }
   function arrive() {
     hint();
     const ci = chests.findIndex(c => c.x === me.x && c.y === me.y);
     if (ci >= 0) { chests.splice(ci, 1); me.path = []; return question(); }
   }
-  function modal(html) { $('#cmc').innerHTML = html; $('#cm').hidden = false; busy = true; }
-  function close() { $('#cm').hidden = true; busy = false; fillChests(); H(); bar(); }
+  function modal(html) { $('#cmc').innerHTML = html; $('#cm').hidden = false; $('#chint').hidden = true; busy = true; }
+  function close() { $('#cm').hidden = true; busy = false; fillChests(); H(); bar(); hint(); }
   function question() {
     const q = nextQ(); modal('<div id="cq"></div>');
     askQ($('#cq'), q, ok => {
@@ -2295,6 +2356,7 @@ function playCity(root, hud, done) {
   const KM = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' };
   listen(document, 'keydown', e => {
     if (busy) return;
+    if (/^[1-7]$/.test(e.key) && !place) { const b = document.querySelector(`[data-b="${VALUES[+e.key - 1].id}"]`); if (b) { e.preventDefault(); b.click(); } return; }
     if (place) { // klavyeyle yerleştirme: oklar önizlemeyi taşır, Enter koyar, Esc iptal
       const m = KM[e.key.toLowerCase()];
       if (m) { e.preventDefault(); const [dx, dy] = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[m]; place.gx = Math.max(1, Math.min(WW - 1 - place.size, place.gx + dx)); place.gy = Math.max(1, Math.min(WH - 1 - place.size, place.gy + dy)); }
