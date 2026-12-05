@@ -20,7 +20,7 @@ Empati ayrı bir değer olarak ele alınmaz: TYMM’ye göre empati kurmak **Say
 
 ## 16 oyun
 
-1. **Değer Şehri** (Strateji · İnşa): Blok tarzı bir şehirde özgün blok karakterle gez, soru sandıklarını aç (sorular bitmez), doğru cevaplarla XP kazan ve her değerin yapısını kurup 3 seviyeye kadar büyüt. Şehir kaydedilir.
+1. **Değer Şehri** (Strateji · İnşa): Göllü, nehirli, ormanlı ve parklı 40×28 karelik büyük bir blok şehirde özgün blok karakterle gez (kamera seni izler, mini haritaya dokunup uzaklara gidebilirsin). Soru sandıklarını aç (sorular bitmez), doğru cevaplarla +10 XP kazan; XP haritanın sol üstünde görünür. Haritanın altındaki bina çubuğundan bir yapı seç ve haritada istediğin yere kur (yeşil önizleme = uygun), sonra 3 seviyeye kadar büyüt ya da ücretsiz taşı. Ağaç, çiçek, lamba, bank ve çeşmeyle süsle. Şehir kaydedilir.
 2. **Pusula Görevi** (Seç + Pusula): Doğru davranışı seç, değeri 7 dilimli pusulada bul.
 3. **Olta Radarı** (Simülasyon): Kurgusal e-posta kutusu, mesajlaşma uygulaması, tarayıcı ve QR kamerada güvenli ve tehlikeli içerikleri ayır (sahte “hesabınız kapatılacak” e-postası, bedava elmas, taklit site, ödül mesajı, kod ve şifre isteyenler, zararlı bağlantı ve QR, ele geçirilmiş arkadaş hesabı).
 4. **Duyarlı Akış** (Sosyal Medya): Akıştaki gönderileri destekle, bildir ya da geç (siber zorbalık, tehlikeli akımlar, sahte yardım hesapları, toplumsal farkındalık kampanyaları).

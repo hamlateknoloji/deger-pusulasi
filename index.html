@@ -401,14 +401,37 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 
 /* 13 değer şehri */
 .citywrap{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:start}
-.citybox{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#76cb62}
-#city{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;cursor:pointer}
+.citybox{position:relative;width:fit-content;max-width:100%;margin:0 auto;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#76cb62}
+#city{display:block;width:auto;height:auto;max-width:100%;max-height:max(260px,calc(100vh - 330px));margin:0 auto;image-rendering:pixelated;touch-action:none;cursor:pointer}
 .citym{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px;background:rgba(23,15,69,.5);overflow:auto}
 .citym .card{width:min(540px,100%);animation:pop .4s both}
 .cside .card{padding:16px}
-.blist{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
-.blist li{display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:10px;background:#f6f4ff}
-.blist .lvl{margin-left:auto;letter-spacing:1px;color:#2f9e44;font-size:12px}
+.citymain{display:grid;gap:12px;min-width:0}
+#mini{display:block;width:100%;height:auto;image-rendering:pixelated;border:2.5px solid var(--ink);border-radius:10px;cursor:pointer;touch-action:none}
+.cityhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;pointer-events:none;z-index:3}
+.placebar{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff8d6;border:2.5px solid var(--ink);border-radius:14px;padding:6px 8px 6px 14px;font-size:13.5px;font-weight:700;box-shadow:3px 3px 0 var(--ink);z-index:4}
+.buildbar{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 6px 0 var(--ink);padding:10px 12px 12px}
+.bb-title{display:flex;align-items:baseline;gap:10px;margin:2px 2px 6px}
+.bb-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.bcard{flex:0 0 132px;scroll-snap-align:start;border:2.5px solid var(--ink);border-radius:14px;background:#f6f4ff;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.bcard:hover{transform:translateY(-2px)}
+.bcard.built{background:color-mix(in srgb,var(--c) 14%,#fff)}
+.bcard.act{outline:4px solid #22b36b;outline-offset:1px}
+.bc-main{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px 6px;text-align:center;font-size:12.5px;line-height:1.2}
+.bc-main:focus-visible{outline:3px solid var(--c)}
+.bc-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff;border:2px solid var(--ink);margin-bottom:3px}
+.bc-ic svg{width:22px;height:22px}
+.bc-main small{color:#6b6490;font-size:11px}
+.bc-st{margin-top:4px;font-size:11.5px;font-weight:700;color:#2f9e44;letter-spacing:1px}
+.bcard:not(.built) .bc-st{color:var(--ink);letter-spacing:0;background:#ffd54a;border:2px solid var(--ink);border-radius:999px;padding:1px 8px}
+.bc-acts{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.bc-acts button,.bc-max{all:unset;cursor:pointer;text-align:center;font-size:11.5px;font-weight:700;padding:5px 2px;background:#fff}
+.bc-acts button+button,.bc-max+button{border-left:2px solid var(--ink)}
+.bc-up{background:#e7fbe9!important;color:#1d7a3a}.bc-up[aria-disabled=true]{color:#a39dbd;background:#f3f1f8!important}
+.bc-max{color:#b07b00;cursor:default}
+.dcard{all:unset;cursor:pointer;flex:0 0 82px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border:2.5px solid var(--ink);border-radius:14px;background:#f6f4ff;font-size:12px;text-align:center}
+.dcard canvas{width:40px;height:40px;image-rendering:pixelated;border-radius:8px;border:2px solid var(--ink)}
+.dcard small{color:#6b6490}.dcard.act{outline:4px solid #22b36b}
 
 /* 14 olta radarı: kurgusal bilgisayar */
 .os{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
@@ -1905,188 +1928,419 @@ function playPassword(root, hud, done) {
   round();
 }
 
-/* ---- 13 Değer Şehri: blok tarzı şehir; sandıklardan soru çöz, XP kazan, yapı kur ----
-   Harita kare karelerden oluşur (tuval). Blok karakter oklarla, düğmelerle ya da haritaya
-   dokunarak yürür. Soru sandığına basınca soru gelir (sorular bitmez). Doğru cevap XP verir.
-   Her değerin arsasına XP ile yapısı kurulur ve 3 seviyeye kadar büyütülür. Şehir kaydedilir. */
+/* ---- 13 Değer Şehri: büyük blok şehir; sandıklardan soru çöz, XP kazan, yapıları istediğin yere kur ----
+   40×28 karelik dünya; kamera karakteri izler, yanda mini harita vardır. Haritanın altındaki bina
+   çubuğundan bir yapı ya da süs seçilir, haritada istenen yere konur (yeşil önizleme = uygun).
+   Yapılar sonra büyütülür (3 seviye) ya da taşınır. Sorular bitmez; doğru cevap XP verir.
+   Şehir (XP, yapıların yeri ve seviyesi, süsler) tarayıcıda kaydedilir. */
 const CITY_B = {
   sorumluluk: 'Saat Kulesi', saygi: 'İletişim Merkezi', mahremiyet: 'Güvenlik Merkezi', durustluk: 'Bilgi Kütüphanesi',
   yardim: 'Yardımlaşma Merkezi', adalet: 'Adalet Sarayı', duyarlilik: 'Gözlem Kulesi'
 };
-const CITY_COST = [30, 50, 80]; // 1., 2. ve 3. seviye için gereken XP
-const CTW = 21, CTH = 14; // harita boyutu (kare)
-// arsalar: sol üst köşesi (x, y), 3×3 kare; tabela arsanın altında ortada
-const PLOTS = [[2, 1], [7, 1], [12, 1], [17, 1], [3, 8], [9, 8], [15, 8]];
+const CITY_COST = [30, 50, 80]; // kurmak, 2. seviye, 3. seviye için XP
+const DECOS = [
+  { k: 't', name: 'Ağaç', cost: 5 }, { k: 'f', name: 'Çiçek', cost: 3 }, { k: 'l', name: 'Lamba', cost: 5 },
+  { k: 'n', name: 'Bank', cost: 5 }, { k: 'c', name: 'Çeşme', cost: 15 }
+];
+const WW = 40, WH = 28, TS = 32, VWT = 22, VHT = 14; // dünya ve görünen alan (kare)
+const OLD_PLOTS = [[4, 3], [23, 2], [35, 3], [13, 19], [23, 19], [9, 8], [35, 20]]; // eski kayıtları yerleştirmek için
+const CITY_TIPS = ['Şifreni kimseyle paylaşma!', 'Kibar yorum yazmak saygıdır.', 'Bilgiyi paylaşmadan önce doğrula.', 'Oyunda hile yapmak haksızlıktır.',
+  'Zorbalık görürsen sessiz kalma.', 'Yardıma ihtiyacı olana yol göster.', 'Ekran süreni kendin ayarla.', 'İzinsiz fotoğraf paylaşma.', 'Sandıklarda yeni sorular var!'];
 function cityState() {
   const c = S.city || (S.city = { xp: 0, earned: 0, lv: {}, q: 0, c: 0 });
-  VALUES.forEach(v => { if (c.lv[v.id] == null) c.lv[v.id] = 0; });
+  c.bl = c.bl || {}; c.deco = c.deco || [];
+  VALUES.forEach((v, i) => { // eski sürümde kurulmuş yapılar eski arsalarına konur
+    if (c.lv[v.id] > 0 && !c.bl[v.id]) c.bl[v.id] = { x: OLD_PLOTS[i][0], y: OLD_PLOTS[i][1], lv: c.lv[v.id] };
+    c.lv[v.id] = c.bl[v.id] ? c.bl[v.id].lv : 0;
+  });
   return c;
 }
+// deterministik gürültü (her açılışta aynı arazi)
+const hsh = (x, y) => { let n = x * 374761393 + y * 668265263; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+// arazi kareleri: g çim, r yol, p patika, w su, b köprü, s kum, t ağaç, f çiçek, k kaya, h çalı, l lamba, u fıskiye, n bank
+function buildCityMap() {
+  const M = Array.from({ length: WH }, () => Array(WW).fill('g'));
+  const set = (x, y, k) => { if (x >= 0 && y >= 0 && x < WW && y < WH) M[y][x] = k; };
+  for (let y = 0; y < WH; y++) for (let x = 0; x < WW; x++) { // göl ve kumsal
+    const d = ((x - 6.5) / 5.2) ** 2 + ((y - 23.5) / 3.3) ** 2;
+    if (d < 1) set(x, y, 'w'); else if (d < 1.45) set(x, y, 's');
+  }
+  for (let y = 0; y < WH; y++) { const x = 30 + Math.round(1.6 * Math.sin(y / 3.6)); set(x, y, 'w'); set(x + 1, y, 'w'); if (M[y][x - 1] === 'g' && hsh(x, y) > .5) set(x - 1, y, 's'); } // nehir
+  for (let x = 0; x < WW; x++) for (const y of [13, 14]) set(x, y, M[y][x] === 'w' ? 'b' : 'r'); // ana yollar
+  for (let y = 0; y < WH; y++) for (const x of [19, 20]) set(x, y, M[y][x] === 'w' ? 'b' : 'r');
+  for (let y = 1; y < 11; y++) for (let x = 1; x < 11; x++) if (M[y][x] === 'g' && hsh(x, y) > .55) set(x, y, 't'); // orman
+  for (let y = 8; y <= 11; y++) for (let x = 22; x <= 27; x++) set(x, y, 'p'); // park
+  set(24, 9, 'u'); set(25, 9, 'u'); set(24, 10, 'u'); set(25, 10, 'u'); set(23, 11, 'n'); set(26, 11, 'n');
+  [[22, 8], [27, 8], [22, 11], [27, 11]].forEach(([x, y]) => set(x, y, 'f'));
+  for (let y = 0; y < WH; y++) for (let x = 0; x < WW; x++) { // kenar ağaçları ve küçük süsler
+    if (M[y][x] !== 'g') continue;
+    const e = x === 0 || y === 0 || x === WW - 1 || y === WH - 1, r = hsh(x + 99, y + 7);
+    if (e && r > .25) set(x, y, 't'); else if (r > .975) set(x, y, 'k'); else if (r > .955) set(x, y, 'h'); else if (r > .9) set(x, y, 'f');
+  }
+  for (let x = 3; x < WW; x += 6) { if (M[12][x] === 'g') set(x, 12, 'l'); if (M[15][x] === 'g') set(x, 15, 'l'); } // sokak lambaları
+  for (let y = 3; y < WH; y += 6) { if (M[y][18] === 'g') set(18, y, 'l'); if (M[y][21] === 'g') set(21, y, 'l'); }
+  return M;
+}
 function playCity(root, hud, done) {
-  const C = cityState(), T = 32;
+  const C = cityState(), T = TS, map = buildCityMap();
   let qQueue = [], sess = { q: 0, c: 0, items: [] }, busy = false;
   const nextQ = () => { if (!qQueue.length) qQueue = shuffle(questionPool()); return qQueue.pop(); };
-  // harita: 0 çim, 1 yol, 2 su, 3 ağaç, 4 çiçek, 5 arsa, 6 tabela
-  const map = Array.from({ length: CTH }, (_, y) => Array.from({ length: CTW }, (_, x) => {
-    if (y === 6 || y === 7 || x === 10) return 1;
-    if ((x === 0 || x === CTW - 1 || y === CTH - 1) && (x + y) % 3) return 3;
-    if (x >= 17 && y >= 11) return 2;
-    return ((x * 7 + y * 13) % 11 === 0) ? 4 : 0;
-  }));
-  PLOTS.forEach(([px, py]) => { for (let y = py; y < py + 3; y++) for (let x = px; x < px + 3; x++) map[y][x] = 5; map[py + 3][px + 1] = 6; });
-  const plotAt = (x, y) => PLOTS.findIndex(([px, py]) => x === px + 1 && y === py + 3);
-  const solid = (x, y) => x < 0 || y < 0 || x >= CTW || y >= CTH || [2, 3, 5].includes(map[y][x]);
-  let me = { x: 10, y: 6, fx: 10, fy: 6, dir: 'd', step: 0, path: [] };
+  // doluluk: yapıların ve süslerin kapladığı kareler
+  let occ = [];
+  const rebuildOcc = () => {
+    occ = Array.from({ length: WH }, () => Array(WW).fill(null));
+    Object.entries(C.bl).forEach(([id, b]) => { for (let y = b.y; y < b.y + 3; y++) for (let x = b.x; x < b.x + 3; x++) if (occ[y]) occ[y][x] = 'B:' + id; });
+    C.deco.forEach((d, i) => { if (occ[d.y]) occ[d.y][d.x] = 'D:' + i; });
+  };
+  rebuildOcc();
+  const terrainSolid = (x, y) => 'wtkhlun'.includes(map[y][x]);
+  const solid = (x, y) => x < 0 || y < 0 || x >= WW || y >= WH || terrainSolid(x, y) || !!occ[y][x];
+  const buildable = (x, y) => x >= 1 && y >= 1 && x < WW - 1 && y < WH - 1 && 'gfs'.includes(map[y][x]) && !occ[y][x];
+  let me = { x: 19, y: 13, fx: 19, fy: 13, dir: 'd', step: 0, path: [] };
   let chests = [];
-  const free = () => { for (let i = 0; i < 200; i++) { const x = 1 + Math.floor(Math.random() * (CTW - 2)), y = 1 + Math.floor(Math.random() * (CTH - 2)); if (!solid(x, y) && map[y][x] !== 6 && !(x === me.x && y === me.y) && !chests.some(c => c.x === x && c.y === y)) return { x, y, t: Math.random() * 6 }; } return null; };
-  while (chests.length < 4) { const f = free(); if (!f) break; chests.push(f); }
+  const free = () => { for (let i = 0; i < 400; i++) { const x = 1 + Math.floor(Math.random() * (WW - 2)), y = 1 + Math.floor(Math.random() * (WH - 2)); if (!solid(x, y) && Math.abs(x - me.x) + Math.abs(y - me.y) > 3 && !chests.some(c => c.x === x && c.y === y)) return { x, y, t: Math.random() * 6 }; } return null; };
+  const fillChests = () => { chests = chests.filter(c => !solid(c.x, c.y)); while (chests.length < 7) { const f = free(); if (!f) break; chests.push(f); } };
+  fillChests();
+  const SHIRTS = ['#4f7cff', '#22b36b', '#f2a516', '#8e5cf0', '#16a9bf', '#e8573f'];
+  const npcs = [[10, 13], [27, 14], [19, 5], [20, 22], [36, 13], [24, 11]].map(([x, y], i) => ({ x, y, fx: x, fy: y, dir: 'd', step: 0, mv: null, wait: Math.random() * 2, col: SHIRTS[i], say: '', sayT: 0 }));
   const plevel = () => 1 + Math.floor(C.earned / 60);
-  const built = () => VALUES.reduce((s, v) => s + C.lv[v.id], 0);
+  const built = () => VALUES.reduce((s, v) => s + (C.bl[v.id] ? C.bl[v.id].lv : 0), 0);
+  const floats = []; // "+10 XP" gibi uçan yazılar
   const H = () => hud(`<span class="chip gold">${svg('star')} ${C.xp} XP</span><span class="chip">Ajan seviyesi ${plevel()}</span><span class="chip">Yapılar ${built()} / ${NV * 3}</span>`);
   root.innerHTML = `<div class="citywrap">
-    <div class="citybox"><canvas id="city" width="${CTW * T}" height="${CTH * T}" aria-label="Değer Şehri haritası: karakteri ok tuşlarıyla yürüt"></canvas>
-      <div class="citym" id="cm" hidden><div class="card" id="cmc"></div></div></div>
+    <div class="citymain">
+      <div class="citybox"><canvas id="city" width="${VWT * T}" height="${VHT * T}" aria-label="Değer Şehri haritası: karakteri ok tuşlarıyla yürüt"></canvas>
+        <div class="cityhint" id="chint" hidden></div>
+        <div class="placebar" id="pbar" hidden><span id="ptxt"></span><button type="button" class="btn sm ghost" id="pcancel">İptal (Esc)</button></div>
+        <div class="citym" id="cm" hidden><div class="card" id="cmc"></div></div></div>
+      <div class="buildbar" id="bbar" aria-label="Bina çubuğu"></div>
+    </div>
     <div class="cside"><div class="card">
-      <h3 style="margin:0 0 6px">Nasıl oynanır?</h3>
-      <p class="small" style="margin:0">Parlayan <b>soru sandıklarına</b> yürü: doğru cevap <b>+10 XP</b>. Bir arsanın <b>tabelasına</b> gidip XP ile o değerin yapısını kur ya da büyüt.</p>
+      <canvas id="mini" width="${WW * 4}" height="${WH * 4}" aria-label="Mini harita"></canvas>
+      <p class="small muted" style="margin:4px 0 8px;text-align:center"><span style="color:#ff4d5e">●</span> sen · <span style="color:#d68a3a">■</span> soru sandığı · renkli kareler yapılar</p>
       <div class="dpad"><button type="button" class="u" data-d="0,-1" aria-label="Yukarı">▲</button><button type="button" class="l" data-d="-1,0" aria-label="Sola">◀</button><button type="button" class="d" data-d="0,1" aria-label="Aşağı">▼</button><button type="button" class="r" data-d="1,0" aria-label="Sağa">▶</button></div>
-      <p class="small muted" style="margin:8px 0 10px">Ok tuşları, W A S D ya da haritaya dokun.</p>
-      <ul class="blist" id="blist"></ul>
-      <button type="button" class="btn green sm" id="leave" style="width:100%;margin-top:10px">Şehirden ayrıl ve kaydet</button>
+      <p class="small" style="margin:10px 0 0"><b>Nasıl oynanır?</b> Soru sandıklarına yürü: doğru cevap <b>+10 XP</b>. Alttaki çubuktan bir yapı seç, haritada istediğin yere koy. Yapıya tıklayıp büyütebilir ya da taşıyabilirsin.</p>
+      <button type="button" class="btn green sm" id="leave" style="width:100%;margin-top:12px">Şehirden ayrıl ve kaydet</button>
     </div></div></div>`;
-  const cv = $('#city'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  const cv = $('#city'), mini = $('#mini'), mg = mini.getContext('2d');
+  let g = cv.getContext('2d');
+  g.imageSmoothingEnabled = false;
   const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, gg = n >> 8 & 255, b = n & 255, m = c => Math.max(0, Math.min(255, Math.round(f > 0 ? c + (255 - c) * f : c * (1 + f)))); return `rgb(${m(r)},${m(gg)},${m(b)})`; };
   const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-  function blist() {
-    $('#blist').innerHTML = VALUES.map(v => { const l = C.lv[v.id]; return `<li><span class="vdot" style="background:${v.hex}"></span><b>${CITY_B[v.id]}</b><span class="lvl">${'■'.repeat(l)}${'□'.repeat(3 - l)}</span></li>`; }).join('');
-  }
-  // yapılar: gövde katları + değere özgü çatı süsü
-  function building(i, t) {
-    const v = VALUES[i], [px, py] = PLOTS[i], L = C.lv[v.id], x0 = px * T, yb = (py + 3) * T - 4, w = 3 * T;
-    if (!L) { // boş arsa: iskele ve tabela
-      g.strokeStyle = 'rgba(40,35,66,.35)'; g.setLineDash([5, 4]); g.lineWidth = 2; g.strokeRect(x0 + 6, py * T + 8, w - 12, 3 * T - 16); g.setLineDash([]);
-      g.fillStyle = 'rgba(40,35,66,.55)'; g.font = 'bold 22px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.fillText('?', x0 + w / 2, py * T + 56); return;
+  const miniBase = document.createElement('canvas'); miniBase.width = WW * 4; miniBase.height = WH * 4;
+  (() => { const b = miniBase.getContext('2d'), COL = { g: '#7fd36b', f: '#7fd36b', r: '#e2cb96', p: '#ead9ad', w: '#3aa0ff', b: '#a0703e', s: '#f2dfa5', t: '#2f8f40', k: '#9aa0a8', h: '#43a64f', l: '#e2cb96', u: '#8fd0ff', n: '#ead9ad' };
+    for (let y = 0; y < WH; y++) for (let x = 0; x < WW; x++) { b.fillStyle = COL[map[y][x]] || '#7fd36b'; b.fillRect(x * 4, y * 4, 4, 4); } })();
+
+  /* ---------- yerleştirme modu ---------- */
+  let place = null; // { kind: 'B'|'D', id/k, size, cost, move, gx, gy }
+  const canPlace = (gx, gy, size, ignoreId) => {
+    for (let y = gy; y < gy + size; y++) for (let x = gx; x < gx + size; x++) {
+      if (x < 1 || y < 1 || x >= WW - 1 || y >= WH - 1 || !'gfs'.includes(map[y][x])) return false;
+      const o = occ[y][x]; if (o && o !== 'B:' + ignoreId) return false;
+      if ((me.x === x && me.y === y) || npcs.some(p => p.x === x && p.y === y)) return false;
     }
-    const fh = 24, bw = w - 16, bx = x0 + 8, h = L * fh + 10, top = yb - h, col = v.hex;
-    rect(bx + 4, top + 4, bw, h, 'rgba(0,0,0,.18)');
-    rect(bx, top, bw, h, col); rect(bx, top, bw, 6, shade(col, .35)); rect(bx + bw - 8, top, 8, h, shade(col, -.25));
-    for (let f = 0; f < L; f++) for (let k = 0; k < 4; k++) rect(bx + 8 + k * 18, top + 12 + f * fh, 10, 10, f === L - 1 && (k + Math.floor(t)) % 5 === 0 ? '#fff6b0' : '#cfe8ff');
-    rect(bx + bw / 2 - 7, yb - 16, 14, 16, shade(col, -.45));
+    return true;
+  };
+  function startPlace(p) {
+    place = { ...p, gx: Math.max(1, me.x - 1), gy: Math.max(1, me.y - (p.size === 3 ? 4 : 2)) };
+    $('#ptxt').textContent = `${p.name}: haritada istediğin yere dokun${p.move ? ' (taşıma ücretsiz)' : ` (${p.cost} XP)`}. Yeşil = uygun.`;
+    $('#pbar').hidden = false; me.path = []; SFX.tick(); bar();
+  }
+  function endPlace() { place = null; $('#pbar').hidden = true; bar(); }
+  function doPlace() {
+    if (!place) return;
+    if (!canPlace(place.gx, place.gy, place.size, place.move ? place.id : null)) { SFX.no(); toast('Buraya konamaz: çim üzerinde boş bir yer seç.', 'no', 1500); return; }
+    if (!place.move && C.xp < place.cost) { SFX.no(); toast(`${place.cost - C.xp} XP daha lazım.`, 'no', 1500); return endPlace(); }
+    if (place.kind === 'B') {
+      if (place.move) { C.bl[place.id].x = place.gx; C.bl[place.id].y = place.gy; toast(`${CITY_B[place.id]} taşındı.`, 'ok', 1200); }
+      else { C.xp -= place.cost; C.bl[place.id] = { x: place.gx, y: place.gy, lv: 1 }; C.lv[place.id] = 1; SFX.win(); confetti(); toast(`${CITY_B[place.id]} kuruldu!`, 'ok', 1600); }
+    } else { C.xp -= place.cost; C.deco.push({ k: place.k, x: place.gx, y: place.gy }); SFX.ok(true); }
+    save(); rebuildOcc(); fillChests(); const keep = place.kind === 'D' && !place.move && C.xp >= place.cost; const p = place; endPlace(); H();
+    if (keep) startPlace(p); // süsler art arda konabilir
+  }
+  function upgrade(id) {
+    const b = C.bl[id], cost = CITY_COST[b.lv];
+    if (b.lv >= 3) return;
+    if (C.xp < cost) { SFX.no(); toast(`${cost - C.xp} XP daha lazım: soru sandıklarına git!`, 'no', 1600); return; }
+    C.xp -= cost; b.lv++; C.lv[id] = b.lv; save(); SFX.win(); confetti(); toast(`${CITY_B[id]} ${b.lv}. seviyeye büyüdü!`, 'ok', 1600); H(); bar();
+  }
+  // alttaki bina çubuğu
+  function bar() {
+    const bb = $('#bbar'); if (!bb) return;
+    bb.innerHTML = `<div class="bb-title"><b>Yapılar</b><span class="small muted">Bir yapı seç, haritada yerini göster.</span></div><div class="bb-row">${VALUES.map(v => {
+      const b = C.bl[v.id], L = b ? b.lv : 0, cost = CITY_COST[L], act = place && place.kind === 'B' && place.id === v.id;
+      return `<div class="bcard ${act ? 'act' : ''} ${b ? 'built' : ''}" style="--c:${v.hex}">
+        <button type="button" class="bc-main" data-b="${v.id}" title="${esc(v.def)}"><span class="bc-ic">${svg(v.icon)}</span><b>${CITY_B[v.id]}</b><small>${v.name}</small>
+        <span class="bc-st">${b ? `${'■'.repeat(L)}${'□'.repeat(3 - L)}` : `Kur · ${cost} XP`}</span></button>
+        ${b ? `<div class="bc-acts">${L < 3 ? `<button type="button" class="bc-up" data-up="${v.id}" ${C.xp < cost ? 'aria-disabled="true"' : ''}>▲ ${cost} XP</button>` : '<span class="bc-max">En üst</span>'}<button type="button" class="bc-mv" data-mv="${v.id}">↔ Taşı</button></div>` : ''}
+      </div>`; }).join('')}</div>
+      <div class="bb-title"><b>Süsler</b><span class="small muted">Şehrini güzelleştir.</span></div><div class="bb-row deco">${DECOS.map(d => `<button type="button" class="dcard ${place && place.kind === 'D' && place.k === d.k ? 'act' : ''}" data-d="${d.k}"><canvas width="32" height="32" data-k="${d.k}"></canvas><b>${d.name}</b><small>${d.cost} XP</small></button>`).join('')}</div>`;
+    bb.querySelectorAll('canvas[data-k]').forEach(c => { const cg = c.getContext('2d'); drawDecoIcon(cg, c.dataset.k); });
+    bb.querySelectorAll('[data-b]').forEach(el => el.onclick = () => {
+      const id = el.dataset.b, b = C.bl[id];
+      if (b) return openBuilding(id);
+      if (C.xp < CITY_COST[0]) { SFX.no(); toast(`${CITY_B[id]} için ${CITY_COST[0] - C.xp} XP daha lazım. Soru sandıklarına git!`, 'no', 1800); return; }
+      startPlace({ kind: 'B', id, size: 3, cost: CITY_COST[0], name: CITY_B[id] });
+    });
+    bb.querySelectorAll('[data-up]').forEach(el => el.onclick = () => upgrade(el.dataset.up));
+    bb.querySelectorAll('[data-mv]').forEach(el => el.onclick = () => startPlace({ kind: 'B', id: el.dataset.mv, size: 3, cost: 0, move: true, name: CITY_B[el.dataset.mv] }));
+    bb.querySelectorAll('[data-d]').forEach(el => el.onclick = () => {
+      const d = DECOS.find(x => x.k === el.dataset.d);
+      if (C.xp < d.cost) { SFX.no(); toast(`${d.name} için ${d.cost - C.xp} XP daha lazım.`, 'no', 1500); return; }
+      startPlace({ kind: 'D', k: d.k, size: 1, cost: d.cost, name: d.name });
+    });
+  }
+  function openBuilding(id) {
+    const v = VALUES[VI[id]], b = C.bl[id], L = b.lv, cost = CITY_COST[L];
+    modal(`<div class="qhead">${vtag(id)}<span class="qkind">TYMM ${v.code}</span></div>
+      <h3 style="margin:6px 0 4px">${CITY_B[id]}</h3><p class="small" style="margin:0 0 8px">${esc(v.def)}</p>
+      <p style="margin:0 0 12px">Seviye: <b>${L} / 3</b> ${'■'.repeat(L)}${'□'.repeat(3 - L)} · Sende <b>${C.xp} XP</b> var.</p>
+      <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">${L < 3 ? `<button type="button" class="btn" id="mup" ${C.xp < cost ? 'disabled' : ''}>Büyüt (${cost} XP)</button>` : '<b>En üst seviyede!</b>'}<button type="button" class="btn ghost" id="mmv">↔ Taşı</button><button type="button" class="btn ghost" id="mx">Kapat</button></p>`);
+    $('#mx').onclick = close; $('#mmv').onclick = () => { close(); startPlace({ kind: 'B', id, size: 3, cost: 0, move: true, name: CITY_B[id] }); };
+    const u = $('#mup'); if (u) u.onclick = () => { close(); upgrade(id); };
+    setTimeout(() => (u && !u.disabled ? u : $('#mx')).focus(), 30);
+  }
+
+  /* ---------- çizim ---------- */
+  function tile(k, x, y, t) {
+    const X = x * T, Y = y * T, n = hsh(x, y);
+    const grass = () => { rect(X, Y, T, T, n > .5 ? '#7ccf68' : '#76c962'); if (n > .7) { rect(X + 6 + n * 14, Y + 8, 2, 4, '#5fb54f'); rect(X + 18, Y + 20 - n * 6, 2, 4, '#5fb54f'); } if (n < .12) rect(X + 12, Y + 14, 6, 2, '#8fdc79'); };
+    switch (k) {
+      case 'w': { rect(X, Y, T, T, '#3d9be9'); const s = Math.sin(t * 2 + x * .9 + y * .6); rect(X + 4 + s * 3, Y + 8, 10, 2, '#7cc6ff'); rect(X + 16 - s * 3, Y + 20, 10, 2, '#7cc6ff'); if (map[y - 1] && map[y - 1][x] !== 'w' && map[y - 1][x] !== 'b') rect(X, Y, T, 3, '#bfe6ff'); break; }
+      case 'b': rect(X, Y, T, T, '#3d9be9'); rect(X, Y + 2, T, T - 4, '#a0703e'); for (let i = 0; i < 4; i++) rect(X + i * 8, Y + 2, 1, T - 4, '#7a4f2e'); rect(X, Y + 2, T, 3, '#5e3b20'); rect(X, Y + T - 5, T, 3, '#5e3b20'); break;
+      case 's': rect(X, Y, T, T, n > .5 ? '#f2dfa5' : '#ecd798'); if (n > .8) rect(X + 10, Y + 12, 3, 2, '#d9c07c'); break;
+      case 'r': rect(X, Y, T, T, '#d9c49a'); rect(X, Y, T, 1, '#cbb487'); if (n > .6) rect(X + 6 + n * 16, Y + 10 + n * 8, 3, 3, '#c4ad80'); if ((x + 1) % 4 === 0 && y === 13) rect(X + 10, Y + T - 2, 12, 2, '#fff8e0'); break;
+      case 'p': rect(X, Y, T, T, '#ead9ad'); if (n > .5) rect(X + 6, Y + 6 + n * 16, 4, 3, '#d8c48f'); break;
+      default: grass();
+    }
+    if (k === 'f') flower(X, Y, n, t, x);
+    if (k === 'k') { rect(X + 7, Y + 14, 18, 12, '#9aa0a8'); rect(X + 9, Y + 12, 14, 4, '#b8bec6'); rect(X + 20, Y + 16, 5, 10, '#7d838b'); }
+    if (k === 'h') { rect(X + 4, Y + 10, 24, 18, '#3e9e4a'); rect(X + 6, Y + 8, 20, 6, '#55b860'); rect(X + 9, Y + 14, 4, 4, '#2f8f40'); rect(X + 19, Y + 18, 4, 4, '#2f8f40'); if (n > .6) { rect(X + 12, Y + 11, 3, 3, '#ff6b8e'); rect(X + 21, Y + 13, 3, 3, '#ff6b8e'); } }
+    if (k === 'n') bench(X, Y);
+  }
+  const flower = (X, Y, n, t, x) => { const c = ['#ffd54a', '#ff8fb8', '#ffffff', '#c39bff'][Math.floor(n * 4)]; for (let i = 0; i < 3; i++) { const fx = X + 6 + i * 9, fy = Y + 12 + (i % 2) * 8 + Math.sin(t * 2 + i + x) * 1; rect(fx + 1, fy + 3, 2, 6, '#3f8f35'); rect(fx - 1, fy, 6, 4, c); rect(fx + 1, fy + 1, 2, 2, '#ffd54a'); } };
+  const bench = (X, Y) => { rect(X + 4, Y + 16, 24, 5, '#a0703e'); rect(X + 4, Y + 12, 24, 3, '#8a5a32'); rect(X + 6, Y + 21, 3, 7, '#5e3b20'); rect(X + 23, Y + 21, 3, 7, '#5e3b20'); };
+  function tree(X, Y, n, t, x) {
+    const c1 = n > .5 ? '#2f9e44' : '#37a94c', c2 = n > .5 ? '#43b85a' : '#4cc463', c3 = '#26853a', sw = Math.sin(t * 1.2 + x) * 1.2;
+    rect(X + 5, Y + 26, 22, 5, 'rgba(0,0,0,.18)'); rect(X + 13, Y + 16, 6, 14, '#7a4f2e'); rect(X + 13, Y + 16, 2, 14, '#8f6038');
+    rect(X + 2 + sw, Y - 6, 28, 22, c1); rect(X + 6 + sw, Y - 12, 20, 8, c1); rect(X + 2 + sw, Y - 6, 28, 5, c2); rect(X + 6 + sw, Y - 12, 20, 3, c2); rect(X + 6 + sw, Y + 4, 6, 6, c3); rect(X + 20 + sw, Y - 2, 6, 6, c3);
+    if (n > .85) { rect(X + 10 + sw, Y - 2, 3, 3, '#ff4d5e'); rect(X + 21 + sw, Y + 6, 3, 3, '#ff4d5e'); }
+  }
+  function lamp(X, Y, night) {
+    rect(X + 14, Y - 4, 4, 32, '#4a4f5a'); rect(X + 10, Y - 10, 12, 8, '#2f3540'); rect(X + 12, Y - 8, 8, 4, night > .08 ? '#fff3a0' : '#cfd7e0');
+    if (night > .08) { g.fillStyle = `rgba(255,236,150,${night * 1.6})`; g.beginPath(); g.arc(X + 16, Y + 6, 34, 0, 7); g.fill(); }
+  }
+  function miniFountain(X, Y, t) { rect(X + 3, Y + 12, 26, 16, '#9aa0a8'); rect(X + 5, Y + 14, 22, 12, '#3d9be9'); rect(X + 14, Y + 8, 4, 10, '#b8bec6'); for (let i = 0; i < 3; i++) { const h = 6 + Math.sin(t * 3 + i * 2) * 3; rect(X + 12 + i * 3, Y + 8 - h, 2, h, 'rgba(190,230,255,.95)'); } }
+  function drawDecoIcon(cg, k) { const og = g; g = cg; g.imageSmoothingEnabled = false; rect(0, 0, 32, 32, '#7ccf68'); if (k === 't') { g.save(); g.translate(0, 8); g.scale(1, .8); tree(0, 0, .3, 0, 0); g.restore(); } else if (k === 'f') flower(0, -2, .1, 0, 0); else if (k === 'l') { g.save(); g.translate(0, 10); lamp(0, 0, 0); g.restore(); } else if (k === 'n') bench(0, -2); else if (k === 'c') miniFountain(0, 0, 0); g = og; }
+  function tall(k, x, y, t, night) {
+    const X = x * T, Y = y * T, n = hsh(x, y);
+    if (k === 't') tree(X, Y, n, t, x);
+    if (k === 'l') lamp(X, Y, night);
+    if (k === 'u' && map[y][x - 1] !== 'u' && map[y - 1][x] !== 'u') {
+      rect(X + 2, Y + 6, 60, 52, '#9aa0a8'); rect(X + 6, Y + 10, 52, 44, '#3d9be9'); rect(X + 26, Y + 22, 12, 20, '#b8bec6');
+      for (let i = 0; i < 6; i++) { const a = t * 3 + i, h = 10 + Math.sin(a) * 4; rect(X + 30 + Math.cos(i) * 8, Y + 22 - h, 3, h, 'rgba(190,230,255,.9)'); }
+      rect(X + 10 + Math.sin(t) * 8, Y + 44, 8, 2, '#bfe6ff');
+    }
+  }
+  function decoDraw(d, t, night) { const X = d.x * T, Y = d.y * T; if (d.k === 't') tree(X, Y, hsh(d.x, d.y), t, d.x); else if (d.k === 'f') flower(X, Y, hsh(d.x, d.y), t, d.x); else if (d.k === 'l') lamp(X, Y, night); else if (d.k === 'n') bench(X, Y); else if (d.k === 'c') miniFountain(X, Y, t); }
+  function building(id, b, t, ghost) {
+    const v = VALUES[VI[id]], L = ghost ? Math.max(1, b.lv) : b.lv, x0 = b.x * T, w = 3 * T, yb = (b.y + 3) * T - 4;
+    rect(x0 + 2, b.y * T + 2, w - 4, 3 * T - 4, '#c9a77a'); rect(x0 + 4, b.y * T + 4, w - 8, 3 * T - 8, '#d4b689');
+    const fh = 22, bw = w - 18, bx = x0 + 9, h = L * fh + 12, top = yb - h, col = v.hex;
+    rect(x0 + 4, yb - 2, w - 8, 6, '#9aa0a8'); rect(x0 + 4, yb - 2, w - 8, 2, '#b8bec6');
+    rect(bx + 6, top + 6, bw, h, 'rgba(0,0,0,.2)');
+    rect(bx, top, bw, h, col); rect(bx, top, bw, 5, shade(col, .4)); rect(bx + bw - 9, top + 5, 9, h - 5, shade(col, -.22)); rect(bx, top + 5, 3, h - 5, shade(col, .15));
+    for (let f = 0; f < L; f++) { rect(bx, top + 10 + f * fh + fh - 4, bw, 2, shade(col, -.12)); for (let k = 0; k < 4; k++) { const lit = (k + f + Math.floor(t / 2)) % 4 === 0; rect(bx + 7 + k * 17, top + 11 + f * fh, 10, 11, '#2a3550'); rect(bx + 8 + k * 17, top + 12 + f * fh, 8, 9, lit ? '#fff1a0' : '#bfe0ff'); rect(bx + 8 + k * 17, top + 12 + f * fh, 8, 3, lit ? '#fff8cc' : '#e0f1ff'); } }
+    rect(bx + bw / 2 - 8, yb - 18, 16, 18, shade(col, -.45)); rect(bx + bw / 2 - 6, yb - 16, 12, 16, shade(col, -.3)); rect(bx + bw / 2 + 2, yb - 9, 2, 2, '#ffd54a');
+    rect(x0 + 4, yb - 10, 8, 8, '#3e9e4a'); rect(x0 + w - 12, yb - 10, 8, 8, '#3e9e4a'); rect(x0 + 6, yb - 12, 4, 3, '#ff8fb8'); rect(x0 + w - 10, yb - 12, 4, 3, '#ffd54a');
     const cx = bx + bw / 2, ty = top;
     g.lineWidth = 2; g.strokeStyle = '#282342';
-    switch (v.id) {
-      case 'sorumluluk': rect(cx - 10, ty - 30, 20, 30, shade(col, .15)); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, ty - 17, 7, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(cx, ty - 17); g.lineTo(cx, ty - 22); g.moveTo(cx, ty - 17); g.lineTo(cx + 4 * Math.cos(t), ty - 17 + 4 * Math.sin(t)); g.stroke(); rect(cx - 13, ty - 34, 26, 5, shade(col, -.3)); break;
-      case 'saygi': rect(cx - 2, ty - 30, 4, 30, '#8b959c'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx + 14, ty - 30, 13, 8, 0, 0, 7); g.fill(); g.stroke(); rect(cx + 6, ty - 31, 16, 2, col); for (let k = 0; k < 2; k++) { g.beginPath(); g.arc(cx, ty - 30, 6 + k * 6 + (t * 4 % 6), -2.4, -.7); g.stroke(); } break;
-      case 'mahremiyet': g.fillStyle = shade(col, .2); g.beginPath(); g.moveTo(cx, ty - 30); g.lineTo(cx + 13, ty - 25); g.lineTo(cx + 11, ty - 8); g.lineTo(cx, ty - 2); g.lineTo(cx - 11, ty - 8); g.lineTo(cx - 13, ty - 25); g.closePath(); g.fill(); g.stroke(); rect(cx - 5, ty - 18, 10, 8, '#fff'); g.beginPath(); g.arc(cx, ty - 19, 4, Math.PI, 0); g.stroke(); break;
-      case 'durustluk': g.fillStyle = shade(col, .2); g.beginPath(); g.moveTo(bx - 2, ty); g.lineTo(cx, ty - 22); g.lineTo(bx + bw + 2, ty); g.closePath(); g.fill(); g.stroke(); rect(cx - 9, ty - 13, 8, 10, '#fff'); rect(cx + 1, ty - 13, 8, 10, '#fff'); rect(cx - 1, ty - 13, 2, 10, '#282342'); break;
-      case 'yardim': g.fillStyle = '#ff6b8e'; g.beginPath(); g.moveTo(cx, ty - 4); g.bezierCurveTo(cx - 18, ty - 16, cx - 8, ty - 30, cx, ty - 20); g.bezierCurveTo(cx + 8, ty - 30, cx + 18, ty - 16, cx, ty - 4); g.fill(); g.stroke(); break;
-      case 'adalet': g.fillStyle = shade(col, .25); g.beginPath(); g.moveTo(bx - 2, ty); g.lineTo(cx, ty - 18); g.lineTo(bx + bw + 2, ty); g.closePath(); g.fill(); g.stroke(); rect(cx - 1, ty - 36, 2, 18, '#282342'); rect(cx - 14, ty - 34, 28, 2, '#282342'); g.fillStyle = '#ffd54a'; [[-12, Math.sin(t) * 2], [12, -Math.sin(t) * 2]].forEach(([dx, dy]) => { g.beginPath(); g.arc(cx + dx, ty - 28 + dy, 5, 0, Math.PI); g.fill(); g.stroke(); }); break;
-      case 'duyarlilik': rect(cx - 6, ty - 34, 12, 34, shade(col, .15)); g.fillStyle = shade(col, -.2); g.beginPath(); g.arc(cx, ty - 34, 10, Math.PI, 0); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, ty - 20, 6, 4, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#282342'; g.beginPath(); g.arc(cx + Math.sin(t) * 2, ty - 20, 2, 0, 7); g.fill(); break;
+    switch (id) {
+      case 'sorumluluk': rect(cx - 11, ty - 34, 22, 34, shade(col, .15)); rect(cx + 6, ty - 34, 5, 34, shade(col, -.2)); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx - 1, ty - 19, 8, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(cx - 1, ty - 19); g.lineTo(cx - 1, ty - 25); g.moveTo(cx - 1, ty - 19); g.lineTo(cx - 1 + 5 * Math.cos(t), ty - 19 + 5 * Math.sin(t)); g.stroke(); g.fillStyle = shade(col, -.35); g.beginPath(); g.moveTo(cx - 15, ty - 34); g.lineTo(cx, ty - 48); g.lineTo(cx + 15, ty - 34); g.closePath(); g.fill(); g.stroke(); break;
+      case 'saygi': rect(cx - 2, ty - 34, 4, 34, '#8b959c'); rect(cx - 8, ty - 6, 16, 6, '#6b7480'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx + 16, ty - 34, 14, 9, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(cx + 6, ty - 27); g.lineTo(cx + 2, ty - 21); g.lineTo(cx + 11, ty - 26); g.fill(); rect(cx + 9, ty - 36, 14, 2, col); rect(cx + 9, ty - 32, 10, 2, col); for (let k = 0; k < 3; k++) { g.globalAlpha = 1 - ((t * .8 + k / 3) % 1); g.beginPath(); g.arc(cx, ty - 34, 6 + ((t * 8 + k * 6) % 18), -2.5, -.6); g.stroke(); } g.globalAlpha = ghost ? .55 : 1; break;
+      case 'mahremiyet': g.fillStyle = shade(col, .25); g.beginPath(); g.moveTo(cx, ty - 34); g.lineTo(cx + 15, ty - 28); g.lineTo(cx + 13, ty - 10); g.lineTo(cx, ty - 2); g.lineTo(cx - 13, ty - 10); g.lineTo(cx - 15, ty - 28); g.closePath(); g.fill(); g.stroke(); rect(cx - 6, ty - 20, 12, 9, '#fff'); g.beginPath(); g.arc(cx, ty - 21, 4, Math.PI, 0); g.stroke(); rect(cx - 1, ty - 17, 2, 3, '#282342'); break;
+      case 'durustluk': g.fillStyle = shade(col, .25); g.beginPath(); g.moveTo(bx - 4, ty); g.lineTo(cx, ty - 24); g.lineTo(bx + bw + 4, ty); g.closePath(); g.fill(); g.stroke(); for (let k = 0; k < 4; k++) rect(bx + 6 + k * 19, ty + 4, 5, h - 8, shade(col, .35)); rect(cx - 10, ty - 15, 9, 11, '#fff'); rect(cx + 1, ty - 15, 9, 11, '#fff'); rect(cx - 1, ty - 15, 2, 11, '#282342'); break;
+      case 'yardim': { const bb = Math.sin(t * 3) * 1.5; g.fillStyle = '#ff6b8e'; g.beginPath(); g.moveTo(cx, ty - 4 + bb); g.bezierCurveTo(cx - 20, ty - 18 + bb, cx - 9, ty - 34 + bb, cx, ty - 23 + bb); g.bezierCurveTo(cx + 9, ty - 34 + bb, cx + 20, ty - 18 + bb, cx, ty - 4 + bb); g.fill(); g.stroke(); rect(cx - 6, ty - 24 + bb, 3, 3, '#ffd0dc'); break; }
+      case 'adalet': g.fillStyle = shade(col, .25); g.beginPath(); g.moveTo(bx - 4, ty); g.lineTo(cx, ty - 20); g.lineTo(bx + bw + 4, ty); g.closePath(); g.fill(); g.stroke(); for (let k = 0; k < 4; k++) rect(bx + 6 + k * 19, ty + 4, 5, h - 8, shade(col, .35)); rect(cx - 1, ty - 42, 2, 22, '#282342'); rect(cx - 16, ty - 40, 32, 2, '#282342'); g.fillStyle = '#ffd54a'; [[-14, Math.sin(t) * 2], [14, -Math.sin(t) * 2]].forEach(([dx, dy]) => { g.beginPath(); g.arc(cx + dx, ty - 31 + dy, 6, 0, Math.PI); g.fill(); g.stroke(); }); break;
+      case 'duyarlilik': rect(cx - 7, ty - 40, 14, 40, shade(col, .15)); rect(cx + 2, ty - 40, 5, 40, shade(col, -.2)); g.fillStyle = shade(col, -.25); g.beginPath(); g.arc(cx, ty - 40, 11, Math.PI, 0); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, ty - 24, 7, 5, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#282342'; g.beginPath(); g.arc(cx + Math.sin(t) * 2.5, ty - 24, 2.4, 0, 7); g.fill(); break;
     }
-    rect(cx - 1, ty - (v.id === 'adalet' ? 44 : 44), 2, 8, '#282342'); rect(cx + 1, ty - 44, 10, 6, '#ffd54a');
+    const fy = ty - (['sorumluluk', 'adalet'].includes(id) ? 58 : id === 'duyarlilik' ? 62 : 50), fx = bx + 6;
+    rect(fx, fy, 2, 20, '#282342'); g.fillStyle = col; g.beginPath(); g.moveTo(fx + 2, fy); for (let k = 0; k <= 12; k += 3) g.lineTo(fx + 2 + k, fy + Math.sin(t * 4 + k / 3) * 1.5); g.lineTo(fx + 14, fy + 8 + Math.sin(t * 4 + 4) * 1.5); g.lineTo(fx + 2, fy + 8); g.closePath(); g.fill(); g.stroke();
+    if (L === 3 && !ghost) for (let k = 0; k < 4; k++) { const a = t * 2 + k * 1.6, sx = cx + Math.cos(a) * 34, sy = ty - 10 + Math.sin(a * 1.3) * 14; rect(sx - 1, sy - 4, 2, 8, '#fff6b0'); rect(sx - 4, sy - 1, 8, 2, '#fff6b0'); }
   }
-  // özgün blok karakter: kare kafa, saç, tişört, pantolon; yürürken bacaklar oynar
-  function hero(t) {
-    const x = me.fx * T, y = me.fy * T, sw = Math.sin(me.step * Math.PI) * 4, side = me.dir === 'l' || me.dir === 'r';
-    rect(x + 8, y + 28, 16, 3, 'rgba(0,0,0,.22)');
+  function person(p, shirt, isMe) {
+    const x = p.fx * T, y = p.fy * T, sw = Math.sin(p.step * Math.PI) * 4, side = p.dir === 'l' || p.dir === 'r', hair = isMe ? '#5a3b23' : '#2b2b33';
+    rect(x + 7, y + 28, 18, 4, 'rgba(0,0,0,.22)');
     rect(x + 10, y + 21, 5, 8 + (side ? sw * .3 : 0), '#3b4a8f'); rect(x + 17, y + 21, 5, 8 - (side ? sw * .3 : 0), '#3b4a8f');
     rect(x + 10, y + 28 + sw * .2, 5, 3, '#4a3426'); rect(x + 17, y + 28 - sw * .2, 5, 3, '#4a3426');
-    rect(x + 8, y + 12, 16, 10, '#ff5f9e'); rect(x + 8, y + 12, 16, 2, '#ff8fb8');
-    rect(x + 5, y + 12 + sw * .3, 4, 9, '#ff5f9e'); rect(x + 23, y + 12 - sw * .3, 4, 9, '#ff5f9e');
+    rect(x + 8, y + 12, 16, 10, shirt); rect(x + 8, y + 12, 16, 2, shade(shirt, .35)); rect(x + 21, y + 14, 3, 8, shade(shirt, -.2));
+    rect(x + 5, y + 12 + sw * .3, 4, 9, shirt); rect(x + 23, y + 12 - sw * .3, 4, 9, shirt);
     rect(x + 5, y + 20 + sw * .3, 4, 3, '#e8b48a'); rect(x + 23, y + 20 - sw * .3, 4, 3, '#e8b48a');
-    rect(x + 9, y + 1, 14, 12, '#e8b48a'); rect(x + 9, y + 1, 14, 4, '#5a3b23');
-    if (me.dir === 'u') rect(x + 9, y + 1, 14, 10, '#5a3b23');
-    else if (me.dir === 'l') { rect(x + 9, y + 5, 4, 3, '#5a3b23'); rect(x + 13, y + 7, 2, 2, '#282342'); }
-    else if (me.dir === 'r') { rect(x + 19, y + 5, 4, 3, '#5a3b23'); rect(x + 17, y + 7, 2, 2, '#282342'); }
+    rect(x + 9, y + 1, 14, 12, '#e8b48a'); rect(x + 20, y + 3, 3, 10, '#d9a27a'); rect(x + 9, y + 1, 14, 4, hair);
+    if (p.dir === 'u') rect(x + 9, y + 1, 14, 10, hair);
+    else if (p.dir === 'l') { rect(x + 9, y + 5, 4, 3, hair); rect(x + 12, y + 7, 2, 2, '#282342'); }
+    else if (p.dir === 'r') { rect(x + 19, y + 5, 4, 3, hair); rect(x + 18, y + 7, 2, 2, '#282342'); }
     else { rect(x + 12, y + 7, 2, 2, '#282342'); rect(x + 18, y + 7, 2, 2, '#282342'); rect(x + 14, y + 10, 4, 1, '#b5655a'); }
-    rect(x + 11, y - 4, 10, 3, '#ffd54a'); rect(x + 15, y - 7, 2, 3, '#ffd54a'); // küçük pusula rozeti (şapka süsü)
+    if (isMe) { rect(x + 10, y - 5, 12, 4, '#ffd54a'); rect(x + 10, y - 5, 12, 1, '#fff1a0'); rect(x + 15, y - 9, 2, 4, '#ff5f9e'); }
   }
+  function bubble(p, text) {
+    g.font = 'bold 11px Comic Sans MS, sans-serif'; const w = g.measureText(text).width + 14, x = p.fx * T + 16 - w / 2, y = p.fy * T - 26;
+    g.fillStyle = '#fff'; g.strokeStyle = '#282342'; g.lineWidth = 2; g.beginPath(); g.rect(x, y, w, 18); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x + w / 2 - 4, y + 18); g.lineTo(x + w / 2, y + 24); g.lineTo(x + w / 2 + 4, y + 18); g.fill(); g.stroke();
+    g.fillStyle = '#282342'; g.textAlign = 'center'; g.fillText(text, x + w / 2, y + 13);
+  }
+  const cam = { x: me.fx * T - VWT * T / 2, y: me.fy * T - VHT * T / 2 };
+  const clouds = [0, 1, 2, 3].map(() => ({ x: Math.random() * WW * T, y: Math.random() * WH * T, s: 50 + Math.random() * 40, v: 8 + Math.random() * 8 }));
   function draw(t) {
-    for (let y = 0; y < CTH; y++) for (let x = 0; x < CTW; x++) {
-      const k = map[y][x], X = x * T, Y = y * T;
-      if (k === 2) { rect(X, Y, T, T, '#3aa0ff'); rect(X + ((t * 8 + y * 5) % T), Y + 10, 8, 2, '#8fd0ff'); continue; }
-      rect(X, Y, T, T, (x + y) % 2 ? '#7fd36b' : '#76cb62');
-      if (k === 1) { rect(X, Y, T, T, (x + y) % 2 ? '#e8d3a2' : '#e2cb96'); rect(X + 4, Y + 6, 3, 3, '#cdb37e'); }
-      if (k === 0 && (x * 3 + y) % 5 === 0) rect(X + 10, Y + 14, 3, 3, '#5fb54f');
-      if (k === 4) { rect(X + 12, Y + 14, 2, 8, '#3f8f35'); rect(X + 9, Y + 9, 8, 6, (x + y) % 2 ? '#ffd54a' : '#ff8fb8'); rect(X + 12, Y + 11, 2, 2, '#fff'); }
-      if (k === 5) { rect(X, Y, T, T, '#c9a77a'); rect(X + 2, Y + 2, T - 4, T - 4, '#d4b689'); }
-      if (k === 3) { rect(X + 13, Y + 18, 6, 12, '#7a4f2e'); rect(X + 4, Y + 2, 24, 18, '#2f9e44'); rect(X + 4, Y + 2, 24, 4, '#43b85a'); rect(X + 8, Y + 8, 4, 4, '#2a8a3c'); }
-      if (k === 6) { const i = plotAt(x, y), v = VALUES[i]; rect(X + 14, Y + 14, 4, 16, '#7a4f2e'); rect(X + 3, Y + 4, 26, 14, '#fff8e1'); rect(X + 3, Y + 4, 26, 3, v.hex); g.strokeStyle = '#282342'; g.lineWidth = 2; g.strokeRect(X + 3, Y + 4, 26, 14); g.fillStyle = '#282342'; g.font = 'bold 9px Arial'; g.textAlign = 'center'; g.fillText(v.code, X + 16, Y + 15); }
+    const night = Math.max(0, Math.sin(t / 40) - .55) * .45;
+    const fx = place ? place.gx + place.size / 2 - .5 : me.fx, fy = place ? place.gy + place.size / 2 - .5 : me.fy;
+    const tx = fx * T - VWT * T / 2 + 16, ty = fy * T - VHT * T / 2 + 16;
+    cam.x += (Math.max(0, Math.min(WW * T - VWT * T, tx)) - cam.x) * (place ? .08 : .15); cam.y += (Math.max(0, Math.min(WH * T - VHT * T, ty)) - cam.y) * (place ? .08 : .15);
+    g.save(); g.translate(-Math.round(cam.x), -Math.round(cam.y));
+    const x0 = Math.max(0, Math.floor(cam.x / T) - 1), y0 = Math.max(0, Math.floor(cam.y / T) - 1), x1 = Math.min(WW - 1, x0 + VWT + 2), y1 = Math.min(WH - 1, y0 + VHT + 3);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) tile(map[y][x], x, y, t);
+    if (place) { // izgara: konabilecek yerler hafifçe belirginleşir
+      g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1;
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (buildable(x, y)) g.strokeRect(x * T + .5, y * T + .5, T - 1, T - 1);
     }
-    PLOTS.forEach((_, i) => building(i, t));
-    chests.forEach(c => { const b = Math.sin(t * 3 + c.t) * 2, X = c.x * T, Y = c.y * T + b; rect(X + 6, Y + 24 - b, 20, 4, 'rgba(0,0,0,.18)'); rect(X + 6, Y + 10, 20, 14, '#b8732e'); rect(X + 6, Y + 10, 20, 5, '#d68a3a'); rect(X + 6, Y + 15, 20, 2, '#7a4f2e'); rect(X + 14, Y + 14, 4, 5, '#ffd54a'); g.fillStyle = 'rgba(255,240,150,' + (.35 + .25 * Math.sin(t * 4 + c.t)) + ')'; g.beginPath(); g.arc(X + 16, Y + 14, 15, 0, 7); g.fill(); g.fillStyle = '#282342'; g.font = 'bold 12px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.fillText('?', X + 16, Y + 8); });
-    hero(t);
+    chests.forEach(c => { if (c.x < x0 || c.x > x1 || c.y < y0 || c.y > y1) return; const b = Math.sin(t * 3 + c.t) * 2, X = c.x * T, Y = c.y * T + b;
+      g.fillStyle = `rgba(255,236,140,${.3 + .2 * Math.sin(t * 4 + c.t)})`; g.beginPath(); g.arc(X + 16, Y + 16, 17, 0, 7); g.fill();
+      rect(X + 5, Y + 26 - b, 22, 4, 'rgba(0,0,0,.2)'); rect(X + 5, Y + 11, 22, 15, '#a8642a'); rect(X + 5, Y + 11, 22, 6, '#d68a3a'); rect(X + 5, Y + 17, 22, 2, '#6e4220'); rect(X + 5, Y + 11, 2, 15, '#ffd54a'); rect(X + 25, Y + 11, 2, 15, '#ffd54a'); rect(X + 13, Y + 15, 6, 6, '#ffd54a'); rect(X + 15, Y + 17, 2, 2, '#6e4220');
+      g.fillStyle = '#fff'; g.strokeStyle = '#282342'; g.lineWidth = 2; g.font = 'bold 13px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.strokeText('?', X + 16, Y + 6); g.fillText('?', X + 16, Y + 6); });
+    // derinlik sırası: her satırda yer süsleri, uzun süsler, yapılar (alt kenarı bu satırda olan) ve karakterler
+    const actors = [...npcs.map(p => ({ p, me: false })), { p: me, me: true }];
+    const blds = Object.entries(C.bl).filter(([id, b]) => !(place && place.move && place.id === id));
+    for (let y = y0; y <= y1 + 3; y++) {
+      if (y <= y1) for (let x = x0; x <= x1; x++) if ('tlu'.includes(map[y][x])) tall(map[y][x], x, y, t, night);
+      C.deco.forEach(d => { if (d.y === y && d.x >= x0 && d.x <= x1) decoDraw(d, t, night); });
+      blds.forEach(([id, b]) => { if (b.y + 2 === y && b.x + 3 >= x0 && b.x <= x1) building(id, b, t); });
+      actors.filter(a => Math.round(a.p.fy) === y).forEach(a => person(a.p, a.me ? '#ff5f9e' : a.p.col, a.me));
+    }
+    npcs.forEach(p => { if (p.sayT > 0) bubble(p, p.say); });
+    if (place) { // önizleme
+      const ok = canPlace(place.gx, place.gy, place.size, place.move ? place.id : null) && (place.move || C.xp >= place.cost);
+      g.globalAlpha = .55;
+      if (place.kind === 'B') building(place.id, { x: place.gx, y: place.gy, lv: place.move ? C.bl[place.id].lv : 1 }, t, true); else decoDraw({ k: place.k, x: place.gx, y: place.gy }, t, 0);
+      g.globalAlpha = 1;
+      g.fillStyle = ok ? 'rgba(34,179,107,.28)' : 'rgba(255,77,94,.32)'; g.fillRect(place.gx * T, place.gy * T, place.size * T, place.size * T);
+      g.strokeStyle = ok ? '#22b36b' : '#ff4d5e'; g.lineWidth = 3; g.setLineDash([8, 5]); g.strokeRect(place.gx * T + 1.5, place.gy * T + 1.5, place.size * T - 3, place.size * T - 3); g.setLineDash([]);
+    }
+    floats.forEach(f => { g.globalAlpha = Math.max(0, 1 - f.a); g.font = 'bold 18px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#282342'; g.strokeText(f.t, f.x, f.y - f.a * 40); g.fillStyle = '#ffd54a'; g.fillText(f.t, f.x, f.y - f.a * 40); g.globalAlpha = 1; });
+    clouds.forEach(c => { g.fillStyle = 'rgba(30,20,60,.07)'; g.beginPath(); g.ellipse(c.x, c.y, c.s, c.s * .55, 0, 0, 7); g.ellipse(c.x + c.s * .6, c.y + 6, c.s * .7, c.s * .4, 0, 0, 7); g.fill(); });
+    g.restore();
+    if (night > 0) { g.fillStyle = `rgba(40,20,90,${night})`; g.fillRect(0, 0, cv.width, cv.height); }
+    // haritanın üstünde XP göstergesi
+    const xpTxt = `${C.xp} XP`; g.font = 'bold 20px Comic Sans MS, sans-serif'; const xw = g.measureText(xpTxt).width;
+    g.fillStyle = '#ffd54a'; g.strokeStyle = '#282342'; g.lineWidth = 3; g.beginPath(); g.rect(10, 10, xw + 50, 34); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 5 : 11; g.lineTo(28 + Math.cos(a) * r, 27 + Math.sin(a) * r); } g.closePath(); g.fill(); g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#282342'; g.textAlign = 'left'; g.fillText(xpTxt, 44, 34);
+    g.font = 'bold 13px Comic Sans MS, sans-serif'; const lt = `Ajan seviyesi ${plevel()}`, lw = g.measureText(lt).width;
+    g.fillStyle = '#fff'; g.beginPath(); g.rect(10, 48, lw + 16, 22); g.fill(); g.lineWidth = 2.5; g.stroke(); g.fillStyle = '#282342'; g.fillText(lt, 18, 64);
+    // mini harita
+    mg.drawImage(miniBase, 0, 0);
+    C.deco.forEach(d => { mg.fillStyle = d.k === 't' ? '#2f8f40' : '#ffd54a'; mg.fillRect(d.x * 4, d.y * 4, 4, 4); });
+    Object.entries(C.bl).forEach(([id, b]) => { mg.fillStyle = VALUES[VI[id]].hex; mg.fillRect(b.x * 4, b.y * 4, 12, 12); mg.strokeStyle = '#282342'; mg.lineWidth = 1; mg.strokeRect(b.x * 4 + .5, b.y * 4 + .5, 11, 11); });
+    chests.forEach(c => { mg.fillStyle = '#d68a3a'; mg.fillRect(c.x * 4, c.y * 4, 4, 4); });
+    if (place) { mg.strokeStyle = '#22b36b'; mg.lineWidth = 1.5; mg.strokeRect(place.gx * 4, place.gy * 4, place.size * 4, place.size * 4); }
+    mg.strokeStyle = 'rgba(255,255,255,.9)'; mg.lineWidth = 1.5; mg.strokeRect(cam.x / T * 4, cam.y / T * 4, VWT * 4, VHT * 4);
+    mg.fillStyle = '#ff4d5e'; mg.beginPath(); mg.arc(me.fx * 4 + 2, me.fy * 4 + 2, 3 + Math.sin(t * 6) * .8, 0, 7); mg.fill(); mg.strokeStyle = '#fff'; mg.stroke();
   }
-  // hareket: kare kare kayar; ok tuşu basılı tutulursa yürümeye devam eder
+  /* ---------- hareket ve etkileşim ---------- */
   const keys = {};
-  function tryStep(dx, dy) {
-    me.dir = dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd';
-    const nx = me.x + dx, ny = me.y + dy;
-    if (solid(nx, ny)) return false;
-    me.x = nx; me.y = ny; return true;
+  function tryStep(p, dx, dy) { p.dir = dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd'; const nx = p.x + dx, ny = p.y + dy; if (solid(nx, ny)) return false; if (p !== me && nx === me.x && ny === me.y) return false; p.x = nx; p.y = ny; return true; }
+  function hint() {
+    const near = Object.entries(C.bl).find(([id, b]) => me.x >= b.x - 1 && me.x <= b.x + 3 && me.y >= b.y - 1 && me.y <= b.y + 3), el = $('#chint');
+    if (near && !place) { el.textContent = `${CITY_B[near[0]]} · Seviye ${near[1].lv}: büyütmek için yapıya dokun`; el.hidden = false; } else el.hidden = true;
   }
   function arrive() {
+    hint();
     const ci = chests.findIndex(c => c.x === me.x && c.y === me.y);
     if (ci >= 0) { chests.splice(ci, 1); me.path = []; return question(); }
-    const pi = plotAt(me.x, me.y); if (pi >= 0) { me.path = []; return plot(pi); }
   }
   function modal(html) { $('#cmc').innerHTML = html; $('#cm').hidden = false; busy = true; }
-  function close() { $('#cm').hidden = true; busy = false; while (chests.length < 4) { const f = free(); if (!f) break; chests.push(f); } H(); blist(); }
+  function close() { $('#cm').hidden = true; busy = false; fillChests(); H(); bar(); }
   function question() {
     const q = nextQ(); modal('<div id="cq"></div>');
     askQ($('#cq'), q, ok => {
       sess.q++; C.q++; sess.items.push({ v: q.v, ok, t: (q.q || 'Eşleştirme: ' + VALUES[VI[q.v]].name).slice(0, 90) });
-      if (ok) { sess.c++; C.c++; C.xp += 10; C.earned += 10; toast('+10 XP', 'ok', 900); }
+      if (ok) { sess.c++; C.c++; C.xp += 10; C.earned += 10; floats.push({ t: '+10 XP', x: me.fx * T + 16, y: me.fy * T, a: 0 }); }
       save(); close();
     }, 'Haritaya dön ▶');
   }
-  function plot(i) {
-    const v = VALUES[i], L = C.lv[v.id], cost = CITY_COST[L];
-    modal(`<div class="qhead">${vtag(v.id)}<span class="qkind">TYMM ${v.code}</span></div>
-      <h3 style="margin:6px 0 4px">${CITY_B[v.id]}</h3>
-      <p class="small" style="margin:0 0 8px">${esc(v.def)}</p>
-      <p style="margin:0 0 12px">Seviye: <b>${L} / 3</b> ${'■'.repeat(L)}${'□'.repeat(3 - L)}</p>
-      ${L >= 3 ? '<p><b>Bu yapı en üst seviyede!</b></p>' : `<p style="margin:0 0 12px">${L ? 'Büyütmek' : 'Kurmak'} için <b>${cost} XP</b> gerekiyor. Sende <b>${C.xp} XP</b> var.</p>`}
-      <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">${L < 3 ? `<button type="button" class="btn" id="bld" ${C.xp < cost ? 'disabled' : ''}>${L ? 'Büyüt' : 'Kur'} (${cost} XP)</button>` : ''}<button type="button" class="btn ghost" id="bx">Kapat</button></p>
-      ${L < 3 && C.xp < cost ? `<p class="small muted" style="margin:10px 0 0">${cost - C.xp} XP daha lazım: soru sandıklarına git!</p>` : ''}`);
-    $('#bx').onclick = close;
-    const b = $('#bld'); if (b) b.onclick = () => { C.xp -= cost; C.lv[v.id]++; save(); SFX.win(); confetti(); toast(`${CITY_B[v.id]} ${C.lv[v.id] === 1 ? 'kuruldu' : 'büyüdü'}!`, 'ok', 1600); close(); };
-    setTimeout(() => (b && !b.disabled ? b : $('#bx')).focus(), 30);
-  }
-  // haritaya dokununca oraya giden yol (genişlik öncelikli arama)
   function pathTo(tx, ty) {
-    const goal = (x, y) => x === tx && y === ty, prev = {}, q = [[me.x, me.y]]; prev[me.x + ',' + me.y] = null;
-    const target = solid(tx, ty) ? null : [tx, ty]; if (!target) return [];
-    while (q.length) { const [x, y] = q.shift(); if (goal(x, y)) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!solid(nx, ny) && !(k in prev)) { prev[k] = [x, y]; q.push([nx, ny]); } } }
+    if (solid(tx, ty)) return [];
+    const prev = { [me.x + ',' + me.y]: null }, q = [[me.x, me.y]];
+    while (q.length) { const [x, y] = q.shift(); if (x === tx && y === ty) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!solid(nx, ny) && !(k in prev)) { prev[k] = [x, y]; q.push([nx, ny]); } } }
     if (!((tx + ',' + ty) in prev)) return [];
     const out = []; let cur = [tx, ty]; while (cur && !(cur[0] === me.x && cur[1] === me.y)) { const p = prev[cur[0] + ',' + cur[1]]; out.unshift([cur[0] - p[0], cur[1] - p[1]]); cur = p; }
     return out;
   }
-  cv.addEventListener('pointerdown', e => { if (busy) return; const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * CTW), y = Math.floor((e.clientY - r.top) / r.height * CTH); me.path = pathTo(x, y); });
-  listen(document, 'keydown', e => { const m = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[e.key.toLowerCase()]; if (m && !busy) { keys[m] = true; me.path = []; e.preventDefault(); } });
-  listen(document, 'keyup', e => { const m = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[e.key.toLowerCase()]; if (m) keys[m] = false; });
+  const worldTile = e => { const r = cv.getBoundingClientRect(); return [Math.floor(((e.clientX - r.left) / r.width * cv.width + cam.x) / T), Math.floor(((e.clientY - r.top) / r.height * cv.height + cam.y) / T)]; };
+  const aimGhost = (x, y) => { const off = place.size === 3 ? 1 : 0; place.gx = Math.max(1, Math.min(WW - 1 - place.size, x - off)); place.gy = Math.max(1, Math.min(WH - 1 - place.size, y - (place.size === 3 ? 2 : 0))); };
+  cv.addEventListener('pointermove', e => { if (place && !busy && e.pointerType === 'mouse') { const [x, y] = worldTile(e); aimGhost(x, y); } });
+  cv.addEventListener('pointerdown', e => {
+    if (busy) return;
+    const [x, y] = worldTile(e);
+    if (place) { // dokunmatikte ilk dokunuş önizlemeyi taşır, aynı yere ikinci dokunuş koyar; farede tıklama koyar
+      if (e.pointerType !== 'mouse') { const pgx = place.gx, pgy = place.gy; aimGhost(x, y); if (pgx !== place.gx || pgy !== place.gy) return; }
+      else aimGhost(x, y);
+      return doPlace();
+    }
+    const o = occ[y] && occ[y][x];
+    if (o && o.startsWith('B:')) return openBuilding(o.slice(2));
+    me.path = pathTo(x, y);
+  });
+  mini.addEventListener('pointerdown', e => { if (busy) return; const r = mini.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * WW), y = Math.floor((e.clientY - r.top) / r.height * WH); if (place) aimGhost(x, y); else me.path = pathTo(x, y); });
+  $('#pcancel').onclick = endPlace;
+  const KM = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' };
+  listen(document, 'keydown', e => {
+    if (busy) return;
+    if (place) { // klavyeyle yerleştirme: oklar önizlemeyi taşır, Enter koyar, Esc iptal
+      const m = KM[e.key.toLowerCase()];
+      if (m) { e.preventDefault(); const [dx, dy] = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[m]; place.gx = Math.max(1, Math.min(WW - 1 - place.size, place.gx + dx)); place.gy = Math.max(1, Math.min(WH - 1 - place.size, place.gy + dy)); }
+      else if (e.key === 'Enter') { e.preventDefault(); doPlace(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endPlace(); }
+      return;
+    }
+    const m = KM[e.key.toLowerCase()]; if (m) { keys[m] = true; me.path = []; e.preventDefault(); }
+  });
+  listen(document, 'keyup', e => { const m = KM[e.key.toLowerCase()]; if (m) keys[m] = false; });
   root.querySelectorAll('.dpad button').forEach(b => {
     const [dx, dy] = b.dataset.d.split(',').map(Number), k = dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd';
-    b.addEventListener('pointerdown', e => { e.preventDefault(); if (!busy) { keys[k] = true; me.path = []; } });
+    b.addEventListener('pointerdown', e => { e.preventDefault(); if (busy) return; if (place) { place.gx = Math.max(1, Math.min(WW - 1 - place.size, place.gx + dx)); place.gy = Math.max(1, Math.min(WH - 1 - place.size, place.gy + dy)); return; } keys[k] = true; me.path = []; });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { keys[k] = false; }));
   });
+  function moveNpcs(dt) {
+    npcs.forEach(p => {
+      if (p.sayT > 0) p.sayT -= dt;
+      if (p.mv) { p.mv.p = Math.min(1, p.mv.p + dt / .45); p.fx = p.mv.x0 + (p.x - p.mv.x0) * p.mv.p; p.fy = p.mv.y0 + (p.y - p.mv.y0) * p.mv.p; p.step += dt * 4; if (p.mv.p >= 1) { p.mv = null; p.fx = p.x; p.fy = p.y; p.wait = .3 + Math.random() * 2; } return; }
+      p.wait -= dt; if (p.wait > 0) return;
+      const opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => { const k = (map[p.y + dy] || [])[p.x + dx]; return k && 'rpb'.includes(k) && !occ[p.y + dy][p.x + dx]; });
+      if (!opts.length) { p.wait = 1; return; }
+      const [dx, dy] = opts[Math.floor(Math.random() * opts.length)], x0 = p.x, y0 = p.y;
+      if (tryStep(p, dx, dy)) p.mv = { x0, y0, p: 0 };
+      if (Math.random() < .08 && Math.abs(p.x - me.x) + Math.abs(p.y - me.y) < 9) { p.say = CITY_TIPS[Math.floor(Math.random() * CITY_TIPS.length)]; p.sayT = 3.5; }
+    });
+  }
   let moving = null, raf = 0, last = performance.now(), clock = 0;
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
+    clouds.forEach(c => { c.x += c.v * dt; if (c.x - c.s > WW * T) { c.x = -c.s * 2; c.y = Math.random() * WH * T; } });
+    for (let i = floats.length - 1; i >= 0; i--) { floats[i].a += dt * .9; if (floats[i].a >= 1) floats.splice(i, 1); }
     if (!busy && !PAUSE) {
+      moveNpcs(dt);
       if (moving) {
-        moving.p = Math.min(1, moving.p + dt / .16); me.fx = moving.x0 + (me.x - moving.x0) * moving.p; me.fy = moving.y0 + (me.y - moving.y0) * moving.p; me.step += dt * 6;
+        moving.p = Math.min(1, moving.p + dt / .15); me.fx = moving.x0 + (me.x - moving.x0) * moving.p; me.fy = moving.y0 + (me.y - moving.y0) * moving.p; me.step += dt * 6;
         if (moving.p >= 1) { moving = null; me.fx = me.x; me.fy = me.y; SFX.step(); arrive(); }
-      } else {
+      } else if (!place) {
         const d = me.path.length ? me.path.shift() : keys.u ? [0, -1] : keys.d ? [0, 1] : keys.l ? [-1, 0] : keys.r ? [1, 0] : null;
-        if (d) { const x0 = me.x, y0 = me.y; if (tryStep(d[0], d[1])) moving = { x0, y0, p: 0 }; else me.path = []; }
+        if (d) { const x0 = me.x, y0 = me.y; if (tryStep(me, d[0], d[1])) moving = { x0, y0, p: 0 }; else me.path = []; }
       }
     }
     draw(clock); raf = requestAnimationFrame(loop);
   }
   onLeave(() => cancelAnimationFrame(raf));
-  $('#leave').onclick = () => { cleanup(); done({ score: sess.c * 10, max: Math.max(10, sess.q * 10), items: sess.items, note: `Bu ziyarette ${sess.q} soruda ${sess.c} doğru. Şehrinde ${built()} / ${NV * 3} yapı seviyesi var, ${C.xp} XP biriktirdin.` }); };
-  H(); blist(); raf = requestAnimationFrame(loop);
+  $('#leave').onclick = () => { cleanup(); done({ score: sess.c * 10, max: Math.max(10, sess.q * 10), items: sess.items, note: `Bu ziyarette ${sess.q} soruda ${sess.c} doğru. Şehrinde ${built()} / ${NV * 3} yapı seviyesi ve ${C.deco.length} süs var, ${C.xp} XP biriktirdin.` }); };
+  H(); bar(); hint(); raf = requestAnimationFrame(loop);
 }
 
 /* ---- 14 Olta Radarı: kurgusal e-posta, mesaj, tarayıcı ve QR; güvenli mi, tehlikeli mi? ---- */
@@ -2272,8 +2526,8 @@ const ALL7 = VALUES.map(v => v.id);
 const GAMES = [
   { id: 'sehir', isNew: true, title: 'Değer Şehri', mode: 'Strateji · İnşa', col: '#2f9e44', art: ART.city, play: playCity, vals: ALL7,
     aim: 'Blok karakterinle şehirde gez, soru sandıklarını aç, XP kazan ve her değerin yapısını kur.',
-    about: 'Kare kare bir şehir seni bekliyor! Sorular bitmez: istediğin kadar soru çöz, XP biriktir. XP ile Saat Kulesi, İletişim Merkezi, Güvenlik Merkezi, Bilgi Kütüphanesi, Yardımlaşma Merkezi, Adalet Sarayı ve Gözlem Kulesi’ni kur, sonra büyüt. Şehrin kaydedilir; her gelişinde büyümeye devam eder.',
-    how: ['Karakterini ok tuşları, W A S D, yandaki düğmeler ya da haritaya dokunarak yürüt.', 'Parlayan soru sandığına bas: doğru cevap +10 XP. Sandıklar hep yenilenir.', 'Bir arsanın tabelasına git: XP ile o değerin yapısını kur (30 XP) ve büyüt (50, 80 XP).', '“Şehirden ayrıl ve kaydet” ile bu ziyaretin sonucunu gör.'],
+    about: 'Göllü, nehirli, ormanlı kocaman bir blok şehir seni bekliyor! Sorular bitmez: istediğin kadar soru çöz, XP biriktir. Alttaki bina çubuğundan Saat Kulesi, İletişim Merkezi, Güvenlik Merkezi, Bilgi Kütüphanesi, Yardımlaşma Merkezi, Adalet Sarayı ve Gözlem Kulesi’ni seç, haritada istediğin yere kur. Ağaç, çiçek, lamba, bank ve çeşmeyle süsle. Şehrin kaydedilir.',
+    how: ['Karakterini ok tuşları, W A S D, yandaki düğmeler ya da haritaya dokunarak yürüt. Mini haritaya dokunup uzak yerlere gidebilirsin.', 'Parlayan soru sandığına bas: doğru cevap +10 XP. XP’n haritanın sol üstünde görünür.', 'Alttaki çubuktan bir yapı seç (30 XP), haritada istediğin yere dokun: yeşil önizleme uygun demektir. Yapıyı büyüt (50, 80 XP) ya da taşı.', '“Şehirden ayrıl ve kaydet” ile bu ziyaretin sonucunu gör.'],
     learn: ['Her yapı bir değeri temsil eder: değerler büyüdükçe şehir de büyür.', 'Doğru bilgi ve doğru davranış, birlikte yaşadığımız yeri güzelleştirir.'] },
   { id: 'gorev', title: 'Pusula Görevi', mode: 'Seç + Pusula', col: '#6a4ee0', art: ART.quiz, play: playQuiz, vals: ALL7,
     aim: 'Durumda doğru davranışı seç, sonra bu davranışın hangi değeri gösterdiğini pusulada bul.',
