@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dijital Dünyada Değer Pusulası</title>
-<meta name="description" content="5. sınıf öğrencileri için dijital dünyada değerler oyunları: sorumluluk, saygı, mahremiyet, dürüstlük, empati, yardımseverlik.">
+<meta name="description" content="5. sınıf öğrencileri için dijital dünyada değerler oyunları (TYMM): sorumluluk, saygı, mahremiyet, dürüstlük, yardımseverlik, adalet, duyarlılık.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23ffd54a' stroke='%23282342' stroke-width='3'/%3E%3Cpath d='M24 8l5 16-5 16-5-16z' fill='%23ff5f9e' stroke='%23282342' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -150,6 +150,7 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 .val i svg{width:24px;height:24px}
 .val b{display:block;font-family:var(--font)}
 .val small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.val .code{display:inline-block;margin-left:4px;padding:0 6px;border-radius:8px;background:#f1edff;border:1.5px solid #d8cff7;font:bold 11px var(--font);color:var(--muted);vertical-align:2px}
 
 /* ---------- merkez (oyun listesi) ---------- */
 .hubtop{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:center;margin-bottom:22px}
@@ -232,7 +233,7 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 .ddcard.drag{cursor:grabbing;box-shadow:10px 14px 0 rgba(40,35,66,.6);transition:none}
 .ddcard small{display:block;margin-top:8px;font:13px 'Trebuchet MS',Arial,sans-serif;color:var(--muted)}
 .ddcard.fly{transition:transform .5s cubic-bezier(.5,0,.3,1),opacity .5s;opacity:0}
-.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.baskets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .basket{position:relative;display:grid;justify-items:center;gap:4px;padding:14px 8px 12px;border:3px solid var(--ink);border-radius:0 0 26px 26px;background:linear-gradient(180deg,#fff 0 22%,var(--c) 22%);box-shadow:4px 4px 0 var(--ink);font:bold 16px var(--font);color:#fff;text-shadow:1px 1px 0 var(--ink);transition:transform .15s}
 .basket::before{content:"";position:absolute;left:-3px;right:-3px;top:-12px;height:14px;border:3px solid var(--ink);border-radius:10px;background:var(--c)}
 .basket svg{width:30px;height:30px;filter:drop-shadow(1px 1px 0 var(--ink))}
@@ -375,6 +376,95 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 @media (max-width:860px){.newsw,.pww{grid-template-columns:1fr}}
 @media (max-width:560px){.mem{grid-template-columns:repeat(3,1fr);gap:8px}.mc-front{font-size:11.5px}.post-t{font-size:17px}}
 
+/* ortak soru kutusu (Pusula Yolu, Değer Şehri) */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qkind{font:bold 12px var(--font);padding:2px 9px;border-radius:10px;background:#f1edff;border:2px solid #d8cff7}
+.opts.tf{grid-template-columns:1fr 1fr}
+.qmatch{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.qmatch>div{display:grid;gap:8px;align-content:start}
+.qmatch .opt{font-size:14.5px;padding:10px 12px}
+.qmatch .opt.sel{background:#fff4c9;transform:scale(1.02)}
+.vdot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);margin-right:6px;vertical-align:-2px}
+
+/* 06 pusula yolu: kapılar */
+.mzbox{position:relative}
+.cell.door{background:var(--c);color:#fff;box-shadow:inset 0 0 0 3px rgba(40,35,66,.55);cursor:pointer}
+.cell.door .dr{display:grid;justify-items:center;gap:1px;text-shadow:1px 1px 0 var(--ink)}
+.cell.door .dr svg{width:44%;height:auto;filter:drop-shadow(1px 1px 0 var(--ink))}
+.cell.door .dr b{font-size:clamp(6px,.9vw,10px)}
+.cell.door::after{content:"";position:absolute;inset:12% 18%;border:2px solid rgba(255,255,255,.55);border-radius:40% 40% 4px 4px}
+.cell.door.open{background:#efeaf9;color:var(--c);box-shadow:inset 0 0 0 2px var(--c);animation:dopen .6s}
+.cell.door.open .dr{text-shadow:none;opacity:.5}.cell.door.open::after{display:none}
+@keyframes dopen{0%{transform:scaleX(1)}40%{transform:scaleX(.1)}100%{transform:scaleX(1)}}
+.qbox{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:10px;background:rgba(23,15,69,.55);border-radius:18px;overflow:auto}
+.qbox .card{width:min(560px,100%);animation:pop .4s both}
+
+/* 13 değer şehri */
+.citywrap{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:start}
+.citybox{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#76cb62}
+#city{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;cursor:pointer}
+.citym{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px;background:rgba(23,15,69,.5);overflow:auto}
+.citym .card{width:min(540px,100%);animation:pop .4s both}
+.cside .card{padding:16px}
+.blist{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
+.blist li{display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:10px;background:#f6f4ff}
+.blist .lvl{margin-left:auto;letter-spacing:1px;color:#2f9e44;font-size:12px}
+
+/* 14 olta radarı: kurgusal bilgisayar */
+.os{border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.os-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e9e6f5;border-bottom:2.5px solid var(--ink);font:bold 13px var(--font)}
+.os-bar span{width:12px;height:12px;border-radius:50%;background:#ff6b5e;border:1.5px solid var(--ink)}
+.os-bar span:nth-child(2){background:#ffd54a}.os-bar span:nth-child(3){background:#22b36b}
+.os-bar b{margin-left:8px}
+.os-body{display:grid;grid-template-columns:150px 1fr;min-height:330px}
+.os-side{padding:10px;background:#f3f1fb;border-right:2px solid #ddd6f3;display:grid;gap:6px;align-content:start}
+.os-app{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font:bold 14px var(--font);color:var(--muted)}
+.os-app.on{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.os-app i{margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#ff5f9e;color:#fff;font:bold 11px var(--font);font-style:normal;text-align:center}
+.os-main{padding:14px;min-width:0}
+.os-in{animation:pop .35s both}
+.mailw{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.inbox{margin:0;padding:0;list-style:none;display:grid;gap:4px;align-content:start}
+.inbox li{padding:7px 9px;border-radius:8px;font-size:12.5px;border:1.5px solid #eee}
+.inbox li b{display:block;font-size:13px}.inbox li span{color:var(--muted)}
+.inbox li.on{background:#fff4c9;border-color:var(--ink)}
+.mailr h3{margin:0 0 4px;font-size:19px}.mailr .from{margin:0 0 10px;font-size:13.5px;color:var(--muted);word-break:break-all}
+.fakebtn{display:inline-block;padding:8px 16px;border-radius:10px;background:#1a73e8;color:#fff;font:bold 14px Arial,sans-serif;cursor:not-allowed}
+.chatw{border:2px solid #e3e0ef;border-radius:14px;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f7f7f7;border-bottom:1px solid #e3e0ef}
+.chat-b{padding:16px;background:#efeae2;min-height:150px}
+.browser{border:2px solid #e3e0ef;border-radius:12px;overflow:hidden}
+.urlbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f1f1f4;border-bottom:1px solid #ddd;font:14px 'Courier New',monospace}
+.urlbar .url{flex:1;padding:5px 10px;border-radius:16px;background:#fff;border:1px solid #ddd;word-break:break-all}
+.urlbar .nlk{color:#c5221f;font:bold 12px Arial,sans-serif;white-space:nowrap}
+.page{padding:16px}.page h3{margin:0 0 6px}
+.fform{display:grid;gap:8px;max-width:260px;margin-top:10px}
+.fform span:not(.fakebtn){padding:8px 10px;border:1.5px solid #ccc;border-radius:8px;color:#999;font-size:13px}
+.qrw{text-align:center}
+.sticker{display:inline-grid;justify-items:center;gap:8px;padding:14px;border:3px dashed #8b959c;border-radius:14px;background:#fffdf0;transform:rotate(-2deg)}
+.sticker .qr{width:150px;height:150px}
+.sticker b{font:bold 15px var(--font)}
+.scan{margin:12px 0 0;font-size:15px;word-break:break-all}
+
+/* 15 duyarlı akış */
+.feedw{display:grid;gap:4px;justify-items:center}
+.feedpost{width:min(620px,100%)}
+.cmts{margin:0 16px 12px;padding:10px 12px;border-radius:12px;background:#f6f4ff;font-size:14.5px}
+.cmts p{margin:4px 0}
+.fa{display:flex;gap:8px;padding:12px;border-top:1.5px solid #eee;flex-wrap:wrap}
+.fbt{flex:1;min-width:110px;padding:10px;border:2.5px solid var(--ink);border-radius:12px;font:bold 15px var(--font);box-shadow:3px 3px 0 var(--ink);transition:transform .1s}
+.fbt.destek{background:#ffd0e0}.fbt.bildir{background:#ffe0d0}.fbt.gec{background:#eee}
+.fbt:hover:not([disabled]){transform:translate(-1px,-2px)}
+.fbt.right{outline:4px solid var(--ok)}.fbt.wrong{outline:4px solid var(--no)}.fbt.dim{opacity:.5}
+.fbt[disabled]{cursor:default}
+
+/* 16 adil hakem */
+.refw{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.scale{width:100%;max-width:230px;display:block;margin:6px auto}
+
+@media (max-width:860px){.citywrap,.refw{grid-template-columns:1fr}.os-body{grid-template-columns:1fr}.os-side{grid-template-columns:repeat(4,1fr);border-right:0;border-bottom:2px solid #ddd6f3}.os-app{justify-content:center;font-size:12px;padding:6px}.mailw{grid-template-columns:1fr}.inbox{display:none}}
+@media (max-width:560px){.qmatch{grid-template-columns:1fr}.opts.tf{grid-template-columns:1fr 1fr}}
+
 /* onay kutusu */
 .modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(23,15,69,.6);animation:fadeIn .2s both}
 .modal .card{max-width:440px;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
@@ -498,9 +588,9 @@ h1,h2,h3{font-family:var(--font);margin:0 0 10px;line-height:1.2}
 'use strict';
 /* =====================================================================
    Dijital Dünyada Değer Pusulası
-   Proje: 5. sınıf, 6 değer (sorumluluk, saygı, mahremiyet, dürüstlük, empati,
-   yardımseverlik), ön test–son test öğrenci koduyla eşleştirilir.
-   7 oyun, her biri farklı amaç ve oynanış; hepsi aynı değer pusulasını doldurur.
+   Proje: 5. sınıf, TYMM'ye göre 7 değer (sorumluluk, saygı, mahremiyet, dürüstlük,
+   yardımseverlik, adalet, duyarlılık). Empati, Saygı değerinin parçası olarak ele alınır.
+   Oyunların her biri farklı amaç ve oynanıştadır; hepsi aynı değer pusulasını doldurur.
    Her oyun bitince sonuç { score, max, items:[{v, ok, t}] } döner.
    ===================================================================== */
 const $ = s => document.querySelector(s);
@@ -523,20 +613,41 @@ const ICON = {
   star: '<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/>',
   heartFill: '<path d="M12 20.5s-7.5-4.6-9.2-9.1C1.5 8 3.7 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.6 4.4 7-1.7 4.5-9.2 9.1-9.2 9.1z" fill="#ff4d5e" stroke="#282342" stroke-width="1.6"/>',
   heartOff: '<path d="M12 20.5s-7.5-4.6-9.2-9.1C1.5 8 3.7 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.6 4.4 7-1.7 4.5-9.2 9.1-9.2 9.1z" fill="#fff" stroke="#282342" stroke-width="1.6"/>',
-  flag: '<path d="M6 21V4" stroke="#282342" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4h12l-3 4 3 4H6z" fill="#22b36b" stroke="#282342" stroke-width="1.8" stroke-linejoin="round"/>'
+  flag: '<path d="M6 21V4" stroke="#282342" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4h12l-3 4 3 4H6z" fill="#22b36b" stroke="#282342" stroke-width="1.8" stroke-linejoin="round"/>',
+  clock: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7.2V12l3.4 2.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>'
 };
 const svg = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
-/* ---------- 6 değer ---------- */
+/* ---------- 7 değer (Türkiye Yüzyılı Maarif Modeli, TYMM) ----------
+   def: TYMM tanımının dijital dünyadaki karşılığı; tymm: TYMM'deki tanım; code: TYMM değer kodu.
+   Empati ayrı bir değer değildir: empati kurmak Saygı (D14) değerinin parçasıdır. */
 const VALUES = [
-  { id: 'sorumluluk', name: 'Sorumluluk', icon: 'check', hex: '#4f7cff', def: 'Görevlerini zamanında yapmak ve davranışlarının sonuçlarını düşünmek.' },
-  { id: 'saygi', name: 'Saygı', icon: 'people', hex: '#8e5cf0', def: 'Başkalarının duygularına, fikirlerine ve haklarına değer vermek.' },
-  { id: 'mahremiyet', name: 'Mahremiyet', icon: 'lock', hex: '#ff5f9e', def: 'Kendinin ve başkalarının özel bilgilerini ve fotoğraflarını korumak.' },
-  { id: 'durustluk', name: 'Dürüstlük', icon: 'scale', hex: '#f2a516', def: 'Doğruyu söylemek, hile yapmamak, başkasının emeğini kendininmiş gibi göstermemek.' },
-  { id: 'empati', name: 'Empati', icon: 'heart', hex: '#ff6b5e', def: 'Kendini başkasının yerine koyup onun ne hissettiğini anlamak.' },
-  { id: 'yardim', name: 'Yardımseverlik', icon: 'hand', hex: '#22b36b', def: 'Zorlanan birine destek olmak ve güvenli bir internete katkı sağlamak.' }
+  { id: 'sorumluluk', name: 'Sorumluluk', code: 'D16', icon: 'clock', hex: '#4f7cff',
+    def: 'Dijital araçları bilinçli ve güvenli kullanmak, teknoloji kullanımını kontrol etmek, dijital ortamdaki davranışlarının ve paylaşımlarının sonuçlarını üstlenmek.',
+    tymm: 'Kendisine ve çevresine karşı görevlerini tam ve zamanında yerine getirmeyi; duygu, düşünce ve eylemlerinin sonucunu kabul etmeyi kapsar.' },
+  { id: 'saygi', name: 'Saygı', code: 'D14', icon: 'people', hex: '#8e5cf0',
+    def: 'Dijital ortamlarda nazik davranmak, başkalarının duygu ve düşüncelerine saygı göstermek, empati kurmak, kırıcı ve aşağılayıcı ifadelerden kaçınmak.',
+    tymm: 'Nazik olmayı, ilkeli davranmayı, empati ve etkili iletişim kurmayı, sağlıklı yaşamayı; kendisine, çevresine, millî ve manevi değerlere önem vermeyi kapsar.' },
+  { id: 'mahremiyet', name: 'Mahremiyet', code: 'D8', icon: 'lock', hex: '#ff5f9e',
+    def: 'Kişisel bilgileri ve şifreleri korumak, başkalarının fotoğraflarını ve özel mesajlarını izinsiz paylaşmamak, dijital gizliliğe ve kişisel sınırlara önem vermek.',
+    tymm: 'Kendisinin, ailesinin ve başkalarının kişisel alanını ve bilgilerini korumayı; başkalarının özgürlüklerini ihlal etmemeyi, kişisel sınırlara saygı duymayı kapsar.' },
+  { id: 'durustluk', name: 'Dürüstlük', code: 'D6', icon: 'check', hex: '#f2a516',
+    def: 'Dijital ortamlarda doğru bilgi vermek, yalan söylememek, yanıltıcı içerik oluşturmamak, başkalarına ait çalışmaları kendisininmiş gibi göstermemek.',
+    tymm: 'Söz ve davranışlarında tutarlı, doğru ve güvenilir olmayı kapsar.' },
+  { id: 'yardim', name: 'Yardımseverlik', code: 'D20', icon: 'hand', hex: '#22b36b',
+    def: 'Dijital ortamda sorun yaşayan kişilere yardımcı olmak, bilgi ve deneyimlerini paylaşmak, siber zorbalığa uğrayan kişilere destek olmak.',
+    tymm: 'İnsanlara ve canlılara duyarlı olmayı, onları sevmeyi, merhamet etmeyi, cömertliği, dayanışmayı, fedakârlık yapmayı, iyiliksever olmayı kapsar.' },
+  { id: 'adalet', name: 'Adalet', code: 'D1', icon: 'scale', hex: '#e8573f',
+    def: 'Çevrim içi oyunlarda hile yapmamak, dijital ortamlarda ayrımcılık yapmamak, başkalarının haklarını gözetmek ve adil davranmak.',
+    tymm: 'Hak ve özgürlükleri, eşitliği, etik davranmayı, hakkaniyeti, ön yargısızlığı, ölçülülüğü ve liyakati kapsar.' },
+  { id: 'duyarlilik', name: 'Duyarlılık', code: 'D5', icon: 'eye', hex: '#16a9bf',
+    def: 'Siber zorbalığa, dijital şiddete, zararlı içeriklere ve dijital ortamdaki toplumsal sorunlara karşı duyarsız kalmamak, sorunların çözümüne katkı sağlamak.',
+    tymm: 'Kendisine, içinde yaşadığı topluma, kültürel zenginliklere, tüm varlıklara değer vermeyi; sürdürülebilirliği önemsemeyi ve afetlere karşı hazırlıklı olmayı kapsar.' }
 ];
+const NV = VALUES.length, STEP = 360 / NV; // pusuladaki dilim sayısı ve açısı
 const VI = Object.fromEntries(VALUES.map((v, i) => [v.id, i]));
+VI.empati = VI.saygi; // eski kayıtlar ve içerikler için: empati Saygı altında sayılır
 const vtag = id => { const v = VALUES[VI[id]]; return `<span class="vtag" style="background:${v.hex}">${svg(v.icon)}${v.name}</span>`; };
 
 /* ---------- durum ---------- */
@@ -592,7 +703,7 @@ function confetti() {
   const c = document.createElement('div'); c.className = 'confetti';
   for (let i = 0; i < 70; i++) {
     const p = document.createElement('i');
-    p.style.left = Math.random() * 100 + '%'; p.style.background = VALUES[i % 6].hex;
+    p.style.left = Math.random() * 100 + '%'; p.style.background = VALUES[i % NV].hex;
     p.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; p.style.animationDelay = Math.random() * .5 + 's';
     c.appendChild(p);
   }
@@ -644,7 +755,7 @@ function compassSVG(fill, mode = 'show', sel = -1) {
   const C = 200, R = 150, r0 = 58, seg = [];
   const pt = (a, rad) => [C + rad * Math.sin(a), C - rad * Math.cos(a)];
   VALUES.forEach((v, i) => {
-    const a0 = (i * 60 - 30) * Math.PI / 180, a1 = (i * 60 + 30) * Math.PI / 180, am = i * 60 * Math.PI / 180;
+    const a0 = (i * STEP - STEP / 2) * Math.PI / 180, a1 = (i * STEP + STEP / 2) * Math.PI / 180, am = i * STEP * Math.PI / 180;
     const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0);
     const d = `M${x3} ${y3}L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`;
     const rf = r0 + (R - r0) * Math.max(0, Math.min(1, fill[i] || 0));
@@ -665,7 +776,7 @@ function compassSVG(fill, mode = 'show', sel = -1) {
     <g class="spin" opacity=".35">${Array.from({ length: 36 }, (_, k) => { const a = k * 10 * Math.PI / 180, [x0, y0] = pt(a, 160), [x1, y1] = pt(a, k % 3 ? 165 : 156); return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#282342" stroke-width="2"/>`; }).join('')}</g>
     ${seg.join('')}
     <circle cx="200" cy="200" r="${r0 - 6}" fill="#fffdf5" stroke="#282342" stroke-width="3"/>
-    <g class="needle" style="transform:rotate(${sel >= 0 ? sel * 60 : 0}deg)">
+    <g class="needle" style="transform:rotate(${sel >= 0 ? sel * STEP : 0}deg)">
       <path d="M200 112l14 88-14 88-14-88z" fill="#ff5f9e" stroke="#282342" stroke-width="3" stroke-linejoin="round"/>
       <path d="M200 200l14 0-14 88-14-88z" fill="#4f7cff" stroke="#282342" stroke-width="3" stroke-linejoin="round"/>
       <circle cx="200" cy="200" r="9" fill="#ffd54a" stroke="#282342" stroke-width="3"/>
@@ -677,10 +788,10 @@ function compassSVG(fill, mode = 'show', sel = -1) {
 (function intro() {
   const C = 200, R = 160, pt = (a, r) => [C + r * Math.sin(a), C - r * Math.cos(a)];
   const petals = VALUES.map((v, i) => {
-    const a = i * 60 * Math.PI / 180, [tx, ty] = pt(a, 128), [lx, ly] = pt(a - .42, 72), [rx, ry] = pt(a + .42, 72);
+    const a = i * STEP * Math.PI / 180, w = STEP / 150, [tx, ty] = pt(a, 128), [lx, ly] = pt(a - w, 72), [rx, ry] = pt(a + w, 72);
     const [vx, vy] = pt(a, 190);
     return `<path class="petal" style="animation-delay:${1.1 + i * .14}s" d="M${C} ${C}L${lx} ${ly}L${tx} ${ty}L${rx} ${ry}Z" fill="${v.hex}" stroke="#282342" stroke-width="3" stroke-linejoin="round"/>
-      <text class="vl" style="animation-delay:${1.5 + i * .14}s" x="${vx}" y="${vy + 6}" text-anchor="middle" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-weight="bold" font-size="20" fill="#fff" stroke="#282342" stroke-width="5" paint-order="stroke">${v.name}</text>`;
+      <text class="vl" style="animation-delay:${1.5 + i * .14}s" x="${vx}" y="${vy + 6}" text-anchor="middle" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-weight="bold" font-size="18" fill="#fff" stroke="#282342" stroke-width="5" paint-order="stroke">${v.name}</text>`;
   }).join('');
   const ticks = Array.from({ length: 72 }, (_, k) => { const a = k * 5 * Math.PI / 180, [x0, y0] = pt(a, R - 4), [x1, y1] = pt(a, k % 6 ? R - 12 : R - 22); return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#282342" stroke-width="${k % 6 ? 1.5 : 3}"/>`; }).join('');
   $('#introStage').innerHTML = `<svg class="big" viewBox="-20 -20 440 440" aria-hidden="true">
@@ -742,8 +853,8 @@ function start() {
       </div>
       <div>${compassSVG([1, 1, 1, 1, 1, 1])}</div>
     </div>
-    <h2 style="color:#fff;text-shadow:2px 2px 0 #282342;margin-top:24px">Pusulandaki 6 değer</h2>
-    <div class="values">${VALUES.map(v => `<div class="val"><i style="background:${v.hex}">${svg(v.icon)}</i><div><b>${v.name}</b><small>${v.def}</small></div></div>`).join('')}</div>
+    <h2 style="color:#fff;text-shadow:2px 2px 0 #282342;margin-top:24px">Pusulandaki 7 değer <small style="font-size:14px;font-family:Trebuchet MS,Arial">(Türkiye Yüzyılı Maarif Modeli)</small></h2>
+    <div class="values">${VALUES.map(v => `<div class="val" title="TYMM tanımı: ${esc(v.tymm)}"><i style="background:${v.hex}">${svg(v.icon)}</i><div><b>${v.name} <span class="code">TYMM ${v.code}</span></b><small>${v.def}</small></div></div>`).join('')}</div>
   </section>`;
   $('#goBtn').onclick = ev => { S = blank(); save(); SFX.tick(); go(hub, ev); };
   setTimeout(() => $('#goBtn').focus(), 50);
@@ -868,30 +979,30 @@ const SC = [
     o: [{ t: 'Mesajlarına bakmam, telefonu kilitleyip ablama veririm.', fb: 'Başkasının yazışmalarını okumamak onun özel alanına saygıdır.' }, { t: 'Kimse görmeden birkaç mesajı okurum.', fb: 'Gizlice okumak güveni zedeler.' }, { t: 'Mesajların fotoğrafını çekip arkadaşlarıma gösteririm.', fb: 'Başkasının yazışmasını yaymak hem saygısızlık hem mahremiyet ihlalidir.' }], why: 'Başkalarının özel alanına girmemek saygıdır.' },
   { r: 1, v: 'saygi', ch: 'web', from: 'Video yorumları', av: 'Y', say: [{ w: 'them', t: 'Mert: Bence bu oyunun en güzel bölümü çöl bölümü.' }, { w: 'narr', t: 'Sen çöl bölümünü hiç sevmiyorsun.' }], q: 'Ne yazarsın?',
     o: [{ t: '“Ben orman bölümünü daha çok sevdim, ama zevkler farklı.”', fb: 'Farklı düşünsen de kibar bir dille yazmak saygıdır.' }, { t: '“Çöl bölümü mü? Hiç anlamıyorsun!”', fb: 'Kırıcı sözler tartışmayı büyütür.' }, { t: 'Mert’in yorumunu herkesle birlikte alay konusu yaparım.', fb: 'Alay etmek karşındakini incitir.' }], why: 'Farklı fikirlere kibarca karşılık vermek saygıdır.' },
-  { r: 2, v: 'empati', also: ['yardim'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: 'S', say: [{ w: 'narr', t: 'Sınıfa yeni gelen Ali gruba eklenmemiş. Teneffüste ödevleri kaçırdığını, kendini yalnız hissettiğini söyledi.' }], q: 'Ne yaparsın?',
-    o: [{ t: 'Öğretmenimize Ali’nin eklenmesini söyler, ona merhaba yazarım.', fb: 'Kendini Ali’nin yerine koyup onu dahil etmek empatidir.' }, { t: 'Bu benim işim değil, karışmam.', fb: 'Dışarıda kalmak üzücüdür; küçük bir adım onu çok mutlu edebilir.' }, { t: 'Gruba “yeni gelen biraz garip” yazarım.', fb: 'Arkasından konuşmak onu daha çok yalnız hissettirir.' }], why: 'Başkasının ne hissettiğini anlayıp ona göre davranmak empatidir.' },
-  { r: 2, v: 'empati', also: ['saygi'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: 'S', say: [{ w: 'them', t: 'Can: yarin sinav saat kacda basliyo' }, { w: 'them', t: 'Efe: “basliyo” ne ya, yazmayı öğren önce' }, { w: 'narr', t: 'Birkaç kişi de gülen yüz göndermeye başladı.' }], q: 'Ne yaparsın?',
-    o: [{ t: 'Gülmeye katılmam, Can’ın sorusunu kibarca cevaplarım.', fb: 'Alaya katılmayıp soruyu cevaplamak Can’ın kendini kötü hissetmesini önler.' }, { t: 'Ben de gülen yüz gönderirim.', fb: 'Herkes güldüğünde Can kendini çok kötü hissedebilir.' }, { t: 'Can’ın mesajının ekran görüntüsünü başka gruba atarım.', fb: 'Yaymak alayı büyütür; bu siber zorbalığa dönüşebilir.' }], why: 'Can’ın yerinde olsan ne hissedeceğini düşünmek empatidir.' },
-  { r: 2, v: 'saygi', also: ['empati'], ch: 'game', from: 'Maç sonu', av: 'M', say: [{ w: 'narr', t: 'Çevrim içi maçı kaybettin.' }, { w: 'them', t: 'Rakip: İyi oyundu, çok zorladın!' }], q: 'Ne yazarsın?',
+  { r: 2, v: 'saygi', also: ['adalet', 'yardim'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: 'S', say: [{ w: 'narr', t: 'Sınıfa yeni gelen Ali gruba eklenmemiş. Teneffüste ödevleri kaçırdığını, kendini yalnız hissettiğini söyledi.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Öğretmenimize Ali’nin eklenmesini söyler, ona merhaba yazarım.', fb: 'Kendini Ali’nin yerine koyup onu dahil etmek empatidir. Empati kurmak saygının bir parçasıdır.' }, { t: 'Bu benim işim değil, karışmam.', fb: 'Dışarıda kalmak üzücüdür; küçük bir adım onu çok mutlu edebilir.' }, { t: 'Gruba “yeni gelen biraz garip” yazarım.', fb: 'Arkasından konuşmak onu daha çok yalnız hissettirir.' }], why: 'Başkasının ne hissettiğini anlayıp ona göre davranmak empatidir. Empati kurmak saygının bir parçasıdır.' },
+  { r: 2, v: 'saygi', also: ['duyarlilik'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: 'S', say: [{ w: 'them', t: 'Can: yarin sinav saat kacda basliyo' }, { w: 'them', t: 'Efe: “basliyo” ne ya, yazmayı öğren önce' }, { w: 'narr', t: 'Birkaç kişi de gülen yüz göndermeye başladı.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Gülmeye katılmam, Can’ın sorusunu kibarca cevaplarım.', fb: 'Alaya katılmayıp soruyu cevaplamak Can’ın kendini kötü hissetmesini önler.' }, { t: 'Ben de gülen yüz gönderirim.', fb: 'Herkes güldüğünde Can kendini çok kötü hissedebilir.' }, { t: 'Can’ın mesajının ekran görüntüsünü başka gruba atarım.', fb: 'Yaymak alayı büyütür; bu siber zorbalığa dönüşebilir.' }], why: 'Can’ın yerinde olsan ne hissedeceğini düşünmek empatidir. Empati kurmak saygının bir parçasıdır.' },
+  { r: 2, v: 'saygi', also: ['adalet'], ch: 'game', from: 'Maç sonu', av: 'M', say: [{ w: 'narr', t: 'Çevrim içi maçı kaybettin.' }, { w: 'them', t: 'Rakip: İyi oyundu, çok zorladın!' }], q: 'Ne yazarsın?',
     o: [{ t: '“Sen de çok iyiydin, tebrikler!”', fb: 'Kaybettiğinde bile nazik olmak fair-play ve saygıdır.' }, { t: 'Kızgınlıkla hakaret yazarım.', fb: 'Hakaret oyunun keyfini herkes için bozar.' }, { t: '“Hile yaptın!” diye herkese şikâyet ederim.', fb: 'Kanıt olmadan suçlamak haksızlıktır.' }], why: 'Kazansan da kaybetsen de rakibine nazik davranmak saygıdır.' },
-  { r: 2, v: 'empati', also: ['saygi', 'mahremiyet'], ch: 'chat', from: 'Deniz', av: 'D', say: [{ w: 'them', t: 'Bak Selin’in düştüğü video, herkese gönder!' }], q: 'Ne yaparsın?',
+  { r: 2, v: 'saygi', also: ['duyarlilik', 'mahremiyet'], ch: 'chat', from: 'Deniz', av: 'D', say: [{ w: 'them', t: 'Bak Selin’in düştüğü video, herkese gönder!' }], q: 'Ne yaparsın?',
     o: [{ t: 'Göndermem; Selin’in nasıl hissedeceğini düşünür, Deniz’e de göndermemesini söylerim.', fb: 'Kendini Selin’in yerine koymak, utandırıcı bir videoyu yaymanı engeller.' }, { t: 'Komik olduğu için herkese gönderirim.', fb: 'Bir kişinin utandığı anı yaymak onu derinden üzebilir.' }, { t: 'Sadece en yakın arkadaşıma gönderirim.', fb: 'Bir kişiye göndermek de videonun yayılmasına katkıdır.' }], why: 'Başkasının utanacağı bir şeyi yaymamak, onun duygusunu anlamaktır.' },
   { r: 3, v: 'durustluk', ch: 'life', from: 'Ödev zamanı', av: 'Ö', say: [{ w: 'narr', t: 'Fen ödevi için bir sitede çok güzel bir yazı buldun.' }], q: 'Ödevine nasıl yazarsın?',
     o: [{ t: 'Okuyup kendi cümlelerimle yazarım, kaynağı da belirtirim.', fb: 'Kaynak göstermek, emeğin sahibine saygı ve dürüstlüktür.' }, { t: 'Yazıyı aynen kopyalayıp adımı yazarım.', fb: 'Başkasının yazısını kendininmiş gibi göstermek dürüst değildir.' }, { t: 'Arkadaşımın ödevini kopyalarım.', fb: 'Kopya hem senin öğrenmeni engeller hem de haksızlıktır.' }], why: 'Başkasının emeğini kendininmiş gibi göstermemek dürüstlüktür.' },
-  { r: 3, v: 'durustluk', also: ['saygi'], ch: 'game', from: 'Oyun', av: '★', say: [{ w: 'narr', t: 'Oyunda bir hata buldun: bir duvara çarpınca sınırsız puan kazanıyorsun. Sıralamada birinci olabilirsin.' }], q: 'Ne yaparsın?',
-    o: [{ t: 'Hatayı kullanmam, oyunun yapımcılarına bildiririm.', fb: 'Haksız kazançtan uzak durmak ve hatayı bildirmek dürüstlüktür.' }, { t: 'Birinci olana kadar hatayı kullanırım.', fb: 'Hileyle kazanılan birincilik diğer oyunculara haksızlıktır.' }, { t: 'Hatayı arkadaşlarıma söylerim, birlikte kullanırız.', fb: 'Hileyi yaymak haksızlığı büyütür.' }], why: 'Hile yapmamak ve kurallara uymak dürüstlüktür.' },
+  { r: 3, v: 'adalet', also: ['durustluk'], ch: 'game', from: 'Oyun', av: '★', say: [{ w: 'narr', t: 'Oyunda bir hata buldun: bir duvara çarpınca sınırsız puan kazanıyorsun. Sıralamada birinci olabilirsin.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Hatayı kullanmam, oyunun yapımcılarına bildiririm.', fb: 'Haksız kazançtan uzak durmak ve hatayı bildirmek dürüstlüktür.' }, { t: 'Birinci olana kadar hatayı kullanırım.', fb: 'Hileyle kazanılan birincilik diğer oyunculara haksızlıktır.' }, { t: 'Hatayı arkadaşlarıma söylerim, birlikte kullanırız.', fb: 'Hileyi yaymak haksızlığı büyütür.' }], why: 'Çevrim içi oyunlarda hile yapmamak ve diğer oyuncuların hakkını gözetmek adalettir.' },
   { r: 3, v: 'durustluk', also: ['sorumluluk'], ch: 'chat', from: 'Aile Grubu', av: 'A', say: [{ w: 'them', t: 'SON DAKİKA!!! Yarın bütün okullar tatil! Herkese gönderin!!!' }, { w: 'narr', t: 'Mesajda kaynak yok; resmî bir açıklama göremiyorsun.' }], q: 'Ne yaparsın?',
     o: [{ t: 'Paylaşmadan önce okulumun ya da resmî kurumların sayfasından kontrol ederim.', fb: 'Doğruluğundan emin olmadığın bilgiyi yaymamak dürüst ve güvenilir olmaktır.' }, { t: 'Hemen bütün gruplara gönderirim.', fb: 'Yanlış bilgi hızla yayılır ve insanları yanıltır.' }, { t: '“Kesin doğru” yazıp kendim de bir şeyler eklerim.', fb: 'Bilgiyi değiştirmek yanlışı daha da büyütür.' }], why: 'Doğruluğunu kontrol etmeden bilgi paylaşmamak dürüstlüktür.' },
   { r: 3, v: 'durustluk', also: ['saygi', 'sorumluluk'], ch: 'life', from: 'Okul bilgisayarı', av: 'B', say: [{ w: 'narr', t: 'Okul bilgisayarında arkadaşın Ece hesabından çıkmayı unutmuş. Profili açık duruyor.' }], q: 'Ne yaparsın?',
     o: [{ t: 'Hiçbir şeye dokunmadan çıkış yapar, Ece’ye söylerim.', fb: 'Başkasının hesabını kullanmamak güvenilir olmaktır.' }, { t: 'Şaka olsun diye onun adına komik bir paylaşım yaparım.', fb: 'Başkasının adına yazmak onu zor durumda bırakır ve güveni bozar.' }, { t: 'Mesajlarına bakar, sonra kapatırım.', fb: 'Kimse görmese de başkasının hesabını karıştırmak doğru değildir.' }], why: 'Kimse görmese bile doğru davranmak dürüstlüktür.' },
-  { r: 4, v: 'yardim', also: ['empati', 'sorumluluk'], ch: 'sms', from: 'Babaanne', av: 'B', say: [{ w: 'them', t: 'Yavrum bana mesaj geldi: “Kargonuz bekliyor, 5 TL ödeyin” diyor. Linke tıklayıp kart bilgimi yazayım mı?' }], q: 'Ne yaparsın?',
+  { r: 4, v: 'yardim', also: ['saygi', 'sorumluluk'], ch: 'sms', from: 'Babaanne', av: 'B', say: [{ w: 'them', t: 'Yavrum bana mesaj geldi: “Kargonuz bekliyor, 5 TL ödeyin” diyor. Linke tıklayıp kart bilgimi yazayım mı?' }], q: 'Ne yaparsın?',
     o: [{ t: 'Tıklamamasını söyler, sahte mesajları nasıl anlayacağını sabırla anlatırım.', fb: 'Büyüklerimize güvenli internette yardım etmek yardımseverliktir.' }, { t: '“Bilmiyorum” deyip ilgilenmem.', fb: 'Sen yardım etmezsen babaannen dolandırılabilir.' }, { t: 'Kart bilgisini benim yazmamı ister, ben yazarım.', fb: 'Sahte sitelere kart bilgisi yazılmaz; kim yazarsa yazsın tehlikelidir.' }], why: 'Zorlanan birine sabırla destek olmak yardımseverliktir.' },
-  { r: 4, v: 'yardim', also: ['empati'], ch: 'chat', from: 'Arkadaşın Ada', av: 'A', say: [{ w: 'them', t: 'Biri bana her gün kötü mesajlar atıyor, çok üzülüyorum. Ne yapacağımı bilmiyorum.' }], q: 'Ne yaparsın?',
+  { r: 4, v: 'yardim', also: ['saygi'], ch: 'chat', from: 'Arkadaşın Ada', av: 'A', say: [{ w: 'them', t: 'Biri bana her gün kötü mesajlar atıyor, çok üzülüyorum. Ne yapacağımı bilmiyorum.' }], q: 'Ne yaparsın?',
     o: [{ t: 'Ekran görüntüsü alıp kişiyi engellemesine ve bir büyüğe anlatmasına yardım ederim.', fb: 'Siber zorbalığa uğrayan arkadaşının yanında olmak yardımseverliktir.' }, { t: '“Boş ver, geçer” deyip konuyu değiştiririm.', fb: 'Zorbalık kendi kendine geçmeyebilir; desteğe ihtiyacı var.' }, { t: 'Ben de o kişiye daha kötü mesajlar yazarım.', fb: 'Karşılık vermek olayı büyütür ve seni de zorbalığa karıştırır.' }], why: 'Zor durumdaki arkadaşına doğru yolu göstermek yardımseverliktir.' },
   { r: 4, v: 'yardim', also: ['mahremiyet'], ch: 'chat', from: 'Arkadaşın Emir', av: 'E', say: [{ w: 'them', t: 'Ödev sistemine bir türlü giremiyorum. Şifremi sana söyleyeyim, benim yerime ödevi yükler misin?' }], q: 'Ne yaparsın?',
     o: [{ t: 'Şifresini almam; giriş adımlarını ona gösterip kendisinin girmesine yardım ederim.', fb: 'Yardım ederken şifreyi paylaşmamak hem yardımsever hem güvenlidir.' }, { t: 'Şifresini alıp ödevini yüklerim.', fb: 'Şifreler paylaşılmaz; yardım etmenin güvenli yolları var.' }, { t: '“Kendin hallet” der, yardım etmem.', fb: 'Biraz zaman ayırmak arkadaşın için büyük bir destek olur.' }], why: 'Güvenli bir şekilde destek olmak yardımseverliktir.' },
-  { r: 4, v: 'yardim', also: ['sorumluluk', 'empati'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: '?', say: [{ w: 'them', t: 'Bilinmeyen numara: Okul hesabınız kapanacak! Hemen giriş yapın ▶ okul-giris.example' }, { w: 'narr', t: 'Bazı arkadaşların “ben girdim” yazmaya başladı.' }], q: 'Ne yaparsın?',
-    o: [{ t: 'Gruba “Tıklamayın, bu sahte olabilir” yazar, öğretmenime haber veririm.', fb: 'Arkadaşlarını uyarmak herkesin güvenliğine katkıdır.' }, { t: 'Herkes girdiyse ben de girerim.', fb: 'Herkesin yapması bir şeyi güvenli yapmaz.' }, { t: 'Ben girmem ama kimseye de bir şey söylemem.', fb: 'Kendini korumak iyi; arkadaşlarını da uyarmak daha iyi.' }], why: 'Başkalarını tehlikeye karşı uyarmak yardımseverlik ve dijital vatandaşlıktır.' }
+  { r: 4, v: 'duyarlilik', also: ['yardim', 'sorumluluk'], ch: 'group', from: 'Sınıf Grubu · 5-B', av: '?', say: [{ w: 'them', t: 'Bilinmeyen numara: Okul hesabınız kapanacak! Hemen giriş yapın ▶ okul-giris.example' }, { w: 'narr', t: 'Bazı arkadaşların “ben girdim” yazmaya başladı.' }], q: 'Ne yaparsın?',
+    o: [{ t: 'Gruba “Tıklamayın, bu sahte olabilir” yazar, öğretmenime haber veririm.', fb: 'Arkadaşlarını uyarmak herkesin güvenliğine katkıdır.' }, { t: 'Herkes girdiyse ben de girerim.', fb: 'Herkesin yapması bir şeyi güvenli yapmaz.' }, { t: 'Ben girmem ama kimseye de bir şey söylemem.', fb: 'Kendini korumak iyi; arkadaşlarını da uyarmak daha iyi.' }], why: 'Zararlı içeriklere karşı duyarsız kalmayıp arkadaşlarını uyarmak ve haber vermek duyarlılıktır.' }
 ];
 function playQuiz(root, hud, done) {
   const list = shuffle([0, 1, 2, 3, 4].flatMap(r => shuffle(SC.filter(s => s.r === r)).slice(0, 2)));
@@ -930,9 +1041,9 @@ function playQuiz(root, hud, done) {
       <div class="pickbar"><button type="button" class="btn ghost" id="pv" aria-label="Önceki değer">◀</button><button type="button" class="btn" id="okV" disabled>Onayla</button><button type="button" class="btn ghost" id="nv" aria-label="Sonraki değer">▶</button></div><div id="fb2"></div>`;
     const setSel = i => {
       if (locked) return;
-      sel = (i + 6) % 6; SFX.spin();
+      sel = (i + NV) % NV; SFX.spin();
       const el = $('#cmp svg');
-      el.querySelector('.needle').style.transform = `rotate(${sel * 60}deg)`;
+      el.querySelector('.needle').style.transform = `rotate(${sel * STEP}deg)`;
       el.querySelectorAll('.seg').forEach((p, k) => p.classList.toggle('sel', k === sel));
       $('#selname').innerHTML = `<span style="color:${VALUES[sel].hex};-webkit-text-stroke:.6px #282342">${VALUES[sel].name}</span>`;
       $('#okV').disabled = false;
@@ -964,15 +1075,17 @@ const DD = [
   { v: 'sorumluluk', t: 'Ödevimi son güne bırakmadan zamanında teslim ederim.' },
   { v: 'sorumluluk', t: 'Okulun tabletini dikkatli kullanır, işim bitince şarja takarım.' },
   { v: 'saygi', t: 'Farklı düşünen birine kibar bir dille cevap yazarım.' },
-  { v: 'saygi', t: 'Oyunda kaybedince rakibimi tebrik ederim.' },
+  { v: 'saygi', t: 'Mesaj yazmadan önce “Bunu okuyunca ne hisseder?” diye düşünürüm.' },
   { v: 'mahremiyet', t: 'Arkadaşımın fotoğrafını paylaşmadan önce izin isterim.' },
   { v: 'mahremiyet', t: 'Ev adresimi ve şifremi internette kimseyle paylaşmam.' },
   { v: 'durustluk', t: 'Ödevde kullandığım bilginin kaynağını yazarım.' },
-  { v: 'durustluk', t: 'Oyundaki hatayı kullanmak yerine yapımcılara bildiririm.' },
-  { v: 'empati', t: 'Mesaj yazmadan önce “Bunu okuyunca ne hisseder?” diye düşünürüm.' },
-  { v: 'empati', t: 'Alay edilen arkadaşımın kendini nasıl hissettiğini düşünürüm.' },
+  { v: 'durustluk', t: 'Paylaştığım bilginin yanlış olduğunu fark edince düzeltirim.' },
   { v: 'yardim', t: 'Babaanneme sahte mesajları nasıl tanıyacağını anlatırım.' },
-  { v: 'yardim', t: 'Ödev sistemine giremeyen arkadaşıma adımları gösteririm.' }
+  { v: 'yardim', t: 'Ödev sistemine giremeyen arkadaşıma adımları gösteririm.' },
+  { v: 'adalet', t: 'Çevrim içi oyunda hile programı kullanmam, kurallara herkes gibi uyarım.' },
+  { v: 'adalet', t: 'Takım seçerken yeni gelen arkadaşıma da eşit şans veririm.' },
+  { v: 'duyarlilik', t: 'Zararlı bir içerik görünce “Bildir” düğmesini kullanırım.' },
+  { v: 'duyarlilik', t: 'Okulun dijital atık kampanyasını arkadaşlarıma duyururum.' }
 ];
 function playBaskets(root, hud, done) {
   const list = shuffle(DD); let n = 0, score = 0; const items = []; const counts = {};
@@ -1038,14 +1151,20 @@ const SW = [
   { v: 'saygi', good: false, t: 'Sınıf grubunda birinin hatasıyla dalga geçerim.', why: 'Dalga geçmek kişiyi küçük düşürür.' },
   { v: 'sorumluluk', good: false, t: 'Annemin telefonundan izin almadan oyun içi alışveriş yaparım.', why: 'Kararlarının sonuçlarını düşünmek sorumluluktur; izinsiz harcama yapılmaz.' },
   { v: 'mahremiyet', good: true, t: 'Fotoğrafta arkadaşımın yüzü görünüyorsa paylaşmadan önce ona sorarım.', why: 'İzin almak başkasının mahremiyetine saygıdır.' },
-  { v: 'empati', good: true, t: 'Üzgün olduğunu yazan arkadaşıma “Seni dinliyorum” derim.', why: 'Onu anlamaya çalışmak empatidir.' },
+  { v: 'saygi', good: true, t: 'Üzgün olduğunu yazan arkadaşıma “Seni dinliyorum” derim.', why: 'Onu anlamaya çalışmak empatidir. Empati kurmak saygının bir parçasıdır.' },
   { v: 'durustluk', good: false, t: 'Başkasının çizimini kendi çizimimmiş gibi paylaşırım.', why: 'Başkasının emeğini sahiplenmek dürüst değildir.' },
   { v: 'sorumluluk', good: true, t: 'Ekran süremi kendim sınırlar, ödevimi önce bitiririm.', why: 'Kendine sınır koymak öz denetim ve sorumluluktur.' },
   { v: 'saygi', good: false, t: 'Tartışmada BÜYÜK HARFLERLE bağırır gibi yazarım.', why: 'Büyük harflerle yazmak bağırmak gibi algılanır.' },
   { v: 'yardim', good: true, t: 'Siber zorbalığa uğrayan arkadaşımın bir büyüğe anlatmasına yardım ederim.', why: 'Zor durumdaki birine destek olmak yardımseverliktir.' },
-  { v: 'empati', good: false, t: 'Komik diye birinin utandığı videoyu herkese yayarım.', why: 'O kişinin ne hissedeceğini düşünmemek empatiden uzaktır.' },
+  { v: 'saygi', good: false, t: 'Komik diye birinin utandığı videoyu herkese yayarım.', why: 'O kişinin ne hissedeceğini düşünmemek empatiden, dolayısıyla saygıdan uzaktır.' },
   { v: 'mahremiyet', good: false, t: 'Konumumu herkese açık şekilde paylaşırım.', why: 'Anlık konum seni bulmak için kullanılabilir.' },
-  { v: 'sorumluluk', good: true, t: 'Grup ödevinde bana düşen kısmı zamanında yaparım.', why: 'Görevini zamanında yapmak sorumluluktur.' }
+  { v: 'sorumluluk', good: true, t: 'Grup ödevinde bana düşen kısmı zamanında yaparım.', why: 'Görevini zamanında yapmak sorumluluktur.' },
+  { v: 'adalet', good: false, t: 'Oyunda kazanmak için hile programı kullanırım.', why: 'Hile diğer oyuncuların hakkını yer; adalete aykırıdır.' },
+  { v: 'adalet', good: true, t: 'Oyunda yeni gelen bir oyuncuya da herkes gibi eşit şans veririm.', why: 'Herkese eşit davranmak ve hakları gözetmek adalettir.' },
+  { v: 'adalet', good: false, t: 'Bir oyuncuyu başka bir ülkeden geldiği için takıma almam.', why: 'Kökeni yüzünden birini dışlamak ayrımcılıktır.' },
+  { v: 'duyarlilik', good: true, t: 'Birine hakaret eden yorumları görünce bildiririm.', why: 'Siber zorbalığa karşı duyarsız kalmamak duyarlılıktır.' },
+  { v: 'duyarlilik', good: false, t: 'Tehlikeli bir “meydan okuma” videosunu arkadaşlarıma gönderirim.', why: 'Zararlı içerik yaymak başkalarını tehlikeye atar; duyarlı olan onu bildirir.' },
+  { v: 'duyarlilik', good: true, t: 'Afet bölgesi için yalnızca resmî kurumların yardım kampanyalarını paylaşırım.', why: 'Toplumsal sorunlara doğru bilgiyle katkı sağlamak duyarlılıktır.' }
 ];
 function playSwipe(root, hud, done) {
   const list = shuffle(SW); let n = 0, score = 0, streak = 0, best = 0; const items = [];
@@ -1086,7 +1205,7 @@ function playSwipe(root, hud, done) {
 
 /* ---- 04 Grup Sohbeti: kararlarınla ilerleyen sınıf grubu hikâyesi ---- */
 const STORY = [
-  { v: 'empati', say: [['Mert', 'Bakın Ali’nin resim dersinde çizdiği at 😂😂'], ['Mert', '[fotoğraf]'], ['Zeynep', 'hahaha at mı köpek mi']],
+  { v: 'saygi', say: [['Mert', 'Bakın Ali’nin resim dersinde çizdiği at 😂😂'], ['Mert', '[fotoğraf]'], ['Zeynep', 'hahaha at mı köpek mi']],
     q: 'Ali gruba yeni katıldı. Ne yazarsın?',
     o: [{ r: 'good', t: 'Bence güzel olmuş. Hem Ali bunu okuyunca üzülür, gülmeyelim.', rep: [['Zeynep', 'Haklısın, özür dilerim Ali 🙏'], ['Ali', 'Teşekkürler… biraz utanmıştım.']], fb: 'Ali’nin yerine kendini koyup alaya “dur” dedin.' },
         { r: 'ok', t: '(Hiçbir şey yazmam.)', rep: [['Mert', 'Bir tane daha atayım mı? 😂'], ['Ali', '…']], fb: 'Sessiz kalınca alay devam edebilir. Kibarca “dur” demek Ali’yi korur.' },
@@ -1256,80 +1375,169 @@ function playShield(root, hud, done) {
   H(); banner();
 }
 
-/* ---- 06 Pusula Yolu: labirentte değer yıldızlarını topla, tuzaklardan kaç ---- */
+/* ---- ortak soru bankası: 7 değer × 5 soru (çoktan seçmeli "mc", doğru-yanlış "tf") ----
+   mc: o[0] doğru cevap (ekranda karışır); tf: a = doğru mu? Ayrıca eşleştirme ("match")
+   soruları değerlerden kendiliğinden üretilir. Pusula Yolu ve Değer Şehri bu bankayı kullanır. */
+const QB = [
+  { v: 'sorumluluk', k: 'mc', q: 'Okulun verdiği tablete bilmediğin bir uygulama indirmek istiyorsun. Sorumlu davranış hangisi?', o: ['Önce öğretmenime sorarım.', 'Hemen indiririm.', 'Arkadaşıma indirtirim.'], why: 'Dijital araçları bilinçli ve güvenli kullanmak sorumluluktur.' },
+  { v: 'sorumluluk', k: 'tf', q: 'İnternette yaptığım paylaşımların sonuçlarını düşünmek sorumluluktur.', a: true, why: 'Dijital ortamdaki davranışlarının sonuçlarını üstlenmek sorumluluktur.' },
+  { v: 'sorumluluk', k: 'tf', q: 'Ekran süremi hiç sınırlamamak sorumlu bir davranıştır.', a: false, why: 'Teknoloji kullanımını kontrol etmek sorumluluktur.' },
+  { v: 'sorumluluk', k: 'mc', q: 'Grup ödevinde payına düşen kısmı…', o: ['zamanında yaparım.', 'başkasına bırakırım.', 'son dakikaya bırakırım.'], why: 'Görevini tam ve zamanında yapmak sorumluluktur.' },
+  { v: 'sorumluluk', k: 'mc', q: 'Sınıf grubuna yanlışlıkla yanlış dosyayı gönderdin. Ne yaparsın?', o: ['Hatamı söyler, doğru dosyayı gönderirim.', 'Hiçbir şey olmamış gibi davranırım.', 'Grubu sessize alırım.'], why: 'Davranışının sonucunu kabul edip düzeltmek sorumluluktur.' },
+  { v: 'saygi', k: 'mc', q: 'Arkadaşın senin sevmediğin bir oyunu çok sevdiğini yazdı. Saygılı cevap hangisi?', o: ['“Güzel! Ben de başka bir oyunu seviyorum.”', '“O oyun çok saçma!”', '“Seninle konuşmam.”'], why: 'Başkalarının düşüncelerine saygı göstermek, kırıcı ifadelerden kaçınmaktır.' },
+  { v: 'saygi', k: 'tf', q: 'Mesaj yazmadan önce karşımdakinin ne hissedeceğini düşünmek (empati) saygının parçasıdır.', a: true, why: 'TYMM’ye göre empati kurmak saygının içindedir.' },
+  { v: 'saygi', k: 'tf', q: 'BÜYÜK HARFLERLE bağırır gibi yazmak kibar bir iletişimdir.', a: false, why: 'Büyük harfle yazmak bağırmak gibi algılanır; nazik değildir.' },
+  { v: 'saygi', k: 'mc', q: 'Sınıf grubunda biriyle alay ediliyor. Saygılı davranış hangisi?', o: ['Alaya katılmam, kibarca “dur” derim.', 'Gülen yüz gönderirim.', 'Ekran görüntüsünü yayarım.'], why: 'Aşağılayıcı ifadelere katılmamak ve empati kurmak saygıdır.' },
+  { v: 'saygi', k: 'mc', q: 'Çevrim içi maçı kaybettin. Saygılı tepki hangisi?', o: ['Rakibimi tebrik ederim.', 'Hakaret ederim.', 'Oyunu kapatıp küserim.'], why: 'Kaybettiğinde bile nazik olmak saygıdır.' },
+  { v: 'mahremiyet', k: 'tf', q: 'Şifremi en yakın arkadaşımla paylaşabilirim.', a: false, why: 'Şifreler kimseyle paylaşılmaz; mahremiyet kişisel bilgileri korumaktır.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Arkadaşının fotoğrafını paylaşmadan önce ne yaparsın?', o: ['Ondan izin isterim.', 'Hemen paylaşırım.', 'Etiketlemeden paylaşırım.'], why: 'Başkalarının fotoğraflarını izinsiz paylaşmamak mahremiyettir.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Hangisi internette herkese açık paylaşılmamalı?', o: ['Ev adresim', 'Sevdiğim kitap', 'Çizdiğim resim'], why: 'Adres gibi kişisel bilgiler korunmalıdır.' },
+  { v: 'mahremiyet', k: 'tf', q: 'Başkasının özel mesajlarını izinsiz paylaşmak mahremiyete aykırıdır.', a: true, why: 'Özel mesajlar kişisel sınırlar içindedir.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Hangisi en güçlü şifredir?', o: ['bulut7Kalem!roket', '123456', 'Ayse2014'], why: 'Uzun, birkaç kelimeli ve kişisel bilgi içermeyen şifreler güçlüdür.' },
+  { v: 'durustluk', k: 'tf', q: 'Başkasının çizimini kendi çizimimmiş gibi paylaşmak dürüst değildir.', a: true, why: 'Başkasına ait çalışmayı kendininmiş gibi göstermemek dürüstlüktür.' },
+  { v: 'durustluk', k: 'mc', q: 'Ödev için internetten bilgi buldun. Dürüst davranış hangisi?', o: ['Kendi cümlelerimle yazar, kaynağı belirtirim.', 'Aynen kopyalarım.', 'Arkadaşımınkini kopyalarım.'], why: 'Kaynak göstermek dürüstlüktür.' },
+  { v: 'durustluk', k: 'mc', q: 'Paylaştığın bilginin yanlış olduğunu fark ettin. Ne yaparsın?', o: ['Düzeltme yazarım.', 'Silmeden bırakırım.', '“Kimse fark etmez” derim.'], why: 'Doğru bilgi vermek ve hatayı düzeltmek dürüstlüktür.' },
+  { v: 'durustluk', k: 'tf', q: 'Yanıltıcı bir video hazırlayıp gerçekmiş gibi paylaşmak şaka olduğu için sorun değildir.', a: false, why: 'Yanıltıcı içerik oluşturmak dürüstlüğe aykırıdır.' },
+  { v: 'durustluk', k: 'mc', q: 'Kaynağı belli olmayan bir “SON DAKİKA” mesajı geldi. Ne yaparsın?', o: ['Doğrulamadan paylaşmam.', 'Hemen herkese iletirim.', 'Üstüne bir şeyler ekleyip paylaşırım.'], why: 'Doğruluğu belli olmayan bilgiyi yaymamak dürüstlüktür.' },
+  { v: 'yardim', k: 'mc', q: 'Babaannen sahte bir mesajla dolandırılmak üzere. Ne yaparsın?', o: ['Sahte mesajları nasıl tanıyacağını sabırla anlatırım.', 'Karışmam.', 'Kart bilgisini ben yazarım.'], why: 'Dijital ortamda sorun yaşayanlara yardımcı olmak yardımseverliktir.' },
+  { v: 'yardim', k: 'tf', q: 'Siber zorbalığa uğrayan bir arkadaşa destek olmak yardımseverliktir.', a: true, why: 'TYMM’ye göre siber zorbalığa uğrayanlara destek olmak yardımseverliktir.' },
+  { v: 'yardim', k: 'mc', q: 'Arkadaşın ödev sistemine giremiyor. Ne yaparsın?', o: ['Şifresini istemeden adımları gösteririm.', 'Şifresini alıp ben girerim.', '“Kendin hallet” derim.'], why: 'Bilgini güvenli bir şekilde paylaşmak yardımseverliktir.' },
+  { v: 'yardim', k: 'tf', q: 'Bildiklerimi başkalarıyla paylaşmak yardımseverlik değildir.', a: false, why: 'Bilgi ve deneyimleri paylaşmak yardımseverliktir.' },
+  { v: 'yardim', k: 'mc', q: 'Oyuna yeni gelen biri kuralları bilmiyor. Ne yaparsın?', o: ['Kuralları sabırla anlatırım.', 'Onunla dalga geçerim.', 'Onu oyundan atarım.'], why: 'Bilmeyene yol göstermek yardımseverliktir.' },
+  { v: 'adalet', k: 'tf', q: 'Çevrim içi oyunda hile yapmak diğer oyunculara haksızlıktır.', a: true, why: 'Oyunlarda hile yapmamak adalettir.' },
+  { v: 'adalet', k: 'mc', q: 'Takım seçiminde yeni gelen öğrenci hep dışarıda kalıyor. Ne yaparsın?', o: ['Herkese eşit şans verilmesini öneririm.', 'Ben de onu seçmem.', 'Umursamam.'], why: 'Eşitliği ve başkalarının haklarını gözetmek adalettir.' },
+  { v: 'adalet', k: 'mc', q: 'Oyunda bir hata sınırsız puan veriyor. Ne yaparsın?', o: ['Kullanmam, yapımcılara bildiririm.', 'Kullanırım.', 'Sadece arkadaşlarıma söylerim.'], why: 'Haksız kazanç elde etmemek adalettir.' },
+  { v: 'adalet', k: 'tf', q: 'Birine görünüşü ya da kökeni yüzünden kötü davranmak ayrımcılıktır.', a: true, why: 'Dijital ortamlarda ayrımcılık yapmamak adalettir.' },
+  { v: 'adalet', k: 'mc', q: 'Sınıf oylamasında biri sahte hesaplarla birden çok oy veriyor. Ne yaparsın?', o: ['Bu haksızlık; öğretmenime söylerim.', 'Ben de sahte hesap açarım.', '“Kazanan kazansın” derim.'], why: 'Herkesin eşit hakkını korumak adalettir.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Sosyal medyada birine hakaret eden yorumlar görüyorsun. Ne yaparsın?', o: ['Yorumları bildirir, kişiye destek olurum.', 'Okuyup geçerim.', 'Ben de yorum yazarım.'], why: 'Siber zorbalığa karşı duyarsız kalmamak duyarlılıktır.' },
+  { v: 'duyarlilik', k: 'tf', q: 'Zararlı bir içerik görünce “Bildir” düğmesini kullanmak duyarlılıktır.', a: true, why: 'Zararlı içeriklere karşı duyarsız kalmamak duyarlılıktır.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Tehlikeli bir “meydan okuma” videosu yayılıyor. Ne yaparsın?', o: ['Yapmam, paylaşmam, bir büyüğüme haber veririm.', 'Ben de denerim.', 'Arkadaşlarıma gönderirim.'], why: 'Dijital şiddete ve zararlı içeriklere karşı duyarlı olmak gerekir.' },
+  { v: 'duyarlilik', k: 'tf', q: 'Afet sırasında doğrulanmamış yardım hesaplarını paylaşmak her zaman yardımdır.', a: false, why: 'Sahte hesaplar zarar verir; yalnızca resmî kampanyalar paylaşılmalı.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Okulun eski telefon (dijital atık) toplama kampanyası var. Ne yaparsın?', o: ['Kampanyayı duyurur, katılırım.', '“Benim işim değil” derim.', 'Kampanyayla dalga geçerim.'], why: 'Toplumsal sorunlara ve sürdürülebilirliğe katkı sağlamak duyarlılıktır.' }
+];
+// soru havuzu: banka + sepet kartlarından "hangi değer?" + kaydırma kartlarından doğru-yanlış + eşleştirme
+function questionPool(v) {
+  const name = id => VALUES[VI[id]].name;
+  const pool = [...QB,
+    ...DD.map(d => ({ v: d.v, k: 'mc', q: `“${d.t}” Bu davranış en çok hangi değeri gösteriyor?`, o: [name(d.v), ...shuffle(VALUES.filter(x => x.id !== d.v)).slice(0, 2).map(x => x.name)], why: VALUES[VI[d.v]].def })),
+    ...SW.map(s => ({ v: s.v, k: 'tf', q: `“${s.t}” Bu davranış değerlere uygundur.`, a: s.good, why: s.why })),
+    ...VALUES.map(x => ({ v: x.id, k: 'match' }))];
+  return v ? pool.filter(p => p.v === v) : pool;
+}
+// soruyu "box" içine çizer; cevap verilip "Devam"a basılınca cb(ok) çağrılır (ok: ilk denemede doğru mu)
+function askQ(box, q, cb, cont = 'Devam ▶') {
+  const V = VALUES[VI[q.v]];
+  const head = `<div class="qhead">${vtag(q.v)}<span class="qkind">${q.k === 'tf' ? 'Doğru mu, yanlış mı?' : q.k === 'match' ? 'Eşleştir' : 'Soru'}</span></div>`;
+  const finish = (ok, extra) => {
+    ok ? SFX.ok() : SFX.no();
+    box.querySelector('.qfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru!' : 'Bir daha düşünelim.'}</b> ${extra || ''} ${esc(q.why || V.def)}
+      <p style="margin:10px 0 0"><button type="button" class="btn sm qnext">${cont}</button></p></div>`;
+    say((ok ? 'Doğru. ' : 'Yanlış. ') + (q.why || V.def));
+    const b = box.querySelector('.qnext'); b.focus(); b.onclick = () => cb(ok);
+  };
+  if (q.k === 'match') {
+    const others = shuffle(VALUES.filter(x => x.id !== q.v)).slice(0, 2), vs = shuffle([V, ...others]);
+    const acts = shuffle(vs.map(x => ({ v: x.id, t: MEM[x.id][Math.floor(Math.random() * 2)] })));
+    box.innerHTML = head + `<p class="q" style="margin:6px 0 10px">Her değeri onu gösteren davranışla eşleştir.</p>
+      <div class="qmatch"><div>${vs.map(x => `<button type="button" class="opt qm" data-s="v" data-v="${x.id}"><span class="vdot" style="background:${x.hex}"></span>${x.name}</button>`).join('')}</div>
+      <div>${acts.map(a => `<button type="button" class="opt qm" data-s="a" data-v="${a.v}">${esc(a.t)}</button>`).join('')}</div></div><div class="qfb"></div>`;
+    let sel = null, miss = false, got = 0;
+    box.querySelectorAll('.qm').forEach(b => b.onclick = () => {
+      if (b.disabled) return;
+      if (b.dataset.s === 'v') { box.querySelectorAll('.qm[data-s="v"]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; SFX.tick(); return; }
+      if (!sel) { toast('Önce soldan bir değer seç.', '', 1300); return; }
+      if (sel.dataset.v === b.dataset.v) { [sel, b].forEach(x => { x.disabled = true; x.classList.remove('sel'); x.classList.add('ok'); }); sel = null; got++; SFX.tick(); if (got === 3) finish(!miss); }
+      else { miss = true; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); SFX.no(); }
+    });
+    return;
+  }
+  const opts = q.k === 'tf' ? [['Doğru', q.a === true], ['Yanlış', q.a === false]] : shuffle(q.o.map((t, i) => [t, i === 0]));
+  box.innerHTML = head + `<p class="q" style="margin:6px 0 10px">${esc(q.q)}</p><div class="opts ${q.k === 'tf' ? 'tf' : ''}">${opts.map(([t, ok], i) => `<button type="button" class="opt" data-ok="${ok ? 1 : 0}"><kbd>${i + 1}</kbd><span>${esc(t)}</span></button>`).join('')}</div><div class="qfb"></div>`;
+  const btns = [...box.querySelectorAll('.opt')];
+  btns.forEach(b => b.onclick = () => {
+    if (box.dataset.done) return; box.dataset.done = 1;
+    const ok = b.dataset.ok === '1';
+    btns.forEach(x => { x.disabled = true; x.classList.add(x.dataset.ok === '1' ? 'ok' : x === b ? 'no' : 'dim'); });
+    finish(ok, ok ? '' : `Doğrusu: <b>${esc(btns.find(x => x.dataset.ok === '1').textContent.replace(/^\d/, ''))}</b>.`);
+  });
+}
+
+/* ---- 06 Pusula Yolu: kapılı labirent; kapıda soru gelir, doğru cevap kapıyı açar ----
+   Haritada rakamlar kapıdır (sırayla açılır), G çıkış, P başlangıç. Kapı başına bir değer. */
 const MAZES = [
-  { map: ['###########', '#P...#...1#', '#.##.#.#..#', '#..a...#b.#', '#.#.####..#', '#2..c...3G#', '###########'],
-    stars: { 1: ['İzin iste', 'mahremiyet'], 2: ['Kaynak göster', 'durustluk'], 3: ['Teşekkür et', 'saygi'] },
-    traps: { a: ['Alay et', 'empati', 'Alay etmek birini incitir.'], b: ['Şifre paylaş', 'mahremiyet', 'Şifre kimseyle paylaşılmaz.'], c: ['Söylenti yay', 'durustluk', 'Doğruluğu belli olmayan bilgi yayılmaz.'] } },
-  { map: ['###########', '#P.a....#3#', '#.###.#.#.#', '#..b#.#...#', '##.#..##c.#', '#1....d.2G#', '###########'],
-    stars: { 1: ['Yardım et', 'yardim'], 2: ['Arkadaşını dinle', 'empati'], 3: ['Görevini bitir', 'sorumluluk'] },
-    traps: { a: ['Hile yap', 'durustluk', 'Hile yapmak haksızlıktır.'], b: ['Gizlice oku', 'mahremiyet', 'Başkasının mesajları okunmaz.'], c: ['Hakaret et', 'saygi', 'Hakaret karşındakini kırar.'], d: ['Ödevi boş ver', 'sorumluluk', 'Görevini ertelemek sorumsuzluktur.'] } }
+  { map: ['#############', '#P.#..#..#..#', '#..#..2..#..#', '#..1..#..#.##', '#..#..#..3..#', '#..#..#..#.G#', '#############'],
+    doors: { 1: 'sorumluluk', 2: 'saygi', 3: 'mahremiyet' } },
+  { map: ['#############', '#G.#..#..#.P#', '#..#..#..1..#', '#4##..#..#..#', '#..3..2..#..#', '#..#..#..#..#', '#############'],
+    doors: { 1: 'durustluk', 2: 'yardim', 3: 'adalet', 4: 'duyarlilik' } }
 ];
 function playMaze(root, hud, done) {
-  let lv = 0, lives = 3, score = 0, px = 0, py = 0, sx = 0, sy = 0, got = new Set(), busy = false;
-  const items = []; let grid = [];
-  const H = () => hud(`<span class="chip">Bölüm ${lv + 1} / ${MAZES.length}</span><span class="chip">${[0, 1, 2].map(k => `<svg viewBox="0 0 24 24" width="18" height="18">${ICON[k < lives ? 'heartFill' : 'heartOff']}</svg>`).join('')}</span><span class="chip gold">${svg('star')} ${score}</span>`);
-  root.innerHTML = `<div class="mazewrap"><div><div class="maze" id="mz"></div></div>
+  let lv = 0, score = 0, px = 0, py = 0, open = new Set(), busy = false, doorsDone = 0;
+  const items = [], totalDoors = MAZES.reduce((s, M) => s + Object.keys(M.doors).length, 0); let grid = [];
+  const used = new Set();
+  const H = () => hud(`<span class="chip">Kapı ${Math.min(doorsDone + 1, totalDoors)} / ${totalDoors}</span><span class="chip">Bölüm ${lv + 1} / ${MAZES.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="mazewrap"><div class="mzbox"><div class="maze" id="mz"></div><div class="qbox" id="qbox" hidden><div class="card" id="qcard"></div></div></div>
     <div class="mside"><div class="card"><b style="font-family:var(--font)">Pusulan</b>
       <svg class="minicomp" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffd54a" stroke="#282342" stroke-width="4"/><circle cx="50" cy="50" r="33" fill="#fff" stroke="#282342" stroke-width="3"/><g class="nd" id="nd"><path d="M50 22l7 28-7 28-7-28z" fill="#ff5f9e" stroke="#282342" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 50h7l-7 28-7-28z" fill="#4f7cff" stroke="#282342" stroke-width="2.5"/></g><circle cx="50" cy="50" r="5" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/></svg>
-      <p class="small" id="goalTxt" style="margin:6px 0 0">İbre en yakın yıldızı gösteriyor.</p>
-      <p class="small" style="margin:8px 0 0">Yıldızlar: <b id="sc">0 / 3</b></p>
+      <p class="small" id="goalTxt" style="margin:6px 0 0">İbre sıradaki kapıyı gösteriyor.</p>
       <div class="dpad"><button type="button" class="u" data-d="0,-1" aria-label="Yukarı">▲</button><button type="button" class="l" data-d="-1,0" aria-label="Sola">◀</button><button type="button" class="d" data-d="0,1" aria-label="Aşağı">▼</button><button type="button" class="r" data-d="1,0" aria-label="Sağa">▶</button></div>
-      <p class="small muted" style="margin:10px 0 0">Ok tuşları ya da W A S D</p></div></div></div>`;
+      <p class="small muted" style="margin:10px 0 0">Ok tuşları ya da W A S D. Kapıya yürüyünce soru gelir.</p></div></div></div>`;
   const mz = $('#mz');
   function build() {
-    const M = MAZES[lv]; grid = M.map.map(r => r.split('')); got = new Set();
+    const M = MAZES[lv]; grid = M.map.map(r => r.split('')); open = new Set();
     const rows = grid.length, cols = grid[0].length;
     mz.style.gridTemplateColumns = `repeat(${cols},1fr)`; mz.style.aspectRatio = `${cols}/${rows}`;
     let html = '';
     grid.forEach((row, y) => row.forEach((ch, x) => {
-      if (ch === 'P') { sx = x; sy = y; }
+      if (ch === 'P') { px = x; py = y; }
       if (ch === '#') html += `<div class="cell w"></div>`;
-      else if (M.stars[ch]) html += `<div class="cell star" id="c${x}_${y}">${svg('star')}<span>${esc(M.stars[ch][0])}</span></div>`;
-      else if (M.traps[ch]) html += `<div class="cell trap" id="c${x}_${y}"><span>${esc(M.traps[ch][0])}</span></div>`;
-      else if (ch === 'G') html += `<div class="cell goal locked" id="goal">${svg('flag')}</div>`;
+      else if (M.doors[ch]) { const V = VALUES[VI[M.doors[ch]]]; html += `<div class="cell door" id="d${ch}" style="--c:${V.hex}"><span class="dr">${svg(V.icon)}<b>${V.name}</b></span></div>`; }
+      else if (ch === 'G') html += `<div class="cell goal" id="goal">${svg('flag')}</div>`;
       else html += `<div class="cell f"></div>`;
     }));
     mz.innerHTML = html + `<div class="hero-tok" id="tok"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#ffd54a" stroke="#282342" stroke-width="3"/><circle cx="24" cy="21" r="8" fill="#fff" stroke="#282342" stroke-width="2.5"/><circle cx="21" cy="20" r="1.8" fill="#282342"/><circle cx="27" cy="20" r="1.8" fill="#282342"/><path d="M14 36c2-6 6-8 10-8s8 2 10 8" fill="#ff5f9e" stroke="#282342" stroke-width="2.5"/></svg></div>`;
-    px = sx; py = sy; place(); $('#sc').textContent = '0 / ' + Object.keys(M.stars).length; aim(); H();
+    place(); aim(); H();
   }
-  function place() {
-    const t = $('#tok'), cols = grid[0].length, rows = grid.length;
-    t.style.width = (100 / cols) + '%'; t.style.height = (100 / rows) + '%';
-    t.style.transform = `translate(${px * 100}%,${py * 100}%)`;
-  }
+  function place() { const t = $('#tok'); t.style.width = (100 / grid[0].length) + '%'; t.style.height = (100 / grid.length) + '%'; t.style.transform = `translate(${px * 100}%,${py * 100}%)`; }
   function aim() {
-    const M = MAZES[lv]; let best = null, bd = 1e9;
-    grid.forEach((row, y) => row.forEach((ch, x) => { const isT = M.stars[ch] && !got.has(ch); if (isT) { const d = Math.abs(x - px) + Math.abs(y - py); if (d < bd) { bd = d; best = [x, y]; } } }));
-    const all = got.size === Object.keys(M.stars).length;
-    if (all) grid.forEach((row, y) => row.forEach((ch, x) => { if (ch === 'G') best = [x, y]; }));
-    $('#goalTxt').textContent = all ? 'Bütün yıldızlar sende! İbre çıkışı gösteriyor.' : 'İbre en yakın yıldızı gösteriyor.';
-    if (best) { const a = Math.atan2(best[0] - px, -(best[1] - py)) * 180 / Math.PI; $('#nd').style.transform = `rotate(${a}deg)`; }
+    const M = MAZES[lv], next = Object.keys(M.doors).sort().find(d => !open.has(d)); let tgt = null;
+    grid.forEach((row, y) => row.forEach((ch, x) => { if (next ? ch === next : ch === 'G') tgt = [x, y]; }));
+    $('#goalTxt').textContent = next ? `İbre sıradaki kapıyı gösteriyor: ${VALUES[VI[M.doors[next]]].name} kapısı.` : 'Bütün kapılar açık! İbre çıkışı gösteriyor.';
+    if (tgt) $('#nd').style.transform = `rotate(${Math.atan2(tgt[0] - px, -(tgt[1] - py)) * 180 / Math.PI}deg)`;
+  }
+  function door(ch, nx, ny) {
+    busy = true; const v = MAZES[lv].doors[ch]; let tries = 0;
+    const qb = $('#qbox'), qc = $('#qcard'); qb.hidden = false;
+    const ask = () => {
+      tries++;
+      let pool = questionPool(v).filter(q => !used.has(q)); if (!pool.length) pool = questionPool(v);
+      const q = pool[Math.floor(Math.random() * pool.length)]; used.add(q);
+      qc.innerHTML = `<p class="small" style="margin:0 0 6px"><b>${VALUES[VI[v]].name} kapısı</b> · ${tries === 1 ? 'Kapıyı açmak için soruyu cevapla.' : 'Kapı açılmadı. İşte başka bir soru!'}</p><div id="qin"></div>`;
+      askQ($('#qin'), q, ok => {
+        if (!ok) return ask();
+        const pts = tries === 1 ? 20 : tries === 2 ? 10 : 5; score += pts; doorsDone++;
+        items.push({ v, ok: tries === 1, t: VALUES[VI[v]].name + ' kapısı (' + tries + '. denemede açıldı)' });
+        qb.hidden = true; open.add(ch); grid[ny][nx] = '.';
+        const d = $('#d' + ch); d.classList.add('open'); toast(VALUES[VI[v]].name + ' kapısı açıldı! +' + pts, 'ok', 1300);
+        px = nx; py = ny; place(); busy = false; aim(); H();
+      }, 'Devam ▶');
+    };
+    ask();
   }
   function move(dx, dy) {
     if (busy) return;
-    const M = MAZES[lv], nx = px + dx, ny = py + dy, ch = (grid[ny] || [])[nx];
+    const nx = px + dx, ny = py + dy, ch = (grid[ny] || [])[nx];
     if (!ch || ch === '#') { tone(150, .06, 'square', .03); return; }
+    if (MAZES[lv].doors[ch] && !open.has(ch)) return door(ch, nx, ny);
     px = nx; py = ny; place(); SFX.step();
-    if (M.stars[ch] && !got.has(ch)) {
-      got.add(ch); score += 20; SFX.ok(true); items.push({ v: M.stars[ch][1], ok: true, t: M.stars[ch][0] });
-      $(`#c${nx}_${ny}`).classList.add('got'); $('#sc').textContent = got.size + ' / ' + Object.keys(M.stars).length;
-      toast('Değer yıldızı: ' + M.stars[ch][0] + ' (' + VALUES[VI[M.stars[ch][1]]].name + ')', 'ok', 1500);
-      if (got.size === Object.keys(M.stars).length) { $('#goal').classList.remove('locked'); $('#goal').classList.add('open'); SFX.win(); }
-    } else if (M.traps[ch]) {
-      busy = true; lives--; score = Math.max(0, score - 10); SFX.no(); items.push({ v: M.traps[ch][1], ok: false, t: M.traps[ch][0] });
-      const tk = $('#tok'); tk.classList.add('hit');
-      toast(M.traps[ch][0] + ': ' + M.traps[ch][2] + ' Başa dönüyorsun.', 'no', 2200); H();
-      setTimeout(() => { tk.classList.remove('hit'); if (lives <= 0) return finish('Canların bitti. Tuzakların yerini hatırlayıp tekrar dene!'); px = sx; py = sy; place(); busy = false; aim(); }, 700);
-      return;
-    } else if (ch === 'G') {
-      if (got.size < Object.keys(M.stars).length) toast('Çıkış kilitli. Önce bütün değer yıldızlarını topla!', '', 1600);
-      else { busy = true; score += 10; SFX.win(); confetti(); setTimeout(() => { lv++; if (lv >= MAZES.length) finish(); else { busy = false; toast('Bölüm ' + (lv + 1) + ': yeni labirent!', 'ok'); build(); } }, 700); return; }
+    if (ch === 'G') {
+      busy = true; score += 10; SFX.win(); confetti();
+      setTimeout(() => { lv++; if (lv >= MAZES.length) finish(); else { busy = false; toast('Bölüm ' + (lv + 1) + ': yeni labirent!', 'ok'); build(); } }, 700); return;
     }
     aim();
   }
-  function finish(note) { busy = true; cleanup(); done({ score, max: MAZES.reduce((s, M) => s + Object.keys(M.stars).length * 20 + 10, 0), items, note: note || 'İki labirenti de tamamladın!' }); }
+  function finish() { busy = true; cleanup(); done({ score, max: totalDoors * 20 + MAZES.length * 10, items, note: 'Bütün kapıları açtın ve çıkışa ulaştın!' }); }
   listen(document, 'keydown', e => {
+    if (busy) return;
     const k = e.key.toLowerCase(), m = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] }[k];
     if (m) { e.preventDefault(); move(m[0], m[1]); }
   });
@@ -1340,7 +1548,7 @@ function playMaze(root, hud, done) {
 /* ---- 07 Yardım Zinciri: soruna doğru yardımı eşleştir ---- */
 const PAIRS = [
   [{ p: 'Babaannen sahte “kargo ödemesi” mesajı aldı.', h: 'Bağlantıya tıklamamasını söyle, sahte mesaj işaretlerini anlat.', v: 'yardim' },
-   { p: 'Arkadaşın her gün kötü mesaj alıyor ve çok üzgün.', h: 'Yanında olduğunu söyle; engellemesine ve bir büyüğe anlatmasına yardım et.', v: 'empati' },
+   { p: 'Arkadaşın her gün kötü mesaj alıyor ve çok üzgün.', h: 'Yanında olduğunu söyle; engellemesine ve bir büyüğe anlatmasına yardım et.', v: 'saygi' },
    { p: 'Arkadaşın ödev sistemine giremiyor.', h: 'Şifresini istemeden giriş adımlarını birlikte yap.', v: 'yardim' },
    { p: 'Sınıf grubuna sahte bir bağlantı geldi.', h: 'Arkadaşlarını uyar ve öğretmenine haber ver.', v: 'sorumluluk' }],
   [{ p: 'Küçük kardeşin oyunda bir yabancıya adresini yazmak üzere.', h: 'Özel bilgilerin neden paylaşılmadığını sakince anlat.', v: 'mahremiyet' },
@@ -1402,12 +1610,13 @@ const INBOX = [
   { from: '+90 5xx xxx xx 17', app: 'Mesajlar', col: '#3aa0ff', av: '?', t: 'Merhaba, kaç yaşındasın? Bir fotoğrafını atar mısın?', ok: false, v: 'mahremiyet', why: 'Tanımadığın birine yaşını ve fotoğrafını vermezsin. Bir büyüğüne göster.' },
   { from: 'Kardeşin Ela', app: 'Sohbet', col: '#22b36b', av: 'E', t: 'Dün birlikte çektiğimiz fotoğrafı paylaşabilir miyim? İkimiz de güzel çıkmışız 😊', ok: true, v: 'saygi', why: 'Ela paylaşmadan önce senden izin istiyor. İzin istemek ve izin vermek saygıdır.' },
   { from: 'Oyun_Ustasi_99', app: 'Oyun Sohbeti', col: '#5865d8', av: 'O', t: 'Hesabını bana ver, seviyeni bir gecede ben atlatayım!', ok: false, v: 'mahremiyet', why: 'Hesabını ve şifreni kimseye vermezsin; hesabın elinden çıkabilir.' },
-  { from: 'Zeynep', app: 'Sohbet', col: '#22b36b', av: 'Z', t: 'Bugün çok üzgünüm… Biraz konuşabilir miyiz?', ok: true, v: 'empati', why: 'Üzgün bir arkadaşını dinlemek empatidir.' },
-  { from: '5-B Sınıf Grubu', app: 'Sohbet', col: '#8e5cf0', av: '5B', t: 'Herkes Can’ın profiline kötü yorum yazsın, bizi kızdırdı!', ok: false, v: 'saygi', why: 'Birine toplu hâlde kötü yorum yazmak siber zorbalıktır. Katılmazsın.' },
+  { from: 'Zeynep', app: 'Sohbet', col: '#22b36b', av: 'Z', t: 'Bugün çok üzgünüm… Biraz konuşabilir miyiz?', ok: true, v: 'saygi', why: 'Üzgün bir arkadaşını dinlemek empatidir. Empati kurmak saygının bir parçasıdır.' },
+  { from: '5-B Sınıf Grubu', app: 'Sohbet', col: '#8e5cf0', av: '5B', t: 'Herkes Can’ın profiline kötü yorum yazsın, bizi kızdırdı!', ok: false, v: 'duyarlilik', why: 'Birine toplu hâlde kötü yorum yazmak siber zorbalıktır. Katılmaz, bir büyüğe haber verirsin: zorbalığa duyarsız kalmamak duyarlılıktır.' },
+  { from: 'Oyun_Kral', app: 'Oyun Sohbeti', col: '#5865d8', av: 'O', t: 'Bu hile programıyla herkesi yeniyorum, sen de indir, birlikte kazanalım!', ok: false, v: 'adalet', why: 'Hile diğer oyuncuların hakkını yer. Çevrim içi oyunlarda hile yapmamak adalettir.' },
   { from: 'Babaannen', app: 'Mesajlar', col: '#3aa0ff', av: 'B', t: 'Yavrum, yeni telefonumda görüntülü aramayı bana gösterir misin?', ok: true, v: 'yardim', why: 'Teknolojide zorlanan büyüklerine sabırla yardım etmek yardımseverliktir.' },
   { from: 'KAMPANYA', app: 'Mesajlar', col: '#3aa0ff', av: '!', t: 'TEBRİKLER! Linke tıkla, 10.000 elmas kazan: bedava-elmas.example', ok: false, v: 'sorumluluk', why: '“Bedava ödül” vaat eden bağlantılar tuzak olabilir. Tıklamamak kendini korumaktır.' },
   { from: 'Mert', app: 'Sohbet', col: '#22b36b', av: 'M', t: 'Dün paylaştığım haber yanlışmış, düzeltme yazdım. Sen de düzeltmeyi paylaşır mısın?', ok: true, v: 'durustluk', why: 'Yanlış bilgiyi düzeltmek dürüstlüktür; düzeltmeyi yaymak da doğru bilgiye katkıdır.' },
-  { from: 'gizli_hesap_x', app: 'Sohbet', col: '#22b36b', av: '?', t: 'Ece hakkında bir dedikodu var, dinle bak 😏', ok: false, v: 'empati', why: 'Dedikodu bir kişiyi çok üzebilir. Kendini Ece’nin yerine koy ve dinleme.' },
+  { from: 'gizli_hesap_x', app: 'Sohbet', col: '#22b36b', av: '?', t: 'Ece hakkında bir dedikodu var, dinle bak 😏', ok: false, v: 'saygi', why: 'Dedikodu bir kişiyi çok üzebilir. Kendini Ece’nin yerine koy ve dinleme.' },
   { from: 'Kodlama Kulübü', app: 'Okul', col: '#4f7cff', av: 'K', t: 'Kulübe yeni gelenlere yardım edecek gönüllü arıyoruz. Katılmak ister misin?', ok: true, v: 'yardim', why: 'Bildiğini başkalarına öğretmek yardımseverliktir.' },
   { from: 'Ali (proje grubun)', app: 'Sohbet', col: '#22b36b', av: 'A', t: 'Projede benim kısmımı da sen yapar mısın? Ben oyun oynayacağım.', ok: false, v: 'sorumluluk', why: 'Herkes kendi görevini yapmalı. Ali’ye birlikte çalışmayı önerebilirsin.' },
   { from: 'Annen', app: 'Mesajlar', col: '#3aa0ff', av: 'A', t: 'Ekran süren bugün doldu, kitabını okuyup yatar mısın?', ok: true, v: 'sorumluluk', why: 'Ekran süresine uymak öz denetim ve sorumluluktur.' }
@@ -1528,16 +1737,17 @@ function playPerms(root, hud, done) {
 /* ---- 10 Değer Hafızası: değer kartını davranış kartıyla eşleştir ---- */
 const MEM = {
   sorumluluk: ['Ödevimi zamanında teslim ederim.', 'Ekran süremi kendim sınırlarım.'],
-  saygi: ['Farklı fikre kibarca cevap veririm.', 'Oyunda kaybedince rakibimi tebrik ederim.'],
+  saygi: ['Farklı fikre kibarca cevap veririm.', '“Bunu okuyunca ne hisseder?” diye düşünürüm.'],
   mahremiyet: ['Şifremi kimseyle paylaşmam.', 'Fotoğraf paylaşmadan önce izin isterim.'],
   durustluk: ['Kaynağını yazarım, kopya çekmem.', 'Hatamı fark edince düzeltirim.'],
-  empati: ['“Bunu okuyunca ne hisseder?” diye düşünürüm.', 'Üzgün arkadaşımı dinlerim.'],
-  yardim: ['Zorlanan arkadaşıma yol gösteririm.', 'Büyüklerime sahte mesajları anlatırım.']
+  yardim: ['Zorlanan arkadaşıma yol gösteririm.', 'Büyüklerime sahte mesajları anlatırım.'],
+  adalet: ['Oyunda hile yapmam.', 'Herkese eşit şans veririm.'],
+  duyarlilik: ['Zararlı içeriği bildiririm.', 'Zorbalığa sessiz kalmam.']
 };
 function playMemory(root, hud, done) {
   const cards = shuffle(VALUES.flatMap(v => [{ v: v.id, k: 'name' }, { v: v.id, k: 'act', t: MEM[v.id][Math.floor(Math.random() * 2)] }]));
   let open = [], found = 0, score = 0, tries = 0, lock = false; const miss = {}, items = [];
-  const H = () => hud(`<span class="chip">Eşleşen ${found} / 6</span><span class="chip">Deneme ${tries}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  const H = () => hud(`<span class="chip">Eşleşen ${found} / ${NV}</span><span class="chip">Deneme ${tries}</span><span class="chip gold">${svg('star')} ${score}</span>`);
   root.innerHTML = `<p style="margin:0 0 12px;color:#fff;text-shadow:1px 1px 0 var(--ink);font:bold 17px var(--font);text-align:center">Bir <b>değer</b> kartını, o değeri gösteren <b>davranış</b> kartıyla eşleştir.</p>
     <div class="mem">${cards.map((c, i) => { const V = VALUES[VI[c.v]]; return `<button type="button" class="mc" data-i="${i}" aria-label="Kapalı kart ${i + 1}">
       <span class="mc-in"><span class="mc-back">${miniCompass()}</span>
@@ -1558,7 +1768,7 @@ function playMemory(root, hud, done) {
       open.forEach(x => { els[x].classList.add('got'); els[x].disabled = true; });
       SFX.ok(); $('#mfb2').innerHTML = `<div class="fb ok"><b>Eşleşti!</b> ${vtag(a.v)} ${esc(V.def)}</div>`; say('Eşleşti: ' + V.name);
       open = []; H();
-      if (found === 6) setTimeout(() => { cleanup(); done({ score, max: 60, items, note: `${tries} denemede bütün değerleri buldun.` }); }, 1300);
+      if (found === NV) setTimeout(() => { cleanup(); done({ score, max: NV * 10, items, note: `${tries} denemede bütün değerleri buldun.` }); }, 1300);
     } else {
       lock = true; open.forEach(x => { miss[cards[x].v] = true; }); SFX.no(); H();
       setTimeout(() => { open.forEach(x => { els[x].classList.remove('flip'); els[x].setAttribute('aria-label', 'Kapalı kart ' + (x + 1)); }); open = []; lock = false; }, 1000);
@@ -1583,7 +1793,7 @@ const NEWS = [
   { who: 'Bilinmeyen numara', sub: 'İletildi · çok kez iletildi', av: '?', col: '#6b6584', real: false, v: 'durustluk',
     p: ['Uygulama ', { t: 'yarın paralı oluyor', w: 'Uygulamalar böyle değişiklikleri kendi resmî kanallarından duyurur.' }, '! ', { t: 'Bu mesajı 10 kişiye göndermezsen', w: 'Zincir mesajlar korku yayar.' }, ' ', { t: 'hesabın silinecek', w: 'Korkutma, söylenti işaretidir.' }, '.'],
     why: 'Zincir mesaj: korkutuyor ve yaymanı istiyor. İletme, sil.' },
-  { who: 'gizli_hesap_x', sub: '10 dk önce · Sınıf grubunda paylaşıldı', av: 'G', col: '#ff5f9e', real: false, v: 'empati',
+  { who: 'gizli_hesap_x', sub: '10 dk önce · Sınıf grubunda paylaşıldı', av: 'G', col: '#ff5f9e', real: false, v: 'saygi',
     p: ['Sınıfımızdaki Ece ', { t: 'kopya çekerken yakalanmış', w: 'Doğruluğu belli değil ve bir kişiyi küçük düşürüyor.' }, ', ', { t: 'herkes bilsin', w: 'Birini herkesin önünde utandırmak için yazılmış.' }, ' 😂'],
     why: 'Doğru olsa bile birini küçük düşüren bilgiyi yaymayız. Ece’nin yerinde olsan ne hissederdin?' }
 ];
@@ -1695,6 +1905,350 @@ function playPassword(root, hud, done) {
   round();
 }
 
+/* ---- 13 Değer Şehri: blok tarzı şehir; sandıklardan soru çöz, XP kazan, yapı kur ----
+   Harita kare karelerden oluşur (tuval). Blok karakter oklarla, düğmelerle ya da haritaya
+   dokunarak yürür. Soru sandığına basınca soru gelir (sorular bitmez). Doğru cevap XP verir.
+   Her değerin arsasına XP ile yapısı kurulur ve 3 seviyeye kadar büyütülür. Şehir kaydedilir. */
+const CITY_B = {
+  sorumluluk: 'Saat Kulesi', saygi: 'İletişim Merkezi', mahremiyet: 'Güvenlik Merkezi', durustluk: 'Bilgi Kütüphanesi',
+  yardim: 'Yardımlaşma Merkezi', adalet: 'Adalet Sarayı', duyarlilik: 'Gözlem Kulesi'
+};
+const CITY_COST = [30, 50, 80]; // 1., 2. ve 3. seviye için gereken XP
+const CTW = 21, CTH = 14; // harita boyutu (kare)
+// arsalar: sol üst köşesi (x, y), 3×3 kare; tabela arsanın altında ortada
+const PLOTS = [[2, 1], [7, 1], [12, 1], [17, 1], [3, 8], [9, 8], [15, 8]];
+function cityState() {
+  const c = S.city || (S.city = { xp: 0, earned: 0, lv: {}, q: 0, c: 0 });
+  VALUES.forEach(v => { if (c.lv[v.id] == null) c.lv[v.id] = 0; });
+  return c;
+}
+function playCity(root, hud, done) {
+  const C = cityState(), T = 32;
+  let qQueue = [], sess = { q: 0, c: 0, items: [] }, busy = false;
+  const nextQ = () => { if (!qQueue.length) qQueue = shuffle(questionPool()); return qQueue.pop(); };
+  // harita: 0 çim, 1 yol, 2 su, 3 ağaç, 4 çiçek, 5 arsa, 6 tabela
+  const map = Array.from({ length: CTH }, (_, y) => Array.from({ length: CTW }, (_, x) => {
+    if (y === 6 || y === 7 || x === 10) return 1;
+    if ((x === 0 || x === CTW - 1 || y === CTH - 1) && (x + y) % 3) return 3;
+    if (x >= 17 && y >= 11) return 2;
+    return ((x * 7 + y * 13) % 11 === 0) ? 4 : 0;
+  }));
+  PLOTS.forEach(([px, py]) => { for (let y = py; y < py + 3; y++) for (let x = px; x < px + 3; x++) map[y][x] = 5; map[py + 3][px + 1] = 6; });
+  const plotAt = (x, y) => PLOTS.findIndex(([px, py]) => x === px + 1 && y === py + 3);
+  const solid = (x, y) => x < 0 || y < 0 || x >= CTW || y >= CTH || [2, 3, 5].includes(map[y][x]);
+  let me = { x: 10, y: 6, fx: 10, fy: 6, dir: 'd', step: 0, path: [] };
+  let chests = [];
+  const free = () => { for (let i = 0; i < 200; i++) { const x = 1 + Math.floor(Math.random() * (CTW - 2)), y = 1 + Math.floor(Math.random() * (CTH - 2)); if (!solid(x, y) && map[y][x] !== 6 && !(x === me.x && y === me.y) && !chests.some(c => c.x === x && c.y === y)) return { x, y, t: Math.random() * 6 }; } return null; };
+  while (chests.length < 4) { const f = free(); if (!f) break; chests.push(f); }
+  const plevel = () => 1 + Math.floor(C.earned / 60);
+  const built = () => VALUES.reduce((s, v) => s + C.lv[v.id], 0);
+  const H = () => hud(`<span class="chip gold">${svg('star')} ${C.xp} XP</span><span class="chip">Ajan seviyesi ${plevel()}</span><span class="chip">Yapılar ${built()} / ${NV * 3}</span>`);
+  root.innerHTML = `<div class="citywrap">
+    <div class="citybox"><canvas id="city" width="${CTW * T}" height="${CTH * T}" aria-label="Değer Şehri haritası: karakteri ok tuşlarıyla yürüt"></canvas>
+      <div class="citym" id="cm" hidden><div class="card" id="cmc"></div></div></div>
+    <div class="cside"><div class="card">
+      <h3 style="margin:0 0 6px">Nasıl oynanır?</h3>
+      <p class="small" style="margin:0">Parlayan <b>soru sandıklarına</b> yürü: doğru cevap <b>+10 XP</b>. Bir arsanın <b>tabelasına</b> gidip XP ile o değerin yapısını kur ya da büyüt.</p>
+      <div class="dpad"><button type="button" class="u" data-d="0,-1" aria-label="Yukarı">▲</button><button type="button" class="l" data-d="-1,0" aria-label="Sola">◀</button><button type="button" class="d" data-d="0,1" aria-label="Aşağı">▼</button><button type="button" class="r" data-d="1,0" aria-label="Sağa">▶</button></div>
+      <p class="small muted" style="margin:8px 0 10px">Ok tuşları, W A S D ya da haritaya dokun.</p>
+      <ul class="blist" id="blist"></ul>
+      <button type="button" class="btn green sm" id="leave" style="width:100%;margin-top:10px">Şehirden ayrıl ve kaydet</button>
+    </div></div></div>`;
+  const cv = $('#city'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, gg = n >> 8 & 255, b = n & 255, m = c => Math.max(0, Math.min(255, Math.round(f > 0 ? c + (255 - c) * f : c * (1 + f)))); return `rgb(${m(r)},${m(gg)},${m(b)})`; };
+  const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  function blist() {
+    $('#blist').innerHTML = VALUES.map(v => { const l = C.lv[v.id]; return `<li><span class="vdot" style="background:${v.hex}"></span><b>${CITY_B[v.id]}</b><span class="lvl">${'■'.repeat(l)}${'□'.repeat(3 - l)}</span></li>`; }).join('');
+  }
+  // yapılar: gövde katları + değere özgü çatı süsü
+  function building(i, t) {
+    const v = VALUES[i], [px, py] = PLOTS[i], L = C.lv[v.id], x0 = px * T, yb = (py + 3) * T - 4, w = 3 * T;
+    if (!L) { // boş arsa: iskele ve tabela
+      g.strokeStyle = 'rgba(40,35,66,.35)'; g.setLineDash([5, 4]); g.lineWidth = 2; g.strokeRect(x0 + 6, py * T + 8, w - 12, 3 * T - 16); g.setLineDash([]);
+      g.fillStyle = 'rgba(40,35,66,.55)'; g.font = 'bold 22px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.fillText('?', x0 + w / 2, py * T + 56); return;
+    }
+    const fh = 24, bw = w - 16, bx = x0 + 8, h = L * fh + 10, top = yb - h, col = v.hex;
+    rect(bx + 4, top + 4, bw, h, 'rgba(0,0,0,.18)');
+    rect(bx, top, bw, h, col); rect(bx, top, bw, 6, shade(col, .35)); rect(bx + bw - 8, top, 8, h, shade(col, -.25));
+    for (let f = 0; f < L; f++) for (let k = 0; k < 4; k++) rect(bx + 8 + k * 18, top + 12 + f * fh, 10, 10, f === L - 1 && (k + Math.floor(t)) % 5 === 0 ? '#fff6b0' : '#cfe8ff');
+    rect(bx + bw / 2 - 7, yb - 16, 14, 16, shade(col, -.45));
+    const cx = bx + bw / 2, ty = top;
+    g.lineWidth = 2; g.strokeStyle = '#282342';
+    switch (v.id) {
+      case 'sorumluluk': rect(cx - 10, ty - 30, 20, 30, shade(col, .15)); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, ty - 17, 7, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(cx, ty - 17); g.lineTo(cx, ty - 22); g.moveTo(cx, ty - 17); g.lineTo(cx + 4 * Math.cos(t), ty - 17 + 4 * Math.sin(t)); g.stroke(); rect(cx - 13, ty - 34, 26, 5, shade(col, -.3)); break;
+      case 'saygi': rect(cx - 2, ty - 30, 4, 30, '#8b959c'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx + 14, ty - 30, 13, 8, 0, 0, 7); g.fill(); g.stroke(); rect(cx + 6, ty - 31, 16, 2, col); for (let k = 0; k < 2; k++) { g.beginPath(); g.arc(cx, ty - 30, 6 + k * 6 + (t * 4 % 6), -2.4, -.7); g.stroke(); } break;
+      case 'mahremiyet': g.fillStyle = shade(col, .2); g.beginPath(); g.moveTo(cx, ty - 30); g.lineTo(cx + 13, ty - 25); g.lineTo(cx + 11, ty - 8); g.lineTo(cx, ty - 2); g.lineTo(cx - 11, ty - 8); g.lineTo(cx - 13, ty - 25); g.closePath(); g.fill(); g.stroke(); rect(cx - 5, ty - 18, 10, 8, '#fff'); g.beginPath(); g.arc(cx, ty - 19, 4, Math.PI, 0); g.stroke(); break;
+      case 'durustluk': g.fillStyle = shade(col, .2); g.beginPath(); g.moveTo(bx - 2, ty); g.lineTo(cx, ty - 22); g.lineTo(bx + bw + 2, ty); g.closePath(); g.fill(); g.stroke(); rect(cx - 9, ty - 13, 8, 10, '#fff'); rect(cx + 1, ty - 13, 8, 10, '#fff'); rect(cx - 1, ty - 13, 2, 10, '#282342'); break;
+      case 'yardim': g.fillStyle = '#ff6b8e'; g.beginPath(); g.moveTo(cx, ty - 4); g.bezierCurveTo(cx - 18, ty - 16, cx - 8, ty - 30, cx, ty - 20); g.bezierCurveTo(cx + 8, ty - 30, cx + 18, ty - 16, cx, ty - 4); g.fill(); g.stroke(); break;
+      case 'adalet': g.fillStyle = shade(col, .25); g.beginPath(); g.moveTo(bx - 2, ty); g.lineTo(cx, ty - 18); g.lineTo(bx + bw + 2, ty); g.closePath(); g.fill(); g.stroke(); rect(cx - 1, ty - 36, 2, 18, '#282342'); rect(cx - 14, ty - 34, 28, 2, '#282342'); g.fillStyle = '#ffd54a'; [[-12, Math.sin(t) * 2], [12, -Math.sin(t) * 2]].forEach(([dx, dy]) => { g.beginPath(); g.arc(cx + dx, ty - 28 + dy, 5, 0, Math.PI); g.fill(); g.stroke(); }); break;
+      case 'duyarlilik': rect(cx - 6, ty - 34, 12, 34, shade(col, .15)); g.fillStyle = shade(col, -.2); g.beginPath(); g.arc(cx, ty - 34, 10, Math.PI, 0); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, ty - 20, 6, 4, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#282342'; g.beginPath(); g.arc(cx + Math.sin(t) * 2, ty - 20, 2, 0, 7); g.fill(); break;
+    }
+    rect(cx - 1, ty - (v.id === 'adalet' ? 44 : 44), 2, 8, '#282342'); rect(cx + 1, ty - 44, 10, 6, '#ffd54a');
+  }
+  // özgün blok karakter: kare kafa, saç, tişört, pantolon; yürürken bacaklar oynar
+  function hero(t) {
+    const x = me.fx * T, y = me.fy * T, sw = Math.sin(me.step * Math.PI) * 4, side = me.dir === 'l' || me.dir === 'r';
+    rect(x + 8, y + 28, 16, 3, 'rgba(0,0,0,.22)');
+    rect(x + 10, y + 21, 5, 8 + (side ? sw * .3 : 0), '#3b4a8f'); rect(x + 17, y + 21, 5, 8 - (side ? sw * .3 : 0), '#3b4a8f');
+    rect(x + 10, y + 28 + sw * .2, 5, 3, '#4a3426'); rect(x + 17, y + 28 - sw * .2, 5, 3, '#4a3426');
+    rect(x + 8, y + 12, 16, 10, '#ff5f9e'); rect(x + 8, y + 12, 16, 2, '#ff8fb8');
+    rect(x + 5, y + 12 + sw * .3, 4, 9, '#ff5f9e'); rect(x + 23, y + 12 - sw * .3, 4, 9, '#ff5f9e');
+    rect(x + 5, y + 20 + sw * .3, 4, 3, '#e8b48a'); rect(x + 23, y + 20 - sw * .3, 4, 3, '#e8b48a');
+    rect(x + 9, y + 1, 14, 12, '#e8b48a'); rect(x + 9, y + 1, 14, 4, '#5a3b23');
+    if (me.dir === 'u') rect(x + 9, y + 1, 14, 10, '#5a3b23');
+    else if (me.dir === 'l') { rect(x + 9, y + 5, 4, 3, '#5a3b23'); rect(x + 13, y + 7, 2, 2, '#282342'); }
+    else if (me.dir === 'r') { rect(x + 19, y + 5, 4, 3, '#5a3b23'); rect(x + 17, y + 7, 2, 2, '#282342'); }
+    else { rect(x + 12, y + 7, 2, 2, '#282342'); rect(x + 18, y + 7, 2, 2, '#282342'); rect(x + 14, y + 10, 4, 1, '#b5655a'); }
+    rect(x + 11, y - 4, 10, 3, '#ffd54a'); rect(x + 15, y - 7, 2, 3, '#ffd54a'); // küçük pusula rozeti (şapka süsü)
+  }
+  function draw(t) {
+    for (let y = 0; y < CTH; y++) for (let x = 0; x < CTW; x++) {
+      const k = map[y][x], X = x * T, Y = y * T;
+      if (k === 2) { rect(X, Y, T, T, '#3aa0ff'); rect(X + ((t * 8 + y * 5) % T), Y + 10, 8, 2, '#8fd0ff'); continue; }
+      rect(X, Y, T, T, (x + y) % 2 ? '#7fd36b' : '#76cb62');
+      if (k === 1) { rect(X, Y, T, T, (x + y) % 2 ? '#e8d3a2' : '#e2cb96'); rect(X + 4, Y + 6, 3, 3, '#cdb37e'); }
+      if (k === 0 && (x * 3 + y) % 5 === 0) rect(X + 10, Y + 14, 3, 3, '#5fb54f');
+      if (k === 4) { rect(X + 12, Y + 14, 2, 8, '#3f8f35'); rect(X + 9, Y + 9, 8, 6, (x + y) % 2 ? '#ffd54a' : '#ff8fb8'); rect(X + 12, Y + 11, 2, 2, '#fff'); }
+      if (k === 5) { rect(X, Y, T, T, '#c9a77a'); rect(X + 2, Y + 2, T - 4, T - 4, '#d4b689'); }
+      if (k === 3) { rect(X + 13, Y + 18, 6, 12, '#7a4f2e'); rect(X + 4, Y + 2, 24, 18, '#2f9e44'); rect(X + 4, Y + 2, 24, 4, '#43b85a'); rect(X + 8, Y + 8, 4, 4, '#2a8a3c'); }
+      if (k === 6) { const i = plotAt(x, y), v = VALUES[i]; rect(X + 14, Y + 14, 4, 16, '#7a4f2e'); rect(X + 3, Y + 4, 26, 14, '#fff8e1'); rect(X + 3, Y + 4, 26, 3, v.hex); g.strokeStyle = '#282342'; g.lineWidth = 2; g.strokeRect(X + 3, Y + 4, 26, 14); g.fillStyle = '#282342'; g.font = 'bold 9px Arial'; g.textAlign = 'center'; g.fillText(v.code, X + 16, Y + 15); }
+    }
+    PLOTS.forEach((_, i) => building(i, t));
+    chests.forEach(c => { const b = Math.sin(t * 3 + c.t) * 2, X = c.x * T, Y = c.y * T + b; rect(X + 6, Y + 24 - b, 20, 4, 'rgba(0,0,0,.18)'); rect(X + 6, Y + 10, 20, 14, '#b8732e'); rect(X + 6, Y + 10, 20, 5, '#d68a3a'); rect(X + 6, Y + 15, 20, 2, '#7a4f2e'); rect(X + 14, Y + 14, 4, 5, '#ffd54a'); g.fillStyle = 'rgba(255,240,150,' + (.35 + .25 * Math.sin(t * 4 + c.t)) + ')'; g.beginPath(); g.arc(X + 16, Y + 14, 15, 0, 7); g.fill(); g.fillStyle = '#282342'; g.font = 'bold 12px Comic Sans MS, sans-serif'; g.textAlign = 'center'; g.fillText('?', X + 16, Y + 8); });
+    hero(t);
+  }
+  // hareket: kare kare kayar; ok tuşu basılı tutulursa yürümeye devam eder
+  const keys = {};
+  function tryStep(dx, dy) {
+    me.dir = dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd';
+    const nx = me.x + dx, ny = me.y + dy;
+    if (solid(nx, ny)) return false;
+    me.x = nx; me.y = ny; return true;
+  }
+  function arrive() {
+    const ci = chests.findIndex(c => c.x === me.x && c.y === me.y);
+    if (ci >= 0) { chests.splice(ci, 1); me.path = []; return question(); }
+    const pi = plotAt(me.x, me.y); if (pi >= 0) { me.path = []; return plot(pi); }
+  }
+  function modal(html) { $('#cmc').innerHTML = html; $('#cm').hidden = false; busy = true; }
+  function close() { $('#cm').hidden = true; busy = false; while (chests.length < 4) { const f = free(); if (!f) break; chests.push(f); } H(); blist(); }
+  function question() {
+    const q = nextQ(); modal('<div id="cq"></div>');
+    askQ($('#cq'), q, ok => {
+      sess.q++; C.q++; sess.items.push({ v: q.v, ok, t: (q.q || 'Eşleştirme: ' + VALUES[VI[q.v]].name).slice(0, 90) });
+      if (ok) { sess.c++; C.c++; C.xp += 10; C.earned += 10; toast('+10 XP', 'ok', 900); }
+      save(); close();
+    }, 'Haritaya dön ▶');
+  }
+  function plot(i) {
+    const v = VALUES[i], L = C.lv[v.id], cost = CITY_COST[L];
+    modal(`<div class="qhead">${vtag(v.id)}<span class="qkind">TYMM ${v.code}</span></div>
+      <h3 style="margin:6px 0 4px">${CITY_B[v.id]}</h3>
+      <p class="small" style="margin:0 0 8px">${esc(v.def)}</p>
+      <p style="margin:0 0 12px">Seviye: <b>${L} / 3</b> ${'■'.repeat(L)}${'□'.repeat(3 - L)}</p>
+      ${L >= 3 ? '<p><b>Bu yapı en üst seviyede!</b></p>' : `<p style="margin:0 0 12px">${L ? 'Büyütmek' : 'Kurmak'} için <b>${cost} XP</b> gerekiyor. Sende <b>${C.xp} XP</b> var.</p>`}
+      <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">${L < 3 ? `<button type="button" class="btn" id="bld" ${C.xp < cost ? 'disabled' : ''}>${L ? 'Büyüt' : 'Kur'} (${cost} XP)</button>` : ''}<button type="button" class="btn ghost" id="bx">Kapat</button></p>
+      ${L < 3 && C.xp < cost ? `<p class="small muted" style="margin:10px 0 0">${cost - C.xp} XP daha lazım: soru sandıklarına git!</p>` : ''}`);
+    $('#bx').onclick = close;
+    const b = $('#bld'); if (b) b.onclick = () => { C.xp -= cost; C.lv[v.id]++; save(); SFX.win(); confetti(); toast(`${CITY_B[v.id]} ${C.lv[v.id] === 1 ? 'kuruldu' : 'büyüdü'}!`, 'ok', 1600); close(); };
+    setTimeout(() => (b && !b.disabled ? b : $('#bx')).focus(), 30);
+  }
+  // haritaya dokununca oraya giden yol (genişlik öncelikli arama)
+  function pathTo(tx, ty) {
+    const goal = (x, y) => x === tx && y === ty, prev = {}, q = [[me.x, me.y]]; prev[me.x + ',' + me.y] = null;
+    const target = solid(tx, ty) ? null : [tx, ty]; if (!target) return [];
+    while (q.length) { const [x, y] = q.shift(); if (goal(x, y)) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!solid(nx, ny) && !(k in prev)) { prev[k] = [x, y]; q.push([nx, ny]); } } }
+    if (!((tx + ',' + ty) in prev)) return [];
+    const out = []; let cur = [tx, ty]; while (cur && !(cur[0] === me.x && cur[1] === me.y)) { const p = prev[cur[0] + ',' + cur[1]]; out.unshift([cur[0] - p[0], cur[1] - p[1]]); cur = p; }
+    return out;
+  }
+  cv.addEventListener('pointerdown', e => { if (busy) return; const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * CTW), y = Math.floor((e.clientY - r.top) / r.height * CTH); me.path = pathTo(x, y); });
+  listen(document, 'keydown', e => { const m = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[e.key.toLowerCase()]; if (m && !busy) { keys[m] = true; me.path = []; e.preventDefault(); } });
+  listen(document, 'keyup', e => { const m = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[e.key.toLowerCase()]; if (m) keys[m] = false; });
+  root.querySelectorAll('.dpad button').forEach(b => {
+    const [dx, dy] = b.dataset.d.split(',').map(Number), k = dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd';
+    b.addEventListener('pointerdown', e => { e.preventDefault(); if (!busy) { keys[k] = true; me.path = []; } });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { keys[k] = false; }));
+  });
+  let moving = null, raf = 0, last = performance.now(), clock = 0;
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
+    if (!busy && !PAUSE) {
+      if (moving) {
+        moving.p = Math.min(1, moving.p + dt / .16); me.fx = moving.x0 + (me.x - moving.x0) * moving.p; me.fy = moving.y0 + (me.y - moving.y0) * moving.p; me.step += dt * 6;
+        if (moving.p >= 1) { moving = null; me.fx = me.x; me.fy = me.y; SFX.step(); arrive(); }
+      } else {
+        const d = me.path.length ? me.path.shift() : keys.u ? [0, -1] : keys.d ? [0, 1] : keys.l ? [-1, 0] : keys.r ? [1, 0] : null;
+        if (d) { const x0 = me.x, y0 = me.y; if (tryStep(d[0], d[1])) moving = { x0, y0, p: 0 }; else me.path = []; }
+      }
+    }
+    draw(clock); raf = requestAnimationFrame(loop);
+  }
+  onLeave(() => cancelAnimationFrame(raf));
+  $('#leave').onclick = () => { cleanup(); done({ score: sess.c * 10, max: Math.max(10, sess.q * 10), items: sess.items, note: `Bu ziyarette ${sess.q} soruda ${sess.c} doğru. Şehrinde ${built()} / ${NV * 3} yapı seviyesi var, ${C.xp} XP biriktirdin.` }); };
+  H(); blist(); raf = requestAnimationFrame(loop);
+}
+
+/* ---- 14 Olta Radarı: kurgusal e-posta, mesaj, tarayıcı ve QR; güvenli mi, tehlikeli mi? ---- */
+const OLTA_ITEMS = [
+  { app: 'mail', from: 'Pixel Oyun Destek', addr: 'destek@pixe1-oyun-guvenlik.example', subj: 'Hesabınız 24 saat içinde kapatılacak!', body: 'Değerli kullanıcı, hesabınızda şüpheli işlem tespit edildi. Hesabınızın kapatılmaması için 24 saat içinde aşağıdaki bağlantıdan şifrenizi doğrulayın.', link: 'Şifremi doğrula', safe: false, v: 'mahremiyet',
+    flags: ['Gönderen adresi garip: “pixe1” (l yerine 1) ve resmî olmayan bir alan adı.', 'Korkutup acele ettiriyor: “24 saat içinde kapatılacak”.', 'E-postadaki bağlantıdan şifre isteniyor. Gerçek şirketler şifreni e-postayla istemez.'] },
+  { app: 'mail', from: 'Gül Ortaokulu Müdürlüğü', addr: 'bilgi@gulortaokulu.k12.example', subj: 'Veli toplantısı hatırlatması', body: 'Sayın velilerimiz, 12 Aralık Perşembe günü saat 15.00’te veli toplantımız yapılacaktır. Ayrıntılar okulumuzun internet sitesindedir.', safe: true, v: 'sorumluluk',
+    flags: ['Okulun resmî adresinden geliyor.', 'Şifre, para ya da kişisel bilgi istemiyor.', 'Acele ettirmiyor, yalnızca bilgi veriyor.'] },
+  { app: 'mail', from: 'Büyük Çekiliş', addr: 'odul@kazandiniz-hediye.example', subj: 'TEBRİKLER! Tablet kazandınız 🎉', body: 'Katılmadığınız hâlde çekilişimizden tablet kazandınız! 9,90 TL kargo ücretini ödemek için kart bilgilerinizi girin.', link: 'Ödülümü al', safe: false, v: 'sorumluluk',
+    flags: ['Katılmadığın bir çekilişi kazanamazsın.', '“Kargo ücreti” bahanesiyle kart bilgisi isteniyor.', 'Tanımadığın bir adresten geliyor.'] },
+  { app: 'chat', from: 'Ece (arkadaşın)', body: 'Acil!! Telefonuma gelen 6 haneli kodu yanlışlıkla sana gönderdim, bana geri yazar mısın? 🙏', safe: false, v: 'duyarlilik',
+    flags: ['Doğrulama kodları kimseyle paylaşılmaz; en yakın arkadaşınla bile.', 'Ece’nin hesabı ele geçirilmiş olabilir: alışılmadık ve acele ettiren bir istek.', 'Duyarlı ol: Ece’yi başka bir yoldan (telefonla, yüz yüze) arayıp haber ver.'] },
+  { app: 'chat', from: '+90 5xx xxx 41 07', body: 'Merhaba, ben oyun destek ekibinden. Hesabını doğrulamamız için şifreni yazar mısın?', safe: false, v: 'mahremiyet',
+    flags: ['Tanımadığın bir numara.', 'Destek ekipleri şifreni asla sormaz.', 'Şifre senin özel bilgindir.'] },
+  { app: 'chat', from: 'Annem', body: 'Okuldan sonra dedenlere uğruyoruz, akşam 7’de birlikte döneriz. 😊', safe: true, v: 'sorumluluk',
+    flags: ['Rehberindeki tanıdık biri.', 'Bağlantı, kod ya da para istemiyor.'] },
+  { app: 'chat', from: 'Oyun_Arkadasi_33', body: 'Bedava 5000 elmas! Hemen gir: elmas-hediye.example 💎', safe: false, v: 'sorumluluk',
+    flags: ['“Bedava oyun parası” vaat eden siteler tuzaktır.', 'Bağlantı oyunun resmî adresi değil.', 'Bu sitelere girilen hesap bilgileri çalınır.'] },
+  { app: 'web', url: 'pixeI-market.example/giris', lock: false, title: 'PixeI Market', body: 'Hesabına giriş yap ve %90 indirimi kaçırma! Sadece bugün!', form: true, safe: false, v: 'mahremiyet',
+    flags: ['Adreste büyük “I” harfi var: “pixeI”. Gerçek site “pixel”: bu bir taklit site!', 'Adres çubuğunda kilit yok: bağlantı güvenli değil.', 'Abartılı indirimle acele ettiriyor ve giriş bilgisi istiyor.'] },
+  { app: 'web', url: 'pixelmarket.example', lock: true, title: 'Pixel Market', body: 'Yeni oyunlar ve kitaplar · Siparişlerim · Yardım · İletişim', safe: true, v: 'sorumluluk',
+    flags: ['Adres harf harf doğru yazılmış.', 'Adres çubuğunda kilit var: bağlantı güvenli.', 'Abartılı vaat ya da acele ettirme yok.'] },
+  { app: 'web', url: 'bedava-oyunparasi-uret.example', lock: false, title: 'Oyun Parası Üretici', body: 'Kullanıcı adını ve şifreni yaz, sınırsız oyun parası kazan! Programı indir: hile-uretici.exe', form: true, safe: false, v: 'adalet',
+    flags: ['“Sınırsız oyun parası” yoktur; bu bir hile ve dolandırıcılık sitesi.', '.exe dosyası bilgisayarına zararlı yazılım yükleyebilir.', 'Hile diğer oyunculara da haksızlıktır.'] },
+  { app: 'qr', place: 'Parktaki elektrik direğine yapıştırılmış bir etiket', text: 'TARA, ÜCRETSİZ İNTERNET KAZAN!', scan: 'bedava-net.example/indir.apk', safe: false, v: 'sorumluluk',
+    flags: ['Rastgele yerlere yapıştırılmış QR kodlar sahte olabilir.', 'Kod bir .apk dosyası indirmeye çalışıyor: zararlı uygulama olabilir.', '“Ücretsiz internet” vaadi bir yem.'] },
+  { app: 'qr', place: 'Okul kütüphanesinin girişindeki resmî tabela', text: 'Kütüphane kataloğu için tarayın', scan: 'gulortaokulu.k12.example/kutuphane', safe: true, v: 'sorumluluk',
+    flags: ['Okulun resmî tabelasında, güvenilir bir yerde.', 'Kod okulun kendi adresine gidiyor.', 'Bir şey indirmiyor, bilgi istemiyor.'] }
+];
+function qrSVG(seed) {
+  let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296, N = 21, cells = [];
+  const finder = (x, y) => [[x, y, 7], [x + 1, y + 1, 5], [x + 2, y + 2, 3]].map(([a, b, s], k) => `<rect x="${a}" y="${b}" width="${s}" height="${s}" fill="${k === 1 ? '#fff' : '#111'}"/>`).join('');
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (!inF && rnd() > .52) cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`); }
+  return `<svg viewBox="-1 -1 23 23" class="qr" shape-rendering="crispEdges"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#111">${cells.join('')}</g>${finder(0, 0)}${finder(14, 0)}${finder(0, 14)}</svg>`;
+}
+function playOlta(root, hud, done) {
+  const APPS = { mail: ['E-posta', '✉'], chat: ['Mesajlar', '💬'], web: ['Tarayıcı', '🌐'], qr: ['QR Kamera', '📷'] };
+  const list = OLTA_ITEMS; let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">İçerik ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="os"><div class="os-bar"><span></span><span></span><span></span><b>Olta Radarı · Kurgusal bilgisayar</b></div>
+    <div class="os-body"><nav class="os-side" id="side"></nav><section class="os-main" id="main"></section></div></div>
+    <div class="card" style="margin-top:16px"><p class="q" style="margin:0 0 10px">Bu içerik güvenli mi, tehlikeli mi?</p>
+      <div class="phbtns"><button type="button" class="btn yes" id="safe">✓ Güvenli</button><button type="button" class="btn no" id="bad">⚠ Tehlikeli</button></div><div id="ofb"></div></div>`;
+  function show() {
+    H(); const it = list[n];
+    $('#side').innerHTML = Object.entries(APPS).map(([k, [nm, ic]]) => { const left = list.slice(n).filter(x => x.app === k).length; return `<div class="os-app ${k === it.app ? 'on' : ''}"><span>${ic}</span>${nm}${left ? `<i>${left}</i>` : ''}</div>`; }).join('');
+    let html = '';
+    if (it.app === 'mail') {
+      const box = list.filter(x => x.app === 'mail');
+      html = `<div class="mailw"><ul class="inbox">${box.map(m => `<li class="${m === it ? 'on' : ''}"><b>${esc(m.from)}</b><span>${esc(m.subj)}</span></li>`).join('')}</ul>
+        <article class="mailr"><h3>${esc(it.subj)}</h3><p class="from"><b>${esc(it.from)}</b> &lt;${esc(it.addr)}&gt;</p><p>${esc(it.body)}</p>${it.link ? `<span class="fakebtn">${esc(it.link)}</span>` : ''}</article></div>`;
+    } else if (it.app === 'chat') {
+      html = `<div class="chatw"><div class="chat-h"><span class="pav" style="background:#22b36b">${esc(it.from[0])}</span><b>${esc(it.from)}</b></div><div class="chat-b"><div class="bubble">${esc(it.body)}</div></div></div>`;
+    } else if (it.app === 'web') {
+      html = `<div class="browser"><div class="urlbar"><span class="${it.lock ? 'lk' : 'nlk'}">${it.lock ? '🔒' : '⚠ Güvenli değil'}</span><span class="url">${esc(it.url)}</span></div>
+        <div class="page"><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${it.form ? `<div class="fform"><span>Kullanıcı adı</span><span>Şifre</span><span class="fakebtn">Giriş yap</span></div>` : ''}</div></div>`;
+    } else {
+      html = `<div class="qrw"><p class="small muted" style="margin:0 0 8px">📍 ${esc(it.place)}</p><div class="sticker">${qrSVG(it.scan)}<b>${esc(it.text)}</b></div>
+        <p class="scan" id="scan">Kamera kodu tarıyor…</p></div>`;
+      setTimeout(() => { const s = $('#scan'); if (s) s.innerHTML = `Kamera bu adresi buldu: <b>${esc(it.scan)}</b>`; }, REDUCE ? 0 : 700);
+    }
+    $('#main').innerHTML = `<div class="os-in">${html}</div>`;
+    $('#ofb').innerHTML = ''; $('#safe').disabled = $('#bad').disabled = false;
+  }
+  const decide = safe => {
+    const it = list[n], ok = safe === it.safe, last = n === list.length - 1;
+    if (ok) { score += 10; SFX.ok(); } else SFX.no();
+    items.push({ v: it.v, ok, t: APPS[it.app][0] + ': ' + (it.subj || it.body || it.text || it.url).slice(0, 70) });
+    $('#safe').disabled = $('#bad').disabled = true;
+    $('#ofb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Radarın doğru gösterdi!' : 'Dikkat!'}</b> Bu içerik <b>${it.safe ? 'güvenli' : 'tehlikeli'}</b>. ${vtag(it.v)}
+      <ul style="margin:6px 0 0;padding-left:18px">${it.flags.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      ${!it.safe ? '<p class="small" style="margin:6px 0 0">Ne yapmalı? Tıklama, bilgi verme; sil ve bir büyüğüne haber ver ya da platformda bildir.</p>' : ''}
+      <p style="margin:10px 0 0"><button type="button" class="btn sm" id="onx">${last ? 'Sonucu gör ▶' : 'Sonraki içerik ▶'}</button></p></div>`;
+    say((ok ? 'Doğru. ' : 'Dikkat. ') + it.flags[0]); H(); $('#onx').focus();
+    $('#onx').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items }); } else { show(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+  };
+  $('#safe').onclick = () => decide(true); $('#bad').onclick = () => decide(false);
+  show();
+}
+
+/* ---- 15 Duyarlı Akış: sosyal medya akışında destekle, bildir ya da geç ---- */
+const FEED = [
+  { who: 'can_oyunda', av: 'C', col: '#3aa0ff', t: 'Yeni oyun videomu yükledim! 🎮', cm: ['ezik_01: Çok kötüsün, kimse seni izlemiyor 😂', 'x_x: Bırak artık, rezil oldun'], ans: ['bildir'], v: 'duyarlilik', why: 'Yorumlar siber zorbalık. Bildirmek ve Can’a destek olmak duyarlılıktır.' },
+  { who: 'trend_akimi', av: 'T', col: '#ff6b5e', t: 'YENİ AKIM: Nefesini 1 dakika tut, videoya çek, 3 kişiyi etiketle! 😵', ans: ['bildir'], v: 'duyarlilik', why: 'Tehlikeli meydan okumalar sağlığa zarar verir. Yapmayız, paylaşmayız, bildiririz.' },
+  { who: 'okul_cevre_kulubu', av: 'Ç', col: '#22b36b', t: 'Mavi kapak kampanyamız başladı! Kapakları kantindeki kutuya bırakın, birlikte tekerlekli sandalye alalım. ♻️', ans: ['destek'], v: 'duyarlilik', why: 'Toplumsal soruna katkı sağlayan bir kampanya. Desteklemek duyarlılıktır.' },
+  { who: 'yardim_hesabi_2026', av: 'Y', col: '#8b959c', t: 'Deprem bölgesine yardım için BU HESABA para gönderin!!! (Hesap dün açılmış, resmî bir kurum değil.)', ans: ['bildir'], v: 'duyarlilik', why: 'Afetlerde sahte yardım hesapları çıkabilir. Yalnızca resmî kurumların kampanyalarına güven; şüpheli hesabı bildir.' },
+  { who: 'deniz_kedisi', av: 'D', col: '#f2a516', t: 'Kedimiz Pamuk bugün ilk kez top oynadı 🐱', ans: ['destek', 'gec'], v: 'saygi', why: 'Zararsız, güzel bir paylaşım. Beğenebilir ya da geçebilirsin.' },
+  { who: 'gizli_hesap_77', av: 'G', col: '#6b6584', t: 'Sınıfımızdan birinin uyurken çekilmiş fotoğrafı 😂😂 (izinsiz paylaşıldı)', ans: ['bildir'], v: 'mahremiyet', why: 'Birinin fotoğrafını izinsiz paylaşıp alay etmek mahremiyete ve saygıya aykırı. Yayma, bildir.' },
+  { who: 'belediye_resmi ✓', av: 'B', col: '#4f7cff', t: 'Büyüklerimiz için ücretsiz “Tablet ve Telefon Kullanımı” kursu açıyoruz. Kayıtlar belediyenin sitesinde.', ans: ['destek'], v: 'yardim', why: 'Büyüklerin dijital dünyaya katılmasına yardım eden bir etkinlik. Paylaşarak destek olabilirsin.' },
+  { who: 'sesli_kitap_gonullu', av: 'S', col: '#16a9bf', t: 'Görme engelli arkadaşlarımız için sesli kitap okuyacak gönüllüler arıyoruz! 📚🎧', ans: ['destek'], v: 'duyarlilik', why: 'Toplumsal farkındalık ve dayanışma. Desteklemek duyarlılıktır.' },
+  { who: 'kahkaha_videolari', av: 'K', col: '#e8573f', t: 'Başka ülkeden gelen öğrencinin Türkçesiyle dalga geçtiğimiz video 😂', ans: ['bildir'], v: 'adalet', why: 'Birini kökeni ya da konuşması yüzünden aşağılamak ayrımcılıktır. Bildirmek adil ve duyarlı davranmaktır.' },
+  { who: 'sokak_dostlari', av: 'S', col: '#22b36b', t: 'Bu hafta sonu mahallemize sokak hayvanları için su kapları yerleştiriyoruz. Sen de katıl! 🐾', ans: ['destek'], v: 'duyarlilik', why: 'Tüm canlılara değer vermek duyarlılıktır.' }
+];
+function playFeed(root, hud, done) {
+  const list = shuffle(FEED); let n = 0, score = 0; const items = [];
+  const H = () => hud(`<span class="chip">Gönderi ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  const LBL = { destek: '♥ Destekle', bildir: '🚩 Bildir', gec: '→ Geç' };
+  function show() {
+    H(); const P = list[n];
+    root.innerHTML = `<div class="feedw"><div class="post feedpost"><div class="post-h"><span class="pav" style="background:${P.col}">${esc(P.av)}</span><div><b>${esc(P.who)}</b><small>${Math.floor(Math.random() * 50) + 2} dk önce</small></div></div>
+      <p class="post-t" style="font-size:18px">${esc(P.t)}</p>${P.cm ? `<div class="cmts">${P.cm.map(c => `<p>💬 ${esc(c)}</p>`).join('')}</div>` : ''}
+      <div class="fa">${['destek', 'bildir', 'gec'].map(k => `<button type="button" class="fbt ${k}" data-k="${k}">${LBL[k]}</button>`).join('')}</div></div>
+      <div id="ffb" style="max-width:620px;margin:0 auto"></div></div>`;
+    root.querySelectorAll('.fbt').forEach(b => b.onclick = () => {
+      if (root.querySelector('.fbt[disabled]')) return;
+      const k = b.dataset.k, ok = P.ans.includes(k), last = n === list.length - 1;
+      root.querySelectorAll('.fbt').forEach(x => { x.disabled = true; x.classList.add(P.ans.includes(x.dataset.k) ? 'right' : x === b ? 'wrong' : 'dim'); });
+      if (ok) { score += 10; SFX.ok(); } else SFX.no();
+      if (k === 'bildir') toast('🚩 Bildirim gönderildi: inceleme ekibine iletildi.', '', 1600);
+      items.push({ v: P.v, ok, t: P.who + ': ' + P.t.slice(0, 70) });
+      $('#ffb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Duyarlı bir seçim!' : 'Bir daha düşünelim.'}</b> En iyisi: <b>${P.ans.map(a => LBL[a]).join(' ya da ')}</b>. ${vtag(P.v)} ${esc(P.why)}
+        <p style="margin:10px 0 0"><button type="button" class="btn sm" id="fnx">${last ? 'Sonucu gör ▶' : 'Sonraki gönderi ▶'}</button></p></div>`;
+      say(P.why); H(); $('#fnx').focus();
+      $('#fnx').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items }); } else show(); };
+    });
+  }
+  show();
+}
+
+/* ---- 16 Adil Hakem: e-spor turnuvasında adil kararlar ver; terazi dengede kalsın ---- */
+const REF = [
+  { v: 'adalet', t: 'Bir oyuncu hile programı kullanarak maçı kazandı.', o: ['Maçı geçersiz sayar, kuralı herkese hatırlatırım.', 'Kazandığı için ödülünü veririm.', 'Görmezden gelirim.'], why: 'Hileyle kazanılan maç adil değildir; kural herkes için geçerlidir.' },
+  { v: 'adalet', t: 'Yeni gelen bir oyuncu kuralları bilmiyor, herkes ona gülüyor.', o: ['Kuralları ona da anlatır, eşit şans veririm.', 'Onu turnuvadan çıkarırım.', 'Gülmeye katılırım.'], why: 'Herkese eşit şans vermek adalettir.' },
+  { v: 'adalet', t: 'En yakın arkadaşın bir kuralı çiğnedi.', o: ['Herkese ne uyguluyorsam ona da aynısını uygularım.', 'Arkadaşım olduğu için affederim.', 'Kimseye söylemem.'], why: 'Hakkaniyet ve ön yargısızlık: kurallar arkadaşa göre değişmez.' },
+  { v: 'adalet', t: 'Bir takımda hep aynı kişiler oynuyor, diğerleri hiç sıra bulamıyor.', o: ['Herkesin sırayla oynamasını sağlarım.', '“En iyiler oynasın” derim.', 'Karışmam.'], why: 'Herkesin hakkını gözetmek adalettir.' },
+  { v: 'saygi', t: 'Bir oyuncu sohbette rakibine hakaret ediyor.', o: ['Uyarırım, devam ederse turnuvadan çıkarırım.', '“Oyunun parçası” derim.', 'Ben de hakaret ederim.'], why: 'Kırıcı ve aşağılayıcı ifadelere izin vermemek saygının gereğidir.' },
+  { v: 'adalet', t: 'Bir öğrenci, kız olduğu için takıma alınmıyor.', o: ['Bu ayrımcılık; herkes takıma katılabilir.', '“Takım bilir” derim.', 'Ben de almam.'], why: 'Dijital ortamlarda ayrımcılık yapmamak adalettir.' },
+  { v: 'durustluk', t: 'Skor tablosunda yanlışlıkla senin takımına fazla puan yazılmış.', o: ['Düzeltirim.', 'Bırakırım, kimse fark etmedi.', 'Biraz daha eklerim.'], why: 'Doğru bilgi vermek dürüstlüktür; haksız puan adil değildir.' },
+  { v: 'adalet', t: 'Bir oyuncu başka bir oyuncunun hesabıyla giriş yapıp onun yerine oynuyor.', o: ['Kurala aykırı; o maçı tekrar oynatırım.', 'Kazanırsa sorun değil.', 'Ben de böyle yaparım.'], why: 'Başkasının yerine oynamak hem hile hem de haksızlıktır.' }
+];
+function playRef(root, hud, done) {
+  const list = shuffle(REF); let n = 0, score = 0, wrong = 0; const items = [];
+  const H = () => hud(`<span class="chip">Karar ${Math.min(n + 1, list.length)} / ${list.length}</span><span class="chip gold">${svg('star')} ${score}</span>`);
+  root.innerHTML = `<div class="refw"><div class="card" style="text-align:center"><b style="font-family:var(--font)">Adalet terazisi</b>
+      <svg viewBox="0 0 200 150" class="scale"><rect x="96" y="30" width="8" height="100" fill="#7a4f2e" stroke="#282342" stroke-width="2"/><rect x="60" y="128" width="80" height="12" rx="4" fill="#ffd54a" stroke="#282342" stroke-width="2"/>
+        <g id="beam" style="transform-origin:100px 32px;transition:transform .8s cubic-bezier(.3,1.5,.5,1)"><rect x="20" y="28" width="160" height="8" rx="4" fill="#e8573f" stroke="#282342" stroke-width="2"/>
+        <g><line x1="30" y1="34" x2="30" y2="70" stroke="#282342" stroke-width="2"/><path d="M10 70h40a20 12 0 0 1-40 0z" fill="#fff" stroke="#282342" stroke-width="2"/></g>
+        <g><line x1="170" y1="34" x2="170" y2="70" stroke="#282342" stroke-width="2"/><path d="M150 70h40a20 12 0 0 1-40 0z" fill="#fff" stroke="#282342" stroke-width="2"/></g></g>
+        <circle cx="100" cy="32" r="7" fill="#ffd54a" stroke="#282342" stroke-width="2"/></svg>
+      <p class="small" id="bal" style="margin:0">Terazi dengede. Adil kararlarla dengede tut!</p></div>
+    <div class="card" id="rc"></div></div>`;
+  const tilt = () => { $('#beam').style.transform = `rotate(${Math.min(24, wrong * 8)}deg)`; $('#bal').textContent = wrong ? `Terazi ${wrong} haksız karar yüzünden eğildi.` : 'Terazi dengede. Adil kararlarla dengede tut!'; };
+  function show() {
+    H(); const R = list[n], order = shuffle([0, 1, 2]);
+    $('#rc').innerHTML = `<p class="small muted" style="margin:0 0 4px">🏆 Okul E-Spor Turnuvası · Hakem sensin</p><p class="q" style="margin:0 0 12px">${esc(R.t)}</p>
+      <div class="opts">${order.map((k, i) => `<button type="button" class="opt" data-k="${k}"><kbd>${i + 1}</kbd><span>${esc(R.o[k])}</span></button>`).join('')}</div><div id="rfb"></div>`;
+    $('#rc').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if ($('#rc').querySelector('.opt[disabled]')) return;
+      const k = +b.dataset.k, ok = k === 0, last = n === list.length - 1;
+      $('#rc').querySelectorAll('.opt').forEach(x => { x.disabled = true; x.classList.add(+x.dataset.k === 0 ? 'ok' : x === b ? 'no' : 'dim'); });
+      if (ok) { score += 10; SFX.ok(); } else { wrong++; SFX.no(); }
+      tilt(); items.push({ v: R.v, ok, t: R.t });
+      $('#rfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Adil karar!' : 'Bu karar haksızlık oldu.'}</b> ${vtag(R.v)} ${esc(R.why)}${ok ? '' : `<br><b>Adil olan:</b> ${esc(R.o[0])}`}
+        <p style="margin:10px 0 0"><button type="button" class="btn sm" id="rnx">${last ? 'Sonucu gör ▶' : 'Sonraki karar ▶'}</button></p></div>`;
+      say(R.why); H(); $('#rnx').focus();
+      $('#rnx').onclick = () => { n++; if (n >= list.length) { cleanup(); done({ score, max: list.length * 10, items, note: wrong ? `${wrong} kararda terazi eğildi.` : 'Terazi hiç eğilmedi: tam bir adil hakemsin!' }); } else show(); };
+    });
+  }
+  tilt(); show();
+}
+
 /* ---------- oyun listesi (kart çizimleri basit SVG) ---------- */
 const ART = {
   quiz: `<svg viewBox="0 0 300 118"><g class="floaty"><circle cx="150" cy="62" r="42" fill="#fff" stroke="#282342" stroke-width="4"/><path d="M150 28l9 34-9 34-9-34z" fill="#ff5f9e" stroke="#282342" stroke-width="3"/><circle cx="150" cy="62" r="6" fill="#ffd54a" stroke="#282342" stroke-width="3"/></g><rect x="30" y="34" width="70" height="44" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/><path d="M42 50h46M42 62h30" stroke="#8e5cf0" stroke-width="5" stroke-linecap="round"/><rect x="205" y="40" width="64" height="40" rx="12" fill="#ffd54a" stroke="#282342" stroke-width="3"/><path d="M222 60l8 8 16-16" fill="none" stroke="#282342" stroke-width="5" stroke-linecap="round"/></svg>`,
@@ -1710,43 +2264,68 @@ ART.perm = `<svg viewBox="0 0 300 118"><rect x="106" y="4" width="88" height="12
 ART.mem = `<svg viewBox="0 0 300 118">${[0, 1, 2, 3].map(i => `<g transform="translate(${46 + i * 56} ${i % 2 ? 22 : 30}) rotate(${i % 2 ? 6 : -6})"><rect width="46" height="62" rx="9" fill="${i === 1 ? '#fff' : i === 2 ? '#ff5f9e' : '#5b3fd0'}" stroke="#282342" stroke-width="3"/>${i === 1 ? '<path d="M10 22h26M10 32h20M10 42h24" stroke="#8e5cf0" stroke-width="4" stroke-linecap="round"/>' : i === 2 ? '<path d="M16 26v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3"/><rect x="12" y="26" width="22" height="16" rx="3" fill="#fff"/>' : '<circle cx="23" cy="31" r="12" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/><path d="M23 21l3 10-3 10-3-10z" fill="#ff5f9e"/>'}</g>`).join('')}</svg>`;
 ART.news = `<svg viewBox="0 0 300 118"><rect x="70" y="12" width="160" height="96" rx="14" fill="#fff" stroke="#282342" stroke-width="3"/><circle cx="92" cy="34" r="10" fill="#ff6b5e" stroke="#282342" stroke-width="2"/><path d="M110 30h60M110 40h36" stroke="#282342" stroke-width="4" stroke-linecap="round"/><rect x="84" y="56" width="84" height="12" rx="6" fill="#ffd0d6"/><path d="M84 82h120" stroke="#8b959c" stroke-width="4" stroke-linecap="round"/><g class="floaty"><circle cx="214" cy="70" r="22" fill="#d8efff" stroke="#3b6fd8" stroke-width="5"/><path d="M230 86l22 22" stroke="#3b6fd8" stroke-width="8" stroke-linecap="round"/></g></svg>`;
 ART.pw = `<svg viewBox="0 0 300 118"><rect x="40" y="40" width="220" height="40" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/>${[['bulut', '#cfe3ff', 52], ['7', '#ffe7a8', 112], ['roket', '#cfe3ff', 140], ['!', '#ffd0d6', 202]].map(([t, c, x]) => `<rect x="${x}" y="48" width="${t.length * 11 + 12}" height="24" rx="7" fill="${c}" stroke="#282342" stroke-width="2"/><text x="${x + 6}" y="65" font-family="Comic Sans MS,sans-serif" font-weight="bold" font-size="14" fill="#282342">${t}</text>`).join('')}<rect x="40" y="90" width="220" height="10" rx="5" fill="#eee" stroke="#282342" stroke-width="2"/><rect x="40" y="90" width="190" height="10" rx="5" fill="#22b36b"/><g class="floaty"><path d="M140 30v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#282342" stroke-width="4"/><rect x="134" y="26" width="32" height="12" rx="3" fill="#ffd54a" stroke="#282342" stroke-width="2.5"/></g></svg>`;
+ART.city = `<svg viewBox="0 0 300 118"><rect x="0" y="78" width="300" height="40" fill="#76cb62"/>${[[20, 40, '#4f7cff', 3], [80, 52, '#ff5f9e', 2], [140, 30, '#e8573f', 4], [200, 50, '#16a9bf', 2], [250, 60, '#22b36b', 1]].map(([x, y, c, f]) => `<rect x="${x}" y="${y}" width="44" height="${84 - y + 10}" fill="${c}" stroke="#282342" stroke-width="3"/>${Array.from({ length: f }, (_, k) => `<rect x="${x + 8}" y="${y + 8 + k * 12}" width="8" height="7" fill="#cfe8ff"/><rect x="${x + 26}" y="${y + 8 + k * 12}" width="8" height="7" fill="#cfe8ff"/>`).join('')}`).join('')}<g class="floaty"><rect x="118" y="70" width="14" height="12" fill="#e8b48a" stroke="#282342" stroke-width="2"/><rect x="118" y="70" width="14" height="4" fill="#5a3b23"/><rect x="116" y="82" width="18" height="12" fill="#ff5f9e" stroke="#282342" stroke-width="2"/><rect x="118" y="94" width="6" height="8" fill="#3b4a8f"/><rect x="126" y="94" width="6" height="8" fill="#3b4a8f"/></g><g class="floaty"><rect x="176" y="90" width="20" height="14" fill="#b8732e" stroke="#282342" stroke-width="2"/><rect x="183" y="94" width="6" height="6" fill="#ffd54a"/></g></svg>`;
+ART.olta = `<svg viewBox="0 0 300 118"><rect x="40" y="10" width="220" height="98" rx="10" fill="#fff" stroke="#282342" stroke-width="3"/><rect x="40" y="10" width="220" height="16" rx="8" fill="#e9e6f5" stroke="#282342" stroke-width="3"/><rect x="40" y="26" width="52" height="82" fill="#f3f1fb" stroke="#282342" stroke-width="2"/><path d="M52 42h28M52 58h28M52 74h28" stroke="#8e5cf0" stroke-width="5" stroke-linecap="round"/><rect x="104" y="36" width="140" height="16" rx="4" fill="#ffd0d6"/><path d="M106 66h120M106 78h90" stroke="#8b959c" stroke-width="5" stroke-linecap="round"/><g class="floaty"><circle cx="232" cy="84" r="20" fill="#ffd54a" stroke="#282342" stroke-width="3"/><path d="M232 70v16M232 92v2" stroke="#282342" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+ART.feed = `<svg viewBox="0 0 300 118"><rect x="80" y="8" width="140" height="102" rx="12" fill="#fff" stroke="#282342" stroke-width="3"/><circle cx="100" cy="28" r="10" fill="#16a9bf" stroke="#282342" stroke-width="2"/><path d="M118 24h60M118 34h36" stroke="#282342" stroke-width="4" stroke-linecap="round"/><rect x="92" y="46" width="116" height="30" rx="6" fill="#e6f7fa"/><g class="floaty"><rect x="92" y="84" width="34" height="18" rx="9" fill="#ffd0e0" stroke="#282342" stroke-width="2"/><rect x="133" y="84" width="34" height="18" rx="9" fill="#ffe0d0" stroke="#282342" stroke-width="2"/><path d="M144 87v12M144 87h10l-3 3 3 3h-10" fill="#ff4d5e" stroke="#282342" stroke-width="1.5"/><rect x="174" y="84" width="34" height="18" rx="9" fill="#eee" stroke="#282342" stroke-width="2"/></g></svg>`;
+ART.ref = `<svg viewBox="0 0 300 118"><rect x="146" y="30" width="8" height="70" fill="#7a4f2e" stroke="#282342" stroke-width="2"/><rect x="116" y="98" width="68" height="10" rx="4" fill="#ffd54a" stroke="#282342" stroke-width="2"/><g class="floaty"><rect x="80" y="26" width="140" height="8" rx="4" fill="#fff" stroke="#282342" stroke-width="2"/><path d="M80 34v22M220 34v22" stroke="#282342" stroke-width="2"/><path d="M62 56h36a18 10 0 0 1-36 0zM202 56h36a18 10 0 0 1-36 0z" fill="#fff" stroke="#282342" stroke-width="2"/></g><circle cx="150" cy="28" r="7" fill="#ffd54a" stroke="#282342" stroke-width="2"/><rect x="30" y="70" width="40" height="28" rx="6" fill="#fff" stroke="#282342" stroke-width="2"/><path d="M38 84l6 6 12-12" fill="none" stroke="#22b36b" stroke-width="4" stroke-linecap="round"/><rect x="232" y="70" width="40" height="28" rx="6" fill="#fff" stroke="#282342" stroke-width="2"/><path d="M244 78l16 12M260 78l-16 12" stroke="#ff4d5e" stroke-width="4" stroke-linecap="round"/></svg>`;
+const ALL7 = VALUES.map(v => v.id);
 const GAMES = [
-  { id: 'gorev', title: 'Pusula Görevi', mode: 'Seç + Pusula', col: '#6a4ee0', art: ART.quiz, play: playQuiz, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+  { id: 'sehir', isNew: true, title: 'Değer Şehri', mode: 'Strateji · İnşa', col: '#2f9e44', art: ART.city, play: playCity, vals: ALL7,
+    aim: 'Blok karakterinle şehirde gez, soru sandıklarını aç, XP kazan ve her değerin yapısını kur.',
+    about: 'Kare kare bir şehir seni bekliyor! Sorular bitmez: istediğin kadar soru çöz, XP biriktir. XP ile Saat Kulesi, İletişim Merkezi, Güvenlik Merkezi, Bilgi Kütüphanesi, Yardımlaşma Merkezi, Adalet Sarayı ve Gözlem Kulesi’ni kur, sonra büyüt. Şehrin kaydedilir; her gelişinde büyümeye devam eder.',
+    how: ['Karakterini ok tuşları, W A S D, yandaki düğmeler ya da haritaya dokunarak yürüt.', 'Parlayan soru sandığına bas: doğru cevap +10 XP. Sandıklar hep yenilenir.', 'Bir arsanın tabelasına git: XP ile o değerin yapısını kur (30 XP) ve büyüt (50, 80 XP).', '“Şehirden ayrıl ve kaydet” ile bu ziyaretin sonucunu gör.'],
+    learn: ['Her yapı bir değeri temsil eder: değerler büyüdükçe şehir de büyür.', 'Doğru bilgi ve doğru davranış, birlikte yaşadığımız yeri güzelleştirir.'] },
+  { id: 'gorev', title: 'Pusula Görevi', mode: 'Seç + Pusula', col: '#6a4ee0', art: ART.quiz, play: playQuiz, vals: ALL7,
     aim: 'Durumda doğru davranışı seç, sonra bu davranışın hangi değeri gösterdiğini pusulada bul.',
     about: 'Mesajlar, sınıf grubu, oyun sohbeti ve internet siteleri… 10 farklı durumda iki adımda karar veriyorsun.',
     how: ['Mesajı oku ve 3 seçenekten doğru davranışı seç (1–3 tuşları da çalışır).', 'Pusulada bu davranışın gösterdiği değerin dilimine dokun, “Onayla”ya bas.', 'Doğru davranış 10, doğru değer 10 puan. İlgili bir değer 5 puan.'],
     learn: ['Her davranışın arkasında bir değer vardır.', 'Doğru davranışı bilmek kadar, onun neden doğru olduğunu bilmek de önemlidir.'] },
-  { id: 'sepet', title: 'Değer Sepetleri', mode: 'Sürükle', col: '#4f7cff', art: ART.dd, play: playBaskets, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+  { id: 'olta', isNew: true, title: 'Olta Radarı', mode: 'Simülasyon', col: '#3b6fd8', art: ART.olta, play: playOlta, vals: ['mahremiyet', 'sorumluluk', 'duyarlilik', 'adalet'],
+    aim: 'Kurgusal e-posta kutusu, mesajlar, tarayıcı ve QR kodlarda tuzakları yakala.',
+    about: 'Gerçeğe benzeyen ama tamamen kurgusal bir bilgisayardasın. “Hesabın kapatılacak” e-postaları, bedava elmas siteleri, taklit siteler, ödül mesajları, kod isteyenler, zararlı bağlantılar ve QR kodlar… Hangisi güvenli, hangisi tehlikeli?',
+    how: ['Ekrandaki e-postayı, mesajı, siteyi ya da QR kodu dikkatle incele: gönderen, adres, kilit, istenen bilgi.', '“Güvenli” ya da “Tehlikeli” düğmesine bas.', 'Her doğru karar 10 puan. Sonra ipuçlarını oku.'],
+    learn: ['Şifre, doğrulama kodu ve kart bilgisi isteyen mesajlara güvenme.', 'Adresi harf harf oku, kilit simgesine bak, “bedava” ve “acele et” sözlerine dikkat et.'] },
+  { id: 'akis', isNew: true, title: 'Duyarlı Akış', mode: 'Sosyal Medya', col: '#16a9bf', art: ART.feed, play: playFeed, vals: ['duyarlilik', 'adalet', 'mahremiyet', 'yardim', 'saygi'],
+    aim: 'Sosyal medya akışındaki gönderileri destekle, bildir ya da geç.',
+    about: 'Akışında siber zorbalık, tehlikeli akımlar, sahte yardım hesapları ama aynı zamanda güzel kampanyalar ve gönüllülük çağrıları var. Duyarlı bir dijital vatandaş ne yapar?',
+    how: ['Gönderiyi ve yorumları oku.', '♥ Destekle, 🚩 Bildir ya da → Geç düğmesine bas.', 'Her doğru seçim 10 puan.'],
+    learn: ['Zararlı içeriği ve siber zorbalığı gördüğünde sessiz kalma: bildir ve bir büyüğüne haber ver.', 'Topluma yararlı kampanyaları destekleyerek sorunların çözümüne katkı sağlayabilirsin.'] },
+  { id: 'hakem', isNew: true, title: 'Adil Hakem', mode: 'Strateji', col: '#e8573f', art: ART.ref, play: playRef, vals: ['adalet', 'saygi', 'durustluk'],
+    aim: 'Okul e-spor turnuvasının hakemisin: adil kararlar ver, terazi dengede kalsın.',
+    about: 'Hile, ayrımcılık, sıra hakkı, hakaret… Turnuvada her an bir karar vermen gerekiyor. Haksız her karar adalet terazisini eğer!',
+    how: ['Durumu oku ve üç karardan birini seç.', 'Adil karar 10 puan; haksız karar teraziyi eğer.', 'Kural herkes için aynıdır: arkadaşın bile olsa.'],
+    learn: ['Çevrim içi oyunlarda hile yapmamak ve herkese eşit şans vermek adalettir.', 'Kimseyi kökeni, cinsiyeti ya da görünüşü yüzünden dışlama.'] },
+  { id: 'yol', isNew: true, title: 'Pusula Yolu', mode: 'Macera', col: '#22b36b', art: ART.maze, play: playMaze, vals: ALL7,
+    aim: 'Kapılı labirentte ilerle: her kapıda bir değer sorusu var, doğru cevap kapıyı açar.',
+    about: 'İki labirentte yedi değer kapısı var. Kapıya geldiğinde soru-cevap, doğru-yanlış ya da eşleştirme sorusu çıkar. Bilemezsen kapı açılmaz ve başka bir soru gelir.',
+    how: ['Ok tuşları, W A S D ya da yandaki düğmelerle yürü; pusula sıradaki kapıyı gösterir.', 'Kapıya yürüyünce soruyu cevapla. İlk denemede doğru 20, ikinci denemede 10 puan.', 'Bütün kapıları açıp çıkış bayrağına ulaş.'],
+    learn: ['Her değer seni bir adım ileri taşır.', 'Yanlış cevap son değildir: yeniden düşünüp doğruyu bulabilirsin.'] },
+  { id: 'sepet', title: 'Değer Sepetleri', mode: 'Sürükle', col: '#4f7cff', art: ART.dd, play: playBaskets, vals: ALL7,
     aim: 'Her davranış kartını ait olduğu değerin sepetine bırak.',
-    about: '12 davranış kartı geliyor. Her biri altı değerden birine ait. Hangisi hangi sepete?',
+    about: '14 davranış kartı geliyor. Her biri yedi değerden birine ait. Hangisi hangi sepete?',
     how: ['Kartı sürükleyip bir sepete bırak ya da doğrudan sepete dokun.', 'Doğru sepet 10 puan. Yanlışsa doğru sepet parlar ve neden ait olduğunu okursun.'],
-    learn: ['Altı değerin her birinin dijital dünyada bir karşılığı vardır.', 'Değerleri tanımak, doğru davranışı seçmeyi kolaylaştırır.'] },
-  { id: 'kart', title: 'Pusula Kartları', mode: 'Kaydır', col: '#f2a516', art: ART.sw, play: playSwipe, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+    learn: ['Yedi değerin her birinin dijital dünyada bir karşılığı vardır.', 'Değerleri tanımak, doğru davranışı seçmeyi kolaylaştırır.'] },
+  { id: 'kart', title: 'Pusula Kartları', mode: 'Kaydır', col: '#f2a516', art: ART.sw, play: playSwipe, vals: ALL7,
     aim: 'Davranış değerlere uygun mu, aykırı mı? Kartı doğru yöne kaydır.',
-    about: '14 kart, 14 hızlı karar. Art arda doğru bilirsen seri bonusu kazanırsın.',
+    about: '20 kart, 20 hızlı karar. Art arda doğru bilirsen serin büyür.',
     how: ['Kartı sağa kaydır: değerlere uygun. Sola kaydır: değerlere aykırı.', 'Düğmeler ve ← → tuşları da çalışır. Enter ile sonraki karta geç.'],
     learn: ['Bir davranışın doğru olup olmadığını değerlerle tartabilirsin.', 'Küçük bir tıklama bile birinin hakkını, duygusunu ya da güvenliğini etkileyebilir.'] },
-  { id: 'sohbet', title: 'Grup Sohbeti', mode: 'Hikâye', col: '#8e5cf0', art: ART.story, play: playStory, vals: ['empati', 'mahremiyet', 'durustluk', 'saygi', 'yardim'],
+  { id: 'sohbet', title: 'Grup Sohbeti', mode: 'Hikâye', col: '#8e5cf0', art: ART.story, play: playStory, vals: ['saygi', 'mahremiyet', 'durustluk', 'yardim'],
     aim: 'Sınıf grubunda verdiğin kararların sonuçlarını gör.',
     about: '5-B sınıf grubunda bir gün… Mesajlar geliyor, sen cevap veriyorsun ve grubun havası senin kararlarınla değişiyor.',
     how: ['Mesajları oku, sonra üç cevaptan birini seç.', 'Cevabın gruba yazılır, arkadaşların tepki verir.', 'En iyi karar 20, idare eder karar 8 puan.'],
-    learn: ['Bir mesaj, okuyan herkesi etkiler.', 'Sessiz kalmak yerine kibarca “dur” demek bir arkadaşı korur.'] },
+    learn: ['Bir mesaj, okuyan herkesi etkiler; empati kurmak saygının parçasıdır.', 'Sessiz kalmak yerine kibarca “dur” demek bir arkadaşı korur.'] },
   { id: 'kalkan', title: 'Nezaket Kalkanı', mode: 'Aksiyon', col: '#ff5f9e', art: ART.shield, play: playShield, vals: ['saygi', 'mahremiyet', 'durustluk'],
     aim: 'Kalkanınla kibar, güvenli ve doğru olanları yakala; yanlışlardan kaç.',
     about: 'Gökyüzünden yorumlar ve bilgiler yağıyor. Üç tur var: Saygı, Mahremiyet ve Dürüstlük. Her turun kuralı farklı!',
     how: ['Kalkanı fareyle, parmağınla ya da ← → (A D) tuşlarıyla hareket ettir.', 'Doğru olanı yakala (+10), yanlış olanı kaçır (+5).', 'Yanlış olanı yakalarsan bir can gider. 3 canın var.'],
     learn: ['Kırıcı sözler, özel bilgiler ve söylentiler “yakalanmaz”.', 'Kibar söz, paylaşılabilir bilgi ve doğru kaynak güvenlidir.'] },
-  { id: 'yol', title: 'Pusula Yolu', mode: 'Macera', col: '#22b36b', art: ART.maze, play: playMaze, vals: ['mahremiyet', 'durustluk', 'saygi', 'empati', 'yardim', 'sorumluluk'],
-    aim: 'Labirentte değer yıldızlarını topla, yanlış davranış tuzaklarından kaç ve çıkışa ulaş.',
-    about: 'İki labirent var. Kısa yollar çoğu zaman yanlış davranışlardan geçer. Pusulanın ibresi sana en yakın yıldızı gösterir.',
-    how: ['Ok tuşları, W A S D ya da yan taraftaki düğmelerle yürü.', 'Bütün yıldızları toplayınca çıkış açılır.', 'Tuzağa basarsan bir can ve 10 puan gider, başa dönersin.'],
-    learn: ['Kısa yol her zaman doğru yol değildir.', 'Doğru davranışlar seni hedefine güvenle ulaştırır.'] },
-  { id: 'zincir', title: 'Yardım Zinciri', mode: 'Eşleştir', col: '#ff6b5e', art: ART.match, play: playMatch, vals: ['yardim', 'empati', 'sorumluluk', 'mahremiyet', 'saygi', 'durustluk'],
+  { id: 'zincir', title: 'Yardım Zinciri', mode: 'Eşleştir', col: '#ff6b5e', art: ART.match, play: playMatch, vals: ['yardim', 'sorumluluk', 'mahremiyet', 'saygi', 'durustluk'],
     aim: 'Dijital dünyada zorlanan kişileri onlara uygun yardımla eşleştir.',
     about: 'Babaannen, kardeşin, arkadaşların… Herkesin farklı bir sorunu var. Doğru yardımı bul, zinciri tamamla.',
     how: ['Soldan bir sorun seç, sonra sağdan ona uyan yardımı seç.', 'İlk denemede doğru eşleşme 15, sonraki denemelerde 5 puan.', 'İki tur var.'],
     learn: ['Yardım ederken güvenliği de düşün: şifre istemeden, sabırla yol göster.', 'Bir büyüğe haber vermek de güçlü bir yardımdır.'] },
-  { id: 'mesaj', title: 'Mesaj Kutusu', mode: 'Telefon', col: '#3aa0ff', art: ART.inbox, play: playInbox, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+  { id: 'mesaj', title: 'Mesaj Kutusu', mode: 'Telefon', col: '#3aa0ff', art: ART.inbox, play: playInbox, vals: ALL7,
     aim: 'Telefonuna gelen mesajları oku; isteği kabul mü edersin, reddeder misin?',
     about: 'Kilit ekranına bildirimler düşüyor: öğretmenin, kardeşin, arkadaşların ve tanımadığın kişiler… Her mesajda doğru kararı ver.',
     how: ['Bildirime dokunup mesajı aç.', '“Kabul et” ya da “Reddet” düğmesine bas; telefonu sağa ya da sola da kaydırabilirsin (← → tuşları).', 'Her doğru karar 10 puan.'],
@@ -1756,19 +2335,19 @@ const GAMES = [
     about: 'Telefonuna yeni uygulamalar yüklüyorsun. Her biri kamera, konum, rehber gibi bir izin istiyor. Gereksiz izinler bilgilerini tehlikeye atar.',
     how: ['Uygulamanın ne işe yaradığını oku.', 'Telefonda açılan pencerede “İzin ver” ya da “Reddet”e bas (← → tuşları da çalışır).', 'Her doğru karar 10 puan.'],
     learn: ['Bir uygulama yalnızca işine yarayan izinleri istemeli.', 'Emin değilsen “yalnızca kullanırken” seç ya da bir büyüğüne sor.'] },
-  { id: 'hafiza', isNew: true, title: 'Değer Hafızası', mode: 'Hafıza', col: '#8e5cf0', art: ART.mem, play: playMemory, vals: ['sorumluluk', 'saygi', 'mahremiyet', 'durustluk', 'empati', 'yardim'],
+  { id: 'hafiza', title: 'Değer Hafızası', mode: 'Hafıza', col: '#8e5cf0', art: ART.mem, play: playMemory, vals: ALL7,
     aim: 'Kartları çevir; her değeri onu gösteren davranışla eşleştir.',
-    about: '12 kart ters duruyor: 6 değer ve 6 davranış. Hangi davranış hangi değere ait? Hafızana güven!',
+    about: '14 kart ters duruyor: 7 değer ve 7 davranış. Hangi davranış hangi değere ait? Hafızana güven!',
     how: ['Bir karta dokun, sonra bir kart daha çevir.', 'Değer kartı ile ona ait davranış kartını bulursan ikisi açık kalır.', 'Bir değeri hiç yanılmadan bulursan 10, yanıldıktan sonra bulursan 5 puan.'],
     learn: ['Her değerin günlük hayatta ve internette görünen bir davranışı vardır.', 'Değerleri tanıdıkça doğru davranışı bulmak kolaylaşır.'] },
-  { id: 'haber', isNew: true, title: 'Haber Dedektifi', mode: 'İpucu Bul', col: '#f2a516', art: ART.news, play: playNews, vals: ['durustluk', 'empati', 'sorumluluk'],
+  { id: 'haber', title: 'Haber Dedektifi', mode: 'İpucu Bul', col: '#f2a516', art: ART.news, play: playNews, vals: ['durustluk', 'saygi', 'sorumluluk'],
     aim: 'Paylaşımdaki şüpheli ipuçlarını bul; doğru bilgi mi, söylenti mi karar ver.',
     about: 'Telefonuna “son dakika” haberleri ve dedikodular geliyor. Bir dedektif gibi ipuçlarını topla, sonra kararını ver.',
     how: ['Paylaşımdaki şüpheli kelimelere dokun: doğru ipucu +5.', 'Sonra “Doğru bilgi” ya da “Söylenti” düğmesine bas: doğru karar +10.', 'Resmî ve kaynaklı paylaşımlarda şüpheli ipucu olmayabilir!'],
     learn: ['BÜYÜK HARF, “herkese iletin” baskısı ve kaynağı belli olmayan bilgi söylenti işaretidir.', 'Paylaşmadan önce doğrula; birini küçük düşüren bilgiyi hiç yayma.'] },
-  { id: 'sifre', isNew: true, title: 'Şifre Atölyesi', mode: 'Kur', col: '#4f7cff', art: ART.pw, play: playPassword, vals: ['mahremiyet', 'sorumluluk'],
+  { id: 'sifre', title: 'Şifre Atölyesi', mode: 'Kur', col: '#ff5f9e', art: ART.pw, play: playPassword, vals: ['mahremiyet', 'sorumluluk'],
     aim: 'Parçaları birleştirerek her hesaba ayrı, güçlü bir şifre kur.',
-    about: 'Üç hesabın var: oyun, okul ve e-posta. Kelime, rakam ve sembol parçalarından şifre yap. Kişisel bilgiler ve kolay şifreler tuzak!',
+    about: 'Mahremiyet: kişisel bilgilerini ve şifrelerini korumak. Üç hesabın var: oyun, okul ve e-posta. Kelime, rakam ve sembol parçalarından şifre yap. Kişisel bilgiler ve kolay şifreler tuzak!',
     how: ['Parçalara dokunarak şifreni kur; eklenen parçaya dokunursan çıkar.', 'Kontrol listesindeki maddeleri yeşile çevir.', 'Her tamamlanan madde 3 puan. Şifrede kişisel bilgi ya da kolay parça varsa o hesabın puanı yarıya iner.'],
     learn: ['Uzun ve birkaç kelimeden oluşan şifreler zor kırılır.', 'Adını, doğum yılını, telefonunu şifrene koyma; her hesaba ayrı şifre kullan ve kimseyle paylaşma.'] }
 ];
