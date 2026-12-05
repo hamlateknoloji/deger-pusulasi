@@ -28,7 +28,7 @@ Empati ayrı bir değer olarak ele alınmaz: TYMM’ye göre empati kurmak **Say
 6. **Pusula Yolu** (Macera): Kapılı labirent. Her kapıda bir değer sorusu (soru-cevap, doğru-yanlış ya da eşleştirme) gelir; doğru cevap kapıyı açar, yanlış cevapta başka bir soru gelir.
 7. **Değer Sepetleri** (Sürükle), 8. **Pusula Kartları** (Kaydır), 9. **Grup Sohbeti** (Hikâye), 10. **Nezaket Kalkanı** (Aksiyon), 11. **Yardım Zinciri** (Eşleştir), 12. **Mesaj Kutusu** (Telefon), 13. **İzin Kapısı** (Telefon), 14. **Değer Hafızası** (Hafıza), 15. **Haber Dedektifi** (İpucu Bul), 16. **Şifre Atölyesi** (Kur, Mahremiyet).
 
-Pusula Yolu ve Değer Şehri ortak bir soru bankasını kullanır (`QB`, 7 değer × 5 soru); diğer oyunların kartlarından da sorular ve eşleştirmeler üretilir.
+Pusula Yolu ve Değer Şehri ortak bir soru bankasını kullanır (`QB`, 7 değer × 5 soru); diğer oyunların kartlarından da sorular ve eşleştirmeler üretilir. Değer Şehri sandıklarında ayrıca daha zor bir banka (`QH`, 7 değer × 6 soru) kullanılır: 4 seçenekli senaryolar, “hangisi değildir” ve “ilk adım” soruları, 4 seçenekli değer bulma ve 4’lü eşleştirme.
 
 ## Kullanım
 

@@ -1453,6 +1453,58 @@ const QB = [
   { v: 'duyarlilik', k: 'mc', q: 'Okulun eski telefon (dijital atık) toplama kampanyası var. Ne yaparsın?', o: ['Kampanyayı duyurur, katılırım.', '“Benim işim değil” derim.', 'Kampanyayla dalga geçerim.'], why: 'Toplumsal sorunlara ve sürdürülebilirliğe katkı sağlamak duyarlılıktır.' }
 ];
 // soru havuzu: banka + sepet kartlarından "hangi değer?" + kaydırma kartlarından doğru-yanlış + eşleştirme
+// Değer Şehri sandıkları için daha zor sorular: 4 seçenek, birbirine yakın çeldiriciler, "hangisi değildir" ve "ilk adım" soruları (ilk seçenek doğrudur, ekranda karıştırılır)
+const QH = [
+  { v: 'sorumluluk', k: 'mc', q: 'Ödev için internette bir bilgi buldun ama kaynağı belli değil. En sorumlu davranış hangisi?', o: ['Bilgiyi güvenilir başka kaynaklardan kontrol edip kaynağını yazarım.', 'Bilgiyi olduğu gibi kopyalarım, nasılsa internette yazıyor.', 'Bilgiyi kullanırım ama kaynağını yazmam.', 'Ödevi başka bir arkadaşımdan kopyalarım.'], why: 'Bilgiyi doğrulamak ve kaynağını belirtmek, dijital araçları bilinçli kullanmaktır.' },
+  { v: 'sorumluluk', k: 'mc', q: 'Hangisi ekran süresini sorumlu kullanmaya örnek DEĞİLDİR?', o: ['Yatmadan önce saatlerce video izlemek', 'Oyun süresini önceden belirleyip zamanlayıcı kurmak', 'Ödevlerimi bitirdikten sonra oyun oynamak', 'Ara ara ekrandan uzaklaşıp gözlerimi dinlendirmek'], why: 'Teknoloji kullanımını kontrol etmek sorumluluktur; uykudan çalan ekran süresi buna uymaz.' },
+  { v: 'sorumluluk', k: 'mc', q: 'Arkadaşının komik bir fotoğrafını paylaşmak üzeresin. Paylaşmadan önce İLK ne yapmalısın?', o: ['İznini alır, paylaşımın sonuçlarını düşünürüm.', 'Kaç beğeni alacağını tahmin ederim.', 'Fotoğrafa daha komik bir yazı eklerim.', 'Hemen paylaşır, sonra ona sorarım.'], why: 'Paylaşımlarının sonuçlarını önceden düşünmek ve üstlenmek sorumluluktur.' },
+  { v: 'sorumluluk', k: 'mc', q: 'Oyunda tanımadığın biri “Bu bağlantıya tıklarsan bedava elmas” yazdı. Sorumlu ve güvenli seçenek hangisi?', o: ['Tıklamam, mesajı bildirir ve bir yetişkine söylerim.', 'Önce kardeşimin hesabıyla denerim.', 'Bağlantıyı arkadaşlarıma gönderip denemelerini isterim.', 'Tıklarım ama şifremi girmem.'], why: 'Tanımadığın bağlantılara tıklamamak, dijital araçları güvenli kullanmaktır.' },
+  { v: 'sorumluluk', k: 'mc', q: 'Ailenle konuştuğunuz internet kurallarını unutup geç saate kadar oynadın. Sorumlu davranış hangisi?', o: ['Hatamı kabul eder, bir dahaki sefere hatırlatıcı kurarım.', 'Kimse fark etmediyse sorun yok derim.', 'Suçu oyunun çok eğlenceli olmasına atarım.', 'Kuralların gereksiz olduğunu söylerim.'], why: 'Davranışının sonucunu üstlenip düzeltmek sorumluluktur.' },
+  { v: 'sorumluluk', k: 'tf', q: 'Bir paylaşımı sonradan silersem, onu görmüş ya da kaydetmiş herkesten de tamamen silinmiş olur.', a: false, why: 'Paylaşımlar ekran görüntüsüyle saklanabilir; bu yüzden paylaşmadan önce düşünmek sorumluluktur.' },
+  { v: 'saygi', k: 'mc', q: 'Sınıf grubunda bir arkadaşın yanlış yazdığı kelime yüzünden herkes gülme emojisi atıyor. En saygılı davranış hangisi?', o: ['Gülmeye katılmam, gerekirse ona özelden nazikçe söylerim.', 'Ben de gülme emojisi atarım, herkes atıyor.', 'Ekran görüntüsünü başka bir gruba atarım.', 'Hatasını herkesin önünde düzeltirim.'], why: 'Başkalarının duygularına saygı göstermek ve kırıcı davranışlardan kaçınmak saygıdır.' },
+  { v: 'saygi', k: 'mc', q: 'Hangisi çevrim içi bir tartışmada saygılı bir ifadedir?', o: ['“Ben farklı düşünüyorum, çünkü…”', '“Bunu ancak bilmeyen biri söyler.”', '“Sen sus, sen anlamazsın.”', '“Herkes onu engellesin!”'], why: 'Farklı düşüncelere saygı gösterip kendi fikrini nazikçe söylemek saygıdır.' },
+  { v: 'saygi', k: 'mc', q: 'Arkadaşının hazırladığı videoyu beğenmedin. Hem dürüst hem saygılı yorum hangisi?', o: ['“Emeğine sağlık! Sesi biraz kısık, düzeltirsen daha iyi olur.”', '“Berbat olmuş.”', 'Hiç yorum yapmam ki üzülsün.', '“Çok güzel!” yazıp arkasından dalga geçerim.'], why: 'Eleştiriyi kırmadan, nazik bir dille yapmak saygıdır.' },
+  { v: 'saygi', k: 'mc', q: 'Oyunda takım arkadaşın çok hata yaptı ve üzgün olduğunu yazdı. Empati kurarak verilecek cevap hangisi?', o: ['“Olur böyle şeyler, bir sonraki maçta birlikte deneriz.”', '“Senin yüzünden kaybettik.”', '“Bir daha bizimle oynama.”', '“Hiç yazmasan daha iyiydi.”'], why: 'Empati kurmak, TYMM’ye göre saygı değerinin parçasıdır.' },
+  { v: 'saygi', k: 'mc', q: 'Hangisi kırıcı ifadelerden kaçınmaya örnek DEĞİLDİR?', o: ['Yorumda birinin görünüşüyle dalga geçmek', 'Eleştiriyi kibar bir dille yapmak', 'Kızgınken mesaj göndermeden önce beklemek', 'Yanlış anlaşılan bir mesaj için özür dilemek'], why: 'Görünüşle dalga geçmek kırıcıdır; saygı bundan kaçınmayı gerektirir.' },
+  { v: 'saygi', k: 'tf', q: 'Mesajımda kötü bir söz yoksa, karşımdakinin nasıl hissedeceğini düşünmeme gerek yoktur.', a: false, why: 'Alay eden emoji, büyük harfle yazmak ya da yok saymak da kırıcı olabilir; empati saygının parçasıdır.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Hangisi internette paylaşılması EN güvenli bilgidir?', o: ['En sevdiğim renk', 'Ev adresim', 'Okulumun adı ve sınıfım', 'Okuldan çıkış saatim'], why: 'Adres, okul ve saat gibi bilgiler seni bulmaya yarar; kişisel bilgileri korumak mahremiyettir.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Hangisi en güçlü şifredir?', o: ['Mavi!Kedi7_Uçar', '123456', 'adim2015', 'sifre'], why: 'Harf, rakam ve işaret karışık, tahmin edilemeyen şifreler bilgilerini korur.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Arkadaşın şifresini sana söyledi ve “Sen de seninkini söyle” dedi. Ne yaparsın?', o: ['Söylemem, ona da şifresini değiştirmesini öneririm.', 'Arkadaşım olduğu için söylerim.', 'Şifremin yarısını söylerim.', 'Şifremi bir kâğıda yazıp veririm.'], why: 'Şifreler en yakın arkadaşla bile paylaşılmaz.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Bir fener uygulaması rehberine ve konumuna erişim istiyor. En doğru karar hangisi?', o: ['İzin vermem; fener için bu izinler gerekmez.', 'Hepsine izin veririm, yoksa çalışmaz.', 'Sadece rehbere izin veririm.', 'Uygulamayı arkadaşlarıma da öneririm.'], why: 'Uygulamanın işine yaramayan izinleri vermemek kişisel bilgileri korumaktır.' },
+  { v: 'mahremiyet', k: 'mc', q: 'Sınıf gezisinde çekilen fotoğrafta arkadaşların da var. Paylaşmadan önce ne yapmalısın?', o: ['Fotoğraftaki herkesin iznini alırım.', 'Ben güzel çıktıysam paylaşırım.', 'Yüzleri net değilse sormama gerek yok.', 'Gizli hesaptan paylaşırım.'], why: 'Başkalarının fotoğraflarını izinsiz paylaşmamak mahremiyettir.' },
+  { v: 'mahremiyet', k: 'tf', q: 'Profilim gizli olsa bile paylaştığım bir fotoğraf başkaları tarafından kaydedilip yayılabilir.', a: true, why: 'Gizli profil tam koruma sağlamaz; ne paylaştığına dikkat etmek gerekir.' },
+  { v: 'durustluk', k: 'mc', q: 'Hangisi yanıltıcı içerik oluşturmaktır?', o: ['Eski bir fotoğrafı “bugün çekildi” diye paylaşmak', 'Kendi çizdiğim resmi paylaşmak', 'Bir haberi kaynağıyla birlikte paylaşmak', 'Hatalı bir bilgiyi fark edip düzeltmek'], why: 'Gerçeği çarpıtan paylaşımlar yanıltıcıdır; dürüstlük doğru bilgi vermektir.' },
+  { v: 'durustluk', k: 'mc', q: 'Ödevde bir siteden ya da yapay zekâdan yardım aldın. Dürüst davranış hangisi?', o: ['Hangi kısımda yardım aldığımı belirtirim.', '“Hepsini ben yaptım” derim.', 'Metni biraz değiştirip kendiminmiş gibi veririm.', 'Kimseye söylemem, nasılsa anlaşılmaz.'], why: 'Başkasının ya da bir aracın emeğini sahiplenmemek dürüstlüktür.' },
+  { v: 'durustluk', k: 'mc', q: 'Çevrim içi bir yarışmada yanlışlıkla sana fazladan puan verildi. Ne yaparsın?', o: ['Hatayı yarışma yetkililerine bildiririm.', 'Sessiz kalırım, şans benden yana.', 'Arkadaşlarıma da anlatırım ki onlar da alsın.', 'Puanı kullanıp sonra söylerim.'], why: 'Kimse görmese de doğruyu söylemek dürüstlüktür.' },
+  { v: 'durustluk', k: 'mc', q: 'Bir haberin doğru olup olmadığını anlamak için hangisi EN AZ işe yarar?', o: ['Kaç kişinin beğendiğine bakmak', 'Haberin kaynağını kontrol etmek', 'Başka güvenilir sitelerde de var mı bakmak', 'Haberin tarihine bakmak'], why: 'Beğeni sayısı doğruluğu göstermez; kaynağı ve tarihi kontrol etmek gerekir.' },
+  { v: 'durustluk', k: 'mc', q: 'Bir oyunda yaşını büyük yazarsan yeni özellikler açılıyor. Dürüst seçim hangisi?', o: ['Gerçek yaşımı yazarım; yaş sınırları beni korumak içindir.', 'Bir yaş büyük yazarım, fark etmez.', 'Ailemin doğum yılını yazarım.', 'Ablamın hesabını kullanırım.'], why: 'Dijital ortamda doğru bilgi vermek dürüstlüktür.' },
+  { v: 'durustluk', k: 'tf', q: 'Başkasının çizimini biraz değiştirdiysem, adını yazmadan kendiminmiş gibi paylaşabilirim.', a: false, why: 'Değiştirsen bile asıl emek başkasınındır; sahiplenmemek dürüstlüktür.' },
+  { v: 'yardim', k: 'mc', q: 'Arkadaşının hesabı ele geçirildi ve çok korkmuş. İlk yardım adımı hangisi?', o: ['Bir yetişkine haber vermesini ve şifresini değiştirmesini söylerim.', '“Dikkatsizsin” derim.', 'Onun hesabına girip ne olduğuna bakarım.', 'Durumu sınıf grubunda herkese duyururum.'], why: 'Sorun yaşayana doğru yolu göstermek yardımseverliktir.' },
+  { v: 'yardim', k: 'mc', q: 'Siber zorbalığa uğrayan birine destek olmak için hangisi YANLIŞTIR?', o: ['Zorbaya aynı şekilde hakaret ederek karşılık vermek', 'Ona yalnız olmadığını söylemek', 'Mesajların ekran görüntüsünü alıp bir yetişkine göstermek', 'Zorbalık yapan hesabı bildirmek'], why: 'Hakaretle karşılık vermek sorunu büyütür; destek olmak ve bildirmek yardımseverliktir.' },
+  { v: 'yardim', k: 'mc', q: 'Deden görüntülü aramayı bilmiyor. En yardımsever davranış hangisi?', o: ['Adım adım birlikte yapıp kendisinin denemesini sağlarım.', '“Çok kolay” deyip geçerim.', 'Her seferinde onun yerine ararım ama öğretmem.', 'Bir not bırakıp giderim.'], why: 'Bilgini paylaşıp başkasının öğrenmesine yardım etmek yardımseverliktir.' },
+  { v: 'yardim', k: 'mc', q: 'Bir oyun forumunda biri sorun yaşıyor ve sen çözümü biliyorsun. En yardımsever davranış hangisi?', o: ['Çözümü nazik ve anlaşılır biçimde yazarım.', 'Sorusuyla dalga geçerim.', 'Çözümü bir eşya karşılığında anlatırım.', 'Bilerek yanlış bir yol tarif ederim.'], why: 'Bilgi ve deneyimini karşılıksız paylaşmak yardımseverliktir.' },
+  { v: 'yardim', k: 'mc', q: 'Yeni gelen arkadaşın çevrim içi ödev sistemini kullanamıyor. Ne yaparsın?', o: ['Sistemi ona gösterir, takılırsa yardım edebileceğimi söylerim.', 'Kendisi öğrensin diye karışmam.', 'Şifresini isteyip ödevlerini ben gönderirim.', 'Öğretmene “bilmiyor” diye şikâyet ederim.'], why: 'Yardım ederken şifre istememek gerekir; öğretmek en iyi yardımdır.' },
+  { v: 'yardim', k: 'tf', q: 'Siber zorbalığı sessizce izleyip hiçbir şey yapmamak, zorbalığa uğrayana yardım etmek sayılır.', a: false, why: 'Sessiz kalmak yardım değildir; destek olmak ve bildirmek gerekir.' },
+  { v: 'adalet', k: 'mc', q: 'Takım arkadaşın “Hile programı kullanalım, kimse anlamaz” diyor. Adil davranış hangisi?', o: ['Hile yapmam ve neden haksızlık olduğunu anlatırım.', 'Sadece bir maç denerim.', 'Ben kullanmam ama onun kullanmasına ses çıkarmam.', 'Rakipler de yapıyordur diye kabul ederim.'], why: 'Çevrim içi oyunlarda hile yapmamak adalettir.' },
+  { v: 'adalet', k: 'mc', q: 'Hangisi çevrim içi ayrımcılığa ÖRNEKTİR?', o: ['Birini konuşma şekli yüzünden gruba almamak', 'Kuralları herkese aynı uygulamak', 'Herkese söz hakkı vermek', 'Takımları kurayla belirlemek'], why: 'İnsanlara farklılıkları yüzünden farklı davranmak ayrımcılıktır.' },
+  { v: 'adalet', k: 'mc', q: 'Grup projesinde bir arkadaşın hiç çalışmadı ama adı listede. En adil çözüm hangisi?', o: ['Onunla konuşup görev paylaşırız, olmazsa öğretmene anlatırız.', 'Adını gizlice listeden sileriz.', 'Onu herkesin önünde rezil ederiz.', 'Bir şey demeyiz, sonraki projede de onun yerine biz yaparız.'], why: 'Herkesin hakkını gözeten, açık ve eşit bir çözüm adalettir.' },
+  { v: 'adalet', k: 'mc', q: 'Sınıf oylamasında bir arkadaşın sahte hesaplarla birkaç kez oy veriyor. Bu en çok neye aykırıdır?', o: ['Herkesin eşit hakka sahip olmasına', 'Hızlı oy vermeye', 'İnternetin hızına', 'Oylamanın eğlencesine'], why: 'Herkesin bir oyu vardır; fazladan oy başkalarının hakkını yer.' },
+  { v: 'adalet', k: 'mc', q: 'Oyun yöneticisi sensin. Kural çiğneyen iki oyuncudan biri en yakın arkadaşın. Adil karar hangisi?', o: ['İkisine de aynı kuralı uygularım.', 'Arkadaşımı affeder, diğerini atarım.', 'İkisini de görmezden gelirim.', 'Sadece diğerini uyarırım.'], why: 'Kuralları kim olursa olsun herkese eşit uygulamak adalettir.' },
+  { v: 'adalet', k: 'tf', q: 'Başkasının oyundaki eşyasını izinsiz almak, dijital bir şey olduğu için haksızlık sayılmaz.', a: false, why: 'Dijital eşyalar da birinin emeğidir; başkalarının hakkını gözetmek adalettir.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Akışında hayvanlara eziyet edilen bir video gördün. Duyarlı davranış hangisi?', o: ['Paylaşmam, bildiririm ve bir yetişkine söylerim.', 'İzleyip geçerim.', 'Herkes görsün diye paylaşırım.', 'Altına gülme emojisi atarım.'], why: 'Zararlı içeriklere duyarsız kalmamak ve bildirmek duyarlılıktır.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Tehlikeli bir meydan okuma akımı yayılıyor. Hangisi duyarlı bir tepki DEĞİLDİR?', o: ['Akıma katılıp videomu paylaşmak', 'Arkadaşlarımı tehlikesi konusunda uyarmak', 'Videoları bildirmek', 'Öğretmenime ya da aileme haber vermek'], why: 'Tehlikeli akımları yaymamak ve uyarmak duyarlılıktır.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Oyun sohbetinde birine sürekli hakaret ediliyor ve kimse bir şey demiyor. Ne yaparsın?', o: ['Hakaret edeni bildirir, hakaret edilene destek olurum.', 'Sessiz kalırım, beni ilgilendirmez.', 'Sohbetten çıkar ve unuturum.', 'Şaka yollu ben de katılırım.'], why: 'Dijital şiddete karşı sessiz kalmamak duyarlılıktır.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Bir afetten sonra tanımadığın bir hesap “Yardım topluyoruz” diyor. Duyarlı ve dikkatli davranış hangisi?', o: ['Resmî ve güvenilir kurumların yardım kanallarını kullanırım.', 'Hemen ailemin kart bilgilerini gönderirim.', 'Kontrol etmeden herkese paylaşırım.', 'Hiç ilgilenmem.'], why: 'Toplumsal sorunlara duyarlı olmak, güvenilir yollardan yardım etmeyi de içerir.' },
+  { v: 'duyarlilik', k: 'mc', q: 'Hangisi toplumsal bir soruna duyarlılık gösteren bir paylaşımdır?', o: ['Okulda geri dönüşüm kampanyası başlatıp arkadaşlarımı davet etmek', 'Birinin utandığı bir anı video yapıp paylaşmak', 'Doğruluğu belli olmayan korkutucu bir haberi yaymak', 'Sadece kendi oyun skorumu paylaşmak'], why: 'Toplumsal sorunlara çözüm arayan paylaşımlar duyarlılıktır.' },
+  { v: 'duyarlilik', k: 'tf', q: 'Zararlı bir içeriği bildirmek yerine “Herkes görsün” diye paylaşmak sorunun çözülmesine yardım eder.', a: false, why: 'Paylaşmak zararlı içeriği daha çok kişiye ulaştırır; doğru olan bildirmektir.' }
+];
+// şehir sandıkları: zor sorular, 4 seçenekli değer bulma ve 4'lü eşleştirme
+function cityPool() {
+  const name = id => VALUES[VI[id]].name;
+  return [...QH.map(q => ({ ...q, hard: 1 })),
+    ...DD.map(d => ({ v: d.v, k: 'mc', hard: 1, q: `“${d.t}” Bu davranış EN ÇOK hangi değeri gösteriyor?`, o: [name(d.v), ...shuffle(VALUES.filter(x => x.id !== d.v)).slice(0, 3).map(x => x.name)], why: VALUES[VI[d.v]].def })),
+    ...VALUES.map(x => ({ v: x.id, k: 'match', n: 4, hard: 1 }))];
+}
 function questionPool(v) {
   const name = id => VALUES[VI[id]].name;
   const pool = [...QB,
@@ -1464,7 +1516,7 @@ function questionPool(v) {
 // soruyu "box" içine çizer; cevap verilip "Devam"a basılınca cb(ok) çağrılır (ok: ilk denemede doğru mu)
 function askQ(box, q, cb, cont = 'Devam ▶') {
   const V = VALUES[VI[q.v]];
-  const head = `<div class="qhead">${vtag(q.v)}<span class="qkind">${q.k === 'tf' ? 'Doğru mu, yanlış mı?' : q.k === 'match' ? 'Eşleştir' : 'Soru'}</span></div>`;
+  const head = `<div class="qhead">${vtag(q.v)}<span class="qkind">${(q.hard ? 'Zor · ' : '') + (q.k === 'tf' ? 'Doğru mu, yanlış mı?' : q.k === 'match' ? 'Eşleştir' : 'Soru')}</span></div>`;
   const finish = (ok, extra) => {
     ok ? SFX.ok() : SFX.no();
     box.querySelector('.qfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Doğru!' : 'Bir daha düşünelim.'}</b> ${extra || ''} ${esc(q.why || V.def)}
@@ -1473,7 +1525,7 @@ function askQ(box, q, cb, cont = 'Devam ▶') {
     const b = box.querySelector('.qnext'); b.focus(); b.onclick = () => cb(ok);
   };
   if (q.k === 'match') {
-    const others = shuffle(VALUES.filter(x => x.id !== q.v)).slice(0, 2), vs = shuffle([V, ...others]);
+    const others = shuffle(VALUES.filter(x => x.id !== q.v)).slice(0, (q.n || 3) - 1), vs = shuffle([V, ...others]);
     const acts = shuffle(vs.map(x => ({ v: x.id, t: MEM[x.id][Math.floor(Math.random() * 2)] })));
     box.innerHTML = head + `<p class="q" style="margin:6px 0 10px">Her değeri onu gösteren davranışla eşleştir.</p>
       <div class="qmatch"><div>${vs.map(x => `<button type="button" class="opt qm" data-s="v" data-v="${x.id}"><span class="vdot" style="background:${x.hex}"></span>${x.name}</button>`).join('')}</div>
@@ -1483,7 +1535,7 @@ function askQ(box, q, cb, cont = 'Devam ▶') {
       if (b.disabled) return;
       if (b.dataset.s === 'v') { box.querySelectorAll('.qm[data-s="v"]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; SFX.tick(); return; }
       if (!sel) { toast('Önce soldan bir değer seç.', '', 1300); return; }
-      if (sel.dataset.v === b.dataset.v) { [sel, b].forEach(x => { x.disabled = true; x.classList.remove('sel'); x.classList.add('ok'); }); sel = null; got++; SFX.tick(); if (got === 3) finish(!miss); }
+      if (sel.dataset.v === b.dataset.v) { [sel, b].forEach(x => { x.disabled = true; x.classList.remove('sel'); x.classList.add('ok'); }); sel = null; got++; SFX.tick(); if (got === vs.length) finish(!miss); }
       else { miss = true; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); SFX.no(); }
     });
     return;
@@ -2007,7 +2059,7 @@ function playCity(root, hud, done) {
   const C = cityState(), T = TS, map = buildCityMap();
   const small = Math.min(innerWidth, screen.width || innerWidth) < 640, vwt = small ? 12 : VWT, vht = small ? 11 : VHT; // telefonda daha yakın görünüm
   let qQueue = [], sess = { q: 0, c: 0, items: [] }, busy = false;
-  const nextQ = () => { if (!qQueue.length) qQueue = shuffle(questionPool()); return qQueue.pop(); };
+  const nextQ = () => { if (!qQueue.length) qQueue = shuffle(cityPool()); return qQueue.pop(); }; // sandıklarda zor sorular
   // doluluk: yapıların ve süslerin kapladığı kareler
   let occ = [];
   const rebuildOcc = () => {
